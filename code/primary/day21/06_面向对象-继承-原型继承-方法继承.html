@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>06_面向对象-继承-原型继承-方法继承</title>
+    </head>
+    <body>
+        <script>
+
+            function Dog(){
+                // this.run = function(){
+                //     console.log(666);
+                // }
+            }
+
+            Dog.prototype.run = function(){
+                console.log(666);
+            }
+
+            function Teddy(){
+            }
+            // 继承
+            Teddy.prototype = new Dog();
+            Teddy.prototype.constructor = Teddy;
+            console.log(Teddy.prototype);
+            var t1 = new Teddy();
+            t1.run();
+
+
+            function Bull(){
+            }
+            Bull.prototype = new Dog();
+            // Bull.prototype.constructor = Bull;
+            // console.log(Bull.prototype);
+            var b = new Bull();
+            console.log(b);
+            b.run();
+
+            console.log(t1.run == b.run);
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_js书写位置-延迟</title>
+    </head>
+    <body>
+        <!-- (1)defer只能在外部的js中才可以使用 -->
+        <!-- (2)延迟的js 也会按照顺序来执行 -->
+        <!-- (3)当一段代码必须写在前面 但是对后面还没有太多影响 并且执行性能较差也就是慢 
+            就可以使用defer -->
+
+        <!-- 弹窗为 1 2 3 4 -->
+        <script src="./js/15_js书写位置-延迟.js" defer></script>
+        <script src="./js/15_js书写位置-延迟2.js" defer></script>
+
+        <script>
+            alert(1);
+        </script>
+
+        <script>
+            alert(2);
+        </script>
+    </body>
+</html>

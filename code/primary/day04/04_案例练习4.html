@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>04_案例练习4</title>
+</head>
+
+<body>
+    <script>
+        // console.log(5 > 3 && 5 > 4);// true
+
+        // var a = 5 > 3 && 5 > 4 && 5 > 6;
+        // console.log(a);//false
+
+        // console.log(5 > 3 && 5 < 4 && 5 > 6);//false
+        // console.log(5 > 3 || 5 > 6);//true
+        // console.log(5 < 3 || 5 < 6 || 5 < 8);//true
+
+        // &&是逻辑运算符  所以两端的数据都会隐式转换为boolean类型
+        // 当值都为true的时候  会返回最后一个为true的值
+        // console.log(5 && 8); //返回8
+
+        // &&是逻辑运算符  所以两端的数据都会隐式转换为boolean类型
+        // 当值有一个是false的时候 那么因为短路的原因  就会返回第一个false的值
+        // console.log(5 && 8 && 0 && 6);//0
+        // console.log(5 && 8 && 0 && null);//0
+        // console.log(Boolean(5) && Boolean(8));//true
+
+        // console.log(null && '红浪漫');//null
+
+        // console.log(5 + 3 && 5 + 4);//9
+        // console.log(true == 5 > 3);//true
+        // console.log('' && NaN);//''
+
+
+
+
+        // 作业
+        // 空格转换为boolean的结果是true
+        // 结果写的是什么就展示什么
+        // console.log(' ' && NaN);// NaN 
+        // console.log('红浪漫' && 10 + false && '张三');//张三
+        // +号的优先级最高，所以先算10 + '红浪漫'
+        // console.log(' ' && 10 + '红浪漫' && 5 > null);//true
+        //  10 - '红浪漫' =nan
+        // console.log(' ' && 10 - '红浪漫' && 1.3245644564464 + 2.14335334533553 + 32.433433533535);//NaN
+
+        // console.log(5 || 3);//5
+
+        // console.log(' ' || 10 + '红浪漫' || 5 > null);//' '
+        // 10 - '红浪漫' 为NaN
+        // console.log('' || 10 - '红浪漫' || 5 > null);//true
+
+        // var b;
+        // 5 - undefined =nan   10 + undefined * null=nan
+        // console.log(5 - undefined || 10 + undefined * null || 5 * b);//NaN
+
+        // console.log(!(5 > 3));//false
+        // console.log(!5);//false
+        // console.log(!'哈哈');//false
+        // console.log(!undefined);//true
+        // console.log(!5 > 3);//false
+        // !null = true
+        // console.log(!'' + 5 + !null);//7
+
+        // console.log(5 || 3 && '哈哈');//5
+        // console.log((5 || 3) && '哈哈');//哈哈
+
+        // var f;
+        // console.log(!'红浪漫' + NaN || !10 + null * '5' && '8' * !f);
+
+        // console.log(' ' + true && !('红浪漫' - 8) || ' ' - 1 && !undefined + null);
+
+
+        // console.log(Number('      '));
+        // console.log(Number(''));
+
+        // Number(' ')==》0
+        // !Number(' ')==》 Boolean(Number(' '))===>false
+        //  !Number(' ')  true
+        // !Number(' ') + true ===>2
+
+
+        // Boolean('红浪漫') - 8 
+        // Boolean('红浪漫')==>true
+        // Boolean('红浪漫') - 8 ==>-7
+
+
+        // 2 && -7
+        // console.log(!Number(' ') + true && Boolean('红浪漫') - 8 || ' ' - 1 && !undefined + !(5 + 3));
+
+    </script>
+</body>
+
+</html>

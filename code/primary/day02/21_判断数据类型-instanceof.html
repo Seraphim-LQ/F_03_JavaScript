@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>21_判断数据类型-instanceof</title>
+    </head>
+    <body>
+        <script>
+            // instanceof不能识别出基本的数据类型 
+            //          String，、Number、Boolean、Undefined、Null
+            // 但是可以检测出引用类型，如array、object、function
+
+            // var str = 'abc';
+            // console.log(str instanceof String);
+
+            // var num = 123;
+            // console.log(num instanceof Number);
+
+            // var bool = true;
+            // console.log(bool instanceof Boolean);
+
+            // var un = undefined;
+            // console.log(un instanceof undefined);
+
+            // var n = null;
+            // console.log(n instanceof Object);//false
+
+            console.log([] instanceof Array);//true
+            console.log({} instanceof Object);//true
+            function f1(){}
+            console.log(f1 instanceof Function);//true
+
+            // 总结：
+            // 基本数据类型我们一般使用typeof来判断  但是null是识别不了的
+            // 引用数据类型我们一般使用的是instanceof来判断
+        </script>
+    </body>
+</html>

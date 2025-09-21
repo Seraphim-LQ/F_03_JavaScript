@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>07_基本数据类型-高级-string-转义字符</title>
+    </head>
+    <body>
+        <script>
+            // 转义字符：将原本的字符的含义清除
+
+            // 想显示引号
+            var str1 = '"哈哈"';
+            console.log(str1);
+
+            var str2 = "'嘿嘿'";
+            console.log(str2);
+
+            var str3 = "\"嗨嗨\"";
+            console.log(str3);
+
+
+            // 如果单独的写了\ 后面没有字符 那么会忽略
+            var str4 = '中午还没有\想好吃什么';
+            console.log(str4);
+
+            // 应用场景   nodejs阶段的路径
+            var str5 = '双节快乐，你也\\快乐';
+            console.log(str5);
+        </script>
+    </body>
+</html>

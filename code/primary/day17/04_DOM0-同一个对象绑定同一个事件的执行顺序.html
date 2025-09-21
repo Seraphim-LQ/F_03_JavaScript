@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>04_DOM0-同一个对象绑定同一个事件的执行顺序</title>
+    </head>
+    <body>
+        <button>按钮</button>
+
+        <script>
+            var btn = document.querySelector('button');
+
+            // dom0事件中  同一个对象绑定同一个事件 那么会覆盖
+            btn.onclick = function(){
+                console.log(111);
+            }
+
+            // 222 覆盖 111
+            btn.onclick = function(){
+                console.log(222);
+            }
+        </script>
+    </body>
+</html>

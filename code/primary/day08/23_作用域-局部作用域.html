@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>23_作用域-局部作用域</title>
+    </head>
+    <body>
+        <script>
+            // 定义在函数内部的变量  我们称之为局部变量
+            // 局部变量生效的区域--解释{}里面 我们称之为局部作用域
+
+
+            // 局部变量不可以在局部作用域之外使用
+
+            function f1(){
+                var a = 1;
+            }
+
+            f1();
+
+            console.log(a);//Uncaught ReferenceError: a is not defined
+
+
+        </script>
+    </body>
+</html>

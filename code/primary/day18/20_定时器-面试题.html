@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_定时器-面试题</title>
+    </head>
+    <body>
+        <script>
+            // js的代码永远都是从上到下依次执行
+            // 先执行同步  再执行异步
+            console.log(1);
+
+            // setTimeout同步
+            // (function(){
+            //     console.log(2);
+            // },3000);  这些是异步
+            setTimeout(function(){
+                console.log(2);
+            },3000);
+
+            console.log(3);
+
+            setTimeout(function(){
+                console.log(4);
+            },1000);
+
+            console.log(5);
+
+            // 1 3 5  4 2
+        </script>
+    </body>
+</html>

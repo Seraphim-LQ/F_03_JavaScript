@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>27_案例练习-5秒之后让一个盒子移动200像素</title>
+        <style>
+
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            div {
+                position: absolute;
+                left: 50px;
+                top: 100px;
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            setTimeout(function(){
+                // 获取div的起始偏移量
+                var startX = div.offsetLeft;
+                // 移动的步长
+                var step = 200;
+                // 最终的位置
+                var endX = startX + step;
+
+                div.style.left = endX + 'px';
+            },5000);
+
+            // 让一个盒子 30毫秒移动30像素  到边界之后移动回来 
+            // 所谓的盒子来回移动
+        </script>
+    </body>
+</html>

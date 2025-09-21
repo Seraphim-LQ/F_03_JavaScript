@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>16_正则表达式-数量修饰</title>
+    </head>
+    <body>
+        <script>
+            // 边界 默认是 >=的范围  所以可以使用边界来限制这个范围
+            // 3. {n} 正好出现n次
+            // var reg = /^[a-z]{3}$/;
+            // console.log(reg.test('a'));
+            // console.log(reg.test('ab'));
+            // console.log(reg.test('abc'));
+            // console.log(reg.test('abcd'));
+
+            // 4. {m,n} 出现m-n次
+            // var reg = /^[a-z]{6,8}$/;
+            // console.log(reg.test('a'));
+            // console.log(reg.test('abcdef'));
+            // console.log(reg.test('abcdefg'));
+            // console.log(reg.test('abcdefgh'));
+            // console.log(reg.test('abcdefghi'));
+
+            // 5. {m,} m次以上
+            // var reg = /[a-z]{6,}/;
+            // console.log(reg.test('a'));
+            // console.log(reg.test('abcdef'));
+            // console.log(reg.test('abcdefg'));
+
+            // 6. + 至少一个，相当于{1,}
+            // var reg = /[a-z]+/;
+            // console.log(reg.test('12312312'));
+            // console.log(reg.test('a'));
+            // console.log(reg.test('ab'));
+
+            // 7. * 0个或多个，相当于{0,}
+            // var reg = /[a-z]*/;
+            // console.log(reg.test('1231231'));
+            // console.log(reg.test('a'));
+            // console.log(reg.test('ab'));
+
+
+            // 8. ? 0个或1个，相当于{0,1} ******
+            var reg = /^[a-z]?$/;
+            console.log(reg.test('123123123'));
+            console.log(reg.test('a'));
+            console.log(reg.test('ab'));
+
+
+        </script>
+    </body>
+</html>

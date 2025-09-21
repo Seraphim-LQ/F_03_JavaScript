@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_面向对象-为什么要学习属性继承</title>
+    </head>
+    <body>
+        <script>
+            // 下面这段代码的属性都是重复的  需要优化
+            // 把共有的属性单独的拿出去 然后继承就可以了
+            function Teddy(name,age){
+                this.name = name;
+                this.age = age;
+            }
+
+            function Bull(name,age){
+                this.name = name;
+                this.age = age;
+            }
+
+            var t1 = new Teddy('怼怼',7);
+            console.log(t1);
+
+            var b1 = new Bull('马志强',8);
+            console.log(b1);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_案例练习-定义一个数组,返回数组中所有元素的和</title>
+    </head>
+    <body>
+        <script>
+            var arr = [1,2,3,4,5,6,7,8];
+
+            function f1(a){
+                var sum = 0;
+                for(var i = 0; i < a.length; i++){
+                    sum += a[i];
+                }
+
+                return sum;
+            }
+
+            var hahah = f1(arr);
+            console.log(hahah);
+        </script>
+    </body>
+</html>

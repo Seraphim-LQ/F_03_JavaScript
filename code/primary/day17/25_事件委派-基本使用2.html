@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>25_事件委派-基本使用2</title>
+    </head>
+    <body>
+        <ul>
+            <li>王五</li>
+            <li>赵六</li>
+            <li>田七</li>
+        </ul>
+
+        <button>添加</button>
+
+        <script>
+            // 添加
+            var btn = document.querySelector('button');
+            var ul = document.querySelector('ul');
+
+            btn.onclick = function(){
+                var li = document.createElement('li');
+                li.innerHTML = '陈一';
+                ul.append(li);
+            }
+
+            // 遍历  这里对新添加的li没用特效，因为页面加载完，下面的代码也就处理完了
+            // 当你再点击onclick 创建新的 ‘陈一’, 下面的代码不会再次执行，也就是说
+            // 新创建的陈一没有绑定onmouseover， onmouseout
+            // var li_list = document.querySelectorAll('li');
+            // console.log(li_list.length); //3
+            // for(var i = 0; i < li_list.length; i++) {
+            //     li_list[i].onmouseover = function(){
+            //         this.style.backgroundColor = 'yellow';
+            //     }
+
+            //     li_list[i].onmouseout = function(){
+            //         this.style.backgroundColor = '';
+            //     }
+            // }
+
+
+
+            ul.onmouseover = function(event){
+                if(event.target.nodeName == 'LI'){
+                    event.target.style.backgroundColor = 'yellow';
+                }
+            }
+            ul.onmouseout = function(event){
+                if(event.target.nodeName == 'LI'){
+                    event.target.style.backgroundColor = '';
+                }
+            }
+
+            // 新的对象不会具备老的对象的行为
+
+        </script>
+
+
+    </body>
+</html>

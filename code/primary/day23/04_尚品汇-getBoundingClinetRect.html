@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>04_尚品汇-getBoundClinetRect</title>
+        <style>
+            /* * {
+                margin: 0;
+                padding: 0;
+            } */
+
+            .outer {
+                position: relative;
+                width: 500px;
+                height: 500px;
+                background-color: aqua;
+                padding: 30px;
+            }
+
+            .inner {
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                background-color: red;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="outer">
+            <div class="inner">
+
+            </div>
+        </div>
+
+        <script>
+            var inner = document.querySelector('.inner');
+
+            //如果有定位 offsetLeft和offsetTop到的是父元素偏移量
+            console.log(inner.offsetLeft);
+            console.log(inner.offsetTop);
+
+            // 如果有定位 就想获取的是相对于原点
+            console.log(inner.getBoundingClientRect().left);
+            console.log(inner.getBoundingClientRect().x);
+
+            console.log(inner.getBoundingClientRect().top);
+            console.log(inner.getBoundingClientRect().y);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_数据类型转换-方法2-parseInt</title>
+    </head>
+    <body>
+        <script>
+            // parseInt里面必须要使用的是字符串
+            console.log(parseInt('abc'));//NaN
+            console.log(parseInt('123'));//123
+
+
+            // 第1步,先解析位置0处的字符,如果不是有效数字,则直接返回 NaN.
+            console.log(parseInt('abc123'));//NaN
+            // 第2步,如果位置0处的字符是数字,或者可以转换为有效数字,
+            // 则继续解析位置1处的字符,如果不是有效数字,则直接返回位置0处的有效数字。
+            console.log(parseInt('1abc234'));//1
+            // 第3步,以此类推,按从左到右的顺序,逐个分析每个字符,直到发现非数字字符为止。
+            console.log(parseInt('123abc'));//123
+            // 第4步,parseInt()将把前面分析合法的数字字符全部转换为数值并返回。
+            console.log(parseInt('1.234'));//1
+            // 如果是空的字符串或者字符串中只有空格 则返回NaN
+            console.log(parseInt(''));//NaN
+            console.log(parseInt('   '));//NaN
+        </script>
+    </body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>18_数组-删-中间删</title>
+    </head>
+    <body>
+        <script>
+            //         0 1 2 3 4 5 6 
+            var arr = [1,2,3,9,4,5,6];
+            // arr[3] = arr[4];
+            // arr[4] = arr[5];
+            // arr[5] = arr[6];
+
+            for(var i = 4; i < arr.length; i++){
+                arr[i-1] = arr[i];
+            }
+
+            arr.length--;            
+            console.log(arr);
+        </script>
+    </body>
+</html>

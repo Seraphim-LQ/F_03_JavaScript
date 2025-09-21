@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_数据渲染-方法1</title>
+    </head>
+    <body>
+        <ul></ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+
+            var arr = ['张三丰','张无忌','张翠山'];
+
+            for(var i = 0; i < arr.length; i++) {
+                // 循环的目的在于2个 一个要遍历数组元素  另一个是创建li
+                var li = document.createElement('li');
+                li.innerHTML = arr[i];
+                ul.append(li);
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>28_属性-增-点语法和中括号语法区别</title>
+    </head>
+    <body>
+        <script>
+            var dog = {name:"马志强",age:70};
+
+            // (1)
+            // 当变量不符合命名规范的时候  那么点语法不可以使用
+            // dog.d-type = "雪纳瑞";
+            // console.log(dog);
+
+            // dog["d-type"] = "边牧";
+            // console.log(dog);
+
+            // (2)
+            // 当属性是变量替换的时候必须要使用中括号语法  下面是错的
+            // var a = "gender";
+            // dog.a = "公";
+
+            // console.log(dog);
+
+            var a = "gender";
+            dog[a] = '公';
+
+            console.log(dog);
+
+
+
+        </script>
+    </body>
+</html>

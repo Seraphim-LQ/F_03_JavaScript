@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <script>
+            /* 
+                网页是自上向下加载的，如果将js代码编写到网页的上边，
+                    js代码在执行时，网页还没有加载完毕，这时会出现无法获取到DOM对象的情况
+
+                    window.onload 事件会在窗口中的内容加载完毕之后才触发
+                    document的DOMContentLoaded事件会在当前文档加载完毕之后触发
+
+                    如何解决这个问题：
+                        1. 将script标签编写到body的最后（*****优先级最高）
+                        2. 将代码编写到window.onload的回调函数中
+                        3. 将代码编写到document对象的DOMContentLoaded的回调函数中（执行时机更早）
+                        4. 将代码编写到外部的js文件中，然后以defer的形式进行引入（执行时机更早，早于DOMContentLoaded）（*****）
+            
+            
+            */
+
+            // btn还没有加载，直接为null
+            // const btn = document.getElementById("btn")
+            // console.log(btn)
+            
+
+            // 第2种. 将代码编写到window.onload的回调函数中
+            // window.onload = function () {
+            //     const btn = document.getElementById("btn")
+            //     console.log(btn)
+            // }
+            // window.addEventListener("load", function () {
+            //     const btn = document.getElementById("btn")
+            //     alert(btn)
+            // })
+
+            // 第三种3. 将代码编写到document对象的DOMContentLoaded的回调函数中（执行时机更早）
+            document.addEventListener("DOMContentLoaded", function () {
+                const btn = document.getElementById("btn")
+                alert(btn)
+            })
+
+
+            // 注意，第二种和第三种的区别是，第二种要等待所有Document加载完毕后再执行，例如在页面中内嵌一个iframe，
+            // 这样这个页面就有两个Document，2个Document都加载完成才会执行script，但是DOMContentLoaded不会等iframe的页面加载完成，只要主页面加载完就执行
+        </script>
+
+        <!-- 第四种 -->
+        <!-- <script defer src="./script/script.js"></script> -->
+    </head>
+    <body>
+        <button id="btn">点我一下</button>
+
+        <iframe src="https://www.lilichao.com" frameborder="0"></iframe>
+
+        <!-- 第一种解决方式  1. 将script标签编写到body的最后（*****） -->
+        <script>
+            // const btn = document.getElementById("btn")
+            // console.log(btn)
+        </script>
+    </body>
+</html>

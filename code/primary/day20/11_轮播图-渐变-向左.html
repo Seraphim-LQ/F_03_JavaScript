@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title></title>
+		<style>
+			*{
+				margin: 0;
+				padding: 0;
+			}
+			ul,li{
+				list-style: none;
+			}
+			
+			img{
+				display: block;
+				/*vertical-align: middle;*/
+			}
+			
+			a{
+				text-decoration: none;
+			}
+			
+			input{
+				outline: none;
+			}
+			
+			.clearFix:after{
+				content: '';
+				display: table;
+				clear: both;
+			}
+			
+			#box{
+				position: relative;
+				width: 600px;
+				height: 300px;
+				margin: 50px auto;
+				/* overflow: hidden; */
+			}
+			
+			#box .list{
+				position: absolute;
+				width: 3000px;
+				height: 300px;
+			}
+			
+			#box .list li{
+				float: left;
+				width: 600px;
+				height: 300px;
+			}
+			
+			#box .list li img{
+				width: 600px;
+				height: 300px;
+			}
+			
+			
+			#box span{
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 50px;
+				height: 100px;
+				background-color: rgba(200,200,200,.7);
+				font-size: 50px;
+				text-align: center;
+				line-height: 100px;
+				color: white;
+				opacity: 0;
+				transition: opacity 2s;
+			}
+			#box .left{
+				left: 0;
+			}
+			#box .right{
+				right: 0;
+			}
+			
+			#box .iconList{
+				position: absolute;
+				left: 50%;
+				transform: translateX(-50%);
+				bottom: 10px;
+				overflow: hidden;
+			}
+			
+			#box .iconList li{
+				float: left;
+				width: 40px;
+				height: 40px;
+				margin-right: 10px;
+				border-radius: 50%;
+				background-color: gray;
+			}
+			
+			#box .iconList li.current{
+				background-color: red;
+			}
+			
+			
+		</style>
+	</head>
+	<body>
+		<div id="box">
+			<ul class="list">
+				<li><img src="img/1.jpg"/></li>
+				<li><img src="img/2.jpg"/></li>
+				<li><img src="img/3.jpg"/></li>
+				<li><img src="img/4.jpg"/></li>
+				<li><img src="img/5.jpg"/></li>
+			</ul>
+			
+			<span class="left">  <  </span>
+			<span class="right">  >  </span>
+			
+			
+			<ul class="iconList">
+				<li class="current"></li>
+				<li></li>
+				<li></li>
+				<li></li>
+				<li></li>
+			</ul>
+		</div>
+		
+		<script type="text/javascript">
+			var box = document.querySelector('#box');
+            var span_list = document.querySelectorAll('span');
+			var ul = document.querySelector('#box .list');
+
+
+			// （1）移入展示左右按钮
+			//#region 
+            box.onmouseover = function(){
+                span_list[0].style.opacity = 1;
+                span_list[1].style.opacity = 1;
+            }
+            box.onmouseout = function(){
+                span_list[0].style.opacity = 0;
+                span_list[1].style.opacity = 0;
+            }
+			
+			//#endregion
+
+			// （2）瞬变-向右
+			// #region
+			// span_list[1].onclick = function(){
+			// 	var startX = ul.offsetLeft;
+			// 	var move_dis = -600;
+			// 	var endX = startX + move_dis;
+			// 	ul.style.left = endX + 'px';
+			// }
+			// #endregion
+			
+			// （3）瞬变-向左
+			//#region 
+			// span_list[0].onclick = function(){
+			// 	var startX = ul.offsetLeft;
+			// 	var move_dis = 600;
+			// 	var endX = startX + move_dis;
+			// 	ul.style.left = endX + 'px';
+			// }
+			// #endregion
+
+			// （4）瞬变-封装
+			//#region 
+			// function move(flag){
+			// 	var startX = ul.offsetLeft;
+			// 	var move_dis;
+			// 	if(flag){
+			// 		move_dis = -600;
+			// 	}else {
+			// 		move_dis = 600;
+			// 	}
+			// 	var endX = startX + move_dis;
+			// 	ul.style.left = endX + 'px';
+
+			// }
+
+
+			// span_list[1].onclick = function(){
+			// 	move(true);
+			// }
+
+			// span_list[0].onclick = function(){
+			// 	move(false);
+			// }
+			//#endregion
+
+			var timer = null;
+			// （5）渐变-向右
+			// a.点击一次什么时候会停止？
+			// 答：一张图片移动完毕之后 会停止
+			// b.怎么来停止移动？
+			// 答：清除定时器
+			span_list[1].onclick = function(){
+				// 一张图片移动完毕之后的偏移量
+				var startX = ul.offsetLeft;
+				var move_dis = -600;
+				var lastX = startX + move_dis;
+
+
+				timer = setInterval(function(){
+					var startX = ul.offsetLeft;
+					var move_dis = -30;
+					var endX = startX + move_dis;
+					if(endX == lastX) {
+						clearInterval(timer);
+					}
+					ul.style.left = endX + 'px';
+				},30);
+			}
+
+			// （6）渐变-向左
+			span_list[0].onclick = function(){
+				var startX = ul.offsetLeft;
+				var move_dis = 600;
+				var lastX = startX + move_dis;
+
+				timer = setInterval(function(){
+					var startX = ul.offsetLeft;
+					var move_dis = 30;
+					var endX = startX + move_dis;
+
+					if(endX == lastX) {
+						clearInterval(timer);
+					}
+					ul.style.left = endX + 'px';
+				},30);
+			}
+
+
+			// （7）渐变-封装
+
+			// （8） 无限轮播
+			// （9） 图片联动小圆点
+			// （10）小圆点联动图片
+			// （11）自动轮播
+			// （12）移入悬停
+			// （13）定时器叠加
+		
+		</script>
+	</body>
+</html>

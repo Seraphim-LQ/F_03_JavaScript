@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_面向对象-为什么要学习继承</title>
+    </head>
+    <body>
+        <script>
+            function Teddy(){
+                // this.run = function(){
+                //     console.log('跑的很好');
+                // }
+            }
+
+            function Bull(){
+                // this.run = function(){
+                //     console.log('跑的很好');
+                // }
+            }
+
+            // 最初学习原型的目的
+            // 关于一个构造函数的内存浪费问题
+            // Teddy.prototype.run = function(){
+            //     console.log('跑的很好');
+            // }
+            // var t1 = new Teddy();
+            // var t2 = new Teddy();
+            // console.log(t1.run == t2.run);//true
+
+            // 现在情况升级
+            // 多个构造函数使用同一个方法
+            // 如果绑定到Object原型上会出现一个问题就是花  土 桌子等等都可以跑了
+            Object.prototype.run = function(){
+                console.log(1111);
+            }
+            var t1 = new Teddy();
+            var b1 = new Bull();
+            console.log(t1.run == b1.run);//true
+            
+
+        </script>
+    </body>
+</html>

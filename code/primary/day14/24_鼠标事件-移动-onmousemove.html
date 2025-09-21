@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>24_鼠标事件-移动-onmousemove</title>
+        <style>
+            div {
+                width: 400px;
+                height: 400px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.onmousemove = function(){
+                console.log(11111);
+            }
+        </script>
+    </body>
+</html>

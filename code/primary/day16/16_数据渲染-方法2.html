@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_数据渲染-方法2</title>
+    </head>
+    <body>
+        <ul></ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+
+            var arr = ['张三丰','张无忌','张翠山'];
+
+            var str = '';
+
+            for(var i = 0; i < arr.length; i++){
+                str += '<li>' + arr[i] + '</li>';
+            }
+
+            ul.innerHTML = str;
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>10_键盘事件-键码</title>
+    </head>
+    <body>
+        <input type="text">
+
+        <script>
+            var inp = document.querySelector('input');
+
+            // function中一个参数 叫做事件对象  我们一般称之为event 或着 e
+            inp.onkeyup = function(event){
+                // C是大写的 keycode不区分小写大写
+                console.log(event.keyCode);
+            }
+        </script>
+    </body>
+</html>

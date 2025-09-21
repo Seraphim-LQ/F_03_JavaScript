@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_递归-案例练习-使用递归打印十次bkpp哈哈哈</title>
+    </head>
+    <body>
+        <script>
+
+            var n = 1;
+
+            function f1(){
+                console.log('bkpp哈哈哈' + n);
+                n++;
+
+                if(n == 11) {
+                    return;
+                }
+                
+                // f1();
+                arguments.callee();
+            }
+
+            f1();
+        </script>
+    </body>
+</html>

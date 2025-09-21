@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_案例练习</title>
+    </head>
+    <body>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+        <button class="sub">-</button>
+        <span>1</span>
+        <button class="add">+</button><br>
+
+        <script>
+            var add_list = document.querySelectorAll('.add');
+
+            for(var i = 0; i < add_list.length; i++) {
+                add_list[i].onclick = function(){
+                    this.previousElementSibling.innerHTML++;
+                }
+            }
+
+            var sub_list = document.querySelectorAll('.sub');
+
+            for(var j = 0; j < sub_list.length; j++) {
+                sub_list[j].onclick = function(){
+                    var n = this.nextElementSibling.innerHTML;
+                    if(n > 0) {
+                        n--;
+                        this.nextElementSibling.innerHTML = n;
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>

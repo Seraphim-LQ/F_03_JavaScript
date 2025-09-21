@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_排他思想2-点击任意一个li，将当前的li的内容修改为哈哈，其他的li的内容修改为呵呵</title>
+    </head>
+    <body>
+        <ul>
+            <li>我是列表项1</li>
+            <li>我是列表项2</li>
+            <li>我是列表项3</li>
+            <li>我是列表项4</li>
+            <li>我是列表项5</li>
+            <li>我是列表项6</li>
+        </ul>
+        
+        <script>
+            var li_list = document.querySelectorAll('li');
+
+            for(var i = 0; i < li_list.length; i++){
+                // 以下的应用场景是就想在事件回调函数中
+                // 使用后外部的for循环的下标
+                li_list[i].index = i;
+                console.log(i)
+                li_list[i].onclick = function(){
+                    for(var j = 0; j < li_list.length; j++){
+                        li_list[j].innerHTML = '呵呵';
+                    }
+
+                    li_list[this.index].innerHTML = '哈哈';
+                }
+            }
+        </script>
+    </body>
+</html>

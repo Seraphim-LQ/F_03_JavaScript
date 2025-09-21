@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_call方法</title>
+    </head>
+    <body>
+        <script>
+            function Dog(name){
+                this.name = name;
+                this.eat = function(){
+                    console.log(this);
+                    console.log('翔');
+                }
+            }
+
+            function Person(name) {
+                this.name = name;
+            }
+
+            var dog = new Dog('旺财');
+            var person = new Person('马志强');
+
+            // call方法把方法的调用者 修改为了第一个参数，也就是person
+            // call会改变this的指向    
+            dog.eat.call(person);
+
+
+
+
+        </script>
+    </body>
+</html>

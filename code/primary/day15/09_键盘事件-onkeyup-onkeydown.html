@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_键盘事件-onkeyup-onkeydown</title>
+    </head>
+    <body>
+        <input type="text">
+
+        <script>
+            var inp = document.querySelector('input');
+
+            // 当按下之后 会一直来触发  这种情况并不好  我们使用的很少
+            // inp.onkeydown = function(){
+            //     console.log(111111);
+            // }
+
+            // 
+            inp.onkeyup = function(){
+                console.log(2222222);
+            }
+        </script>
+    </body>
+</html>

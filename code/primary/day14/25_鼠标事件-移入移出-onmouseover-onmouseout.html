@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>25_鼠标事件-移入移出-onmouseover-onmouseout</title>
+        <style>
+            div {
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.onmouseover = function(){
+                this.style.backgroundColor = 'yellow';
+            }
+
+            div.onmouseout = function(){
+                this.style.backgroundColor = '';
+            }
+        </script>
+    </body>
+</html>

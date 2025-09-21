@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>07_创建数组-方法1</title>
+    </head>
+    <body>
+        <script>
+
+            var carArr = new Array();
+
+            carArr[0] = '大G';
+            carArr[1] = '迈巴赫';
+            carArr[2] = '揽胜';
+
+            // 这种情况不会发生  但是如果发生了 中间间隔的数据则会变成空
+            carArr[4] = '大劳';
+            carArr[4] = 'q7';
+            carArr[5] = null;
+
+
+            console.log(carArr);
+            console.log(carArr[3]);//undefined
+
+
+
+        </script>
+    </body>
+</html>

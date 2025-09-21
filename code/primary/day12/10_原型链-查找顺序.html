@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>10_原型链-查找顺序</title>
+    </head>
+    <body>
+        <script>
+            function Villa(size,price){
+                this.size = size;
+                this.price = price;
+                // 先查找这里
+                // this.live = function(){
+                //     console.log('构造函数');
+                // }
+            }
+
+            // 在查找Villa.prototype里面
+            // Villa.prototype.live = function(){
+            //     console.log('Villa原型对象');
+            // }
+
+            // 然后再去Object.prototype
+            // Object.prototype.live = function(){
+            //     console.log('Object原型对象');
+            // }
+
+            // 都没有直接报错
+            var v1 = new Villa(100,111000);
+            v1.live();
+
+
+        </script>
+    </body>
+</html>

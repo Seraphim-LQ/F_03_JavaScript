@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_递归-案例练习-阶乘</title>
+    </head>
+    <body>
+        <script>
+            // var result = 1;
+
+            // for(var i = 5; i >= 1; i--){
+            //     result *= i;
+            // }
+
+            // console.log(result);
+
+            // ----------------------------
+
+            function f(n){
+                if(n == 1){
+                    return 1;
+                }
+                return n * f(n - 1);
+            }
+
+            var result = f(5);
+            console.log(result);
+
+        </script>
+    </body>
+</html>

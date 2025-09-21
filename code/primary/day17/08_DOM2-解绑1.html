@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_DOM2-解绑1</title>
+    </head>
+    <body>
+
+        <button class="btn1">绑定</button>
+
+        <button class="btn2">解绑</button>
+
+        <script>
+            // function f1(){}
+            // function f2(){}
+            // console.log(f1 == f2);
+
+            var btn1 = document.querySelector('.btn1');
+
+            btn1.addEventListener('click',function(){
+                console.log(11111);
+            });
+
+
+            var btn2 = document.querySelector('.btn2');
+
+            // 无法解绑，因为这个function不是同一个function
+            btn2.addEventListener('click',function(){
+                btn1.removeEventListener('click',function(){
+                    console.log(11111);
+                });
+            });
+        </script>
+    </body>
+</html>

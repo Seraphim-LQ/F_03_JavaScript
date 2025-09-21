@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>24_事件委派-基本使用1</title>
+        <!-- + 事件委派也叫做事件委托也叫做事件代理
+        + 事件委派过程当中依赖了事件冒泡
+        + 事件冒泡的好处就是可以进行事件委派
+        + **把子元素的事件监听添加给父（祖先）元素，把子元素发生的事件委托给父元素进行处理** -->
+    </head>
+    <body>
+        <ul>
+            <li>洱海</li>
+            <li>鼓浪屿</li>
+            <li>三亚</li>
+            <li>南沙群岛</li>
+            <li>西双版纳</li>
+            <li>那木措</li>
+        </ul>
+
+        <script>
+            // DOM 0 的写法
+            var ul = document.querySelector('ul');
+
+            // 这两个函数直接绑定在li父元素ul上，只绑定了2个，要是绑定在li上，太浪费内存了，每个li都要绑定两个
+            ul.onmouseover = function(event){
+                if(event.target.nodeName == 'LI') {
+                    event.target.style.backgroundColor = 'yellow';
+                }
+            }
+
+            ul.onmouseout = function(event){
+                if(event.target.nodeName == 'LI') {
+                    event.target.style.backgroundColor = '';
+                }
+            }
+
+            // DOM2 的写法
+            // var ul = document.querySelector('ul');
+            // function f1(event){
+            //     if(event.target.nodeName == 'LI'){
+            //         event.target.style.backgroundColor = 'yellow';
+            //     }
+            // }
+            // function f2(event){
+            //     if(event.target.nodeName == 'LI') {
+            //             event.target.style.backgroundColor = '';
+            //         }
+            // }
+            // ul.addEventListener('mouseover',f1);
+            // ul.addEventListener('mouseout',f2);
+
+        </script>
+    </body>
+</html>

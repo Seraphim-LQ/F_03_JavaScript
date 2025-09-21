@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>06_案例练习-点击加和减来修改数据</title>
+    </head>
+    <body>
+        <button>-</button>
+        <span id="s1">1</span>
+        <button id="add">+</button>
+
+        <script>
+            var add = document.getElementById('add');
+            var span = document.getElementById('s1');
+
+            add.onclick = function(){
+                // 获取span的内容
+                var n = span.innerHTML;
+                // 然后加1
+                n++;
+                // 将加一之后的结果再赋值给span的内容
+                span.innerHTML = n;
+            }
+
+        </script>
+    </body>
+</html>

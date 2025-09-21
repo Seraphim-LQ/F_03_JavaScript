@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>18_节点-改</title>
+    </head>
+    <body>
+        <ul>
+            <li>小时代1</li>
+            <li>上海堡垒</li>
+            <li>小时代2</li>
+            <li>小时代3</li>
+        </ul>
+
+        <script>
+            var old_li = document.querySelector('ul li:nth-child(2)');
+
+            var new_li = document.createElement('li');
+            new_li.innerHTML = '夏至未至';
+
+            var ul = document.querySelector('ul');
+
+            ul.replaceChild(new_li,old_li);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_原型链-基本使用</title>
+    </head>
+    <body>
+        <script>
+            function Villa(size,price){
+                this.size = size;
+                this.price = price;
+            }
+
+            Object.prototype.live = function(){
+                console.log('住的很好');
+            }
+
+            var v1 = new Villa(100,100000);
+            v1.live();
+        </script>
+    </body>
+</html>

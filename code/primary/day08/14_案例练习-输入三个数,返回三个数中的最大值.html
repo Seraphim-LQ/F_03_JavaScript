@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_案例练习-输入三个数,返回三个数中的最大值</title>
+    </head>
+    <body>
+        <script>
+            var n1 = Number(prompt('number1'));
+            var n2 = Number(prompt('number2'));
+            var n3 = Number(prompt('number3'));
+
+            function f1(n1,n2,n3){
+                return n1 > n2 ? n1 > n3 ? n1 : n3 : n2 > n3 ? n2 : n3;
+            }
+
+            var result = f1(n1,n2,n3);
+            console.log(result);
+        </script>
+    </body>
+</html>

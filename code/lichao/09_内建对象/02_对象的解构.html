@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <script>
+            // 对象解构，变量名与属性名必须一致，否则无法解构
+            const obj = { name: "孙悟空", age: 18, gender: "男" }
+            // let { name, age, gender } = obj // 声明变量同时解构对象
+
+
+
+            // 注意这里，必须用（）括起来
+            let name, age, gender
+            ;({ name, age, gender } = obj)
+
+
+
+            let { address } = obj // 没有的属性返回undefined
+            // console.log(name, age, gender)
+
+            // 这里是设置别名，把obj中的name赋值给变量a
+            // address:d="花果山" 别名 + 默认值
+            let {name:a, age:b, gender:c, address:d="花果山"} = obj
+            console.log(a, b, c, d)
+        </script>
+    </head>
+    <body></body>
+</html>

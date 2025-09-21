@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_js四种输出方式-document-write-innerHTML</title>
+    </head>
+    <body>
+
+        <div id="d1">
+            注意力集中
+        </div>
+
+        <script>
+            // （3）document.write
+            document.write("<h1>希望大家下午别困</h1>");
+
+            // （4）innerHTML
+            // 获取标签中间的内容
+            var d1 = document.getElementById('d1');
+            console.log(d1.innerHTML);
+
+            // 设置标签中间的内容
+            var d1 = document.getElementById('d1');
+            d1.innerHTML = '还是注意力集中 focus';
+        </script>
+    </body>
+</html>

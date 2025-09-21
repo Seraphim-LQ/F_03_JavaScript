@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul>
+        <li>我是列表项1</li>
+        <li>我是列表项2</li>
+        <li>我是列表项3</li>
+        <li>我是列表项4</li>
+        <li>我是列表项5</li>
+        <li>我是列表项6</li>
+    </ul>
+
+    <script>
+        var li_list = document.querySelectorAll('li');
+        for( var i = 0; i < li_list.length; i++){
+            li_list[i].onclick = function(){
+                for(var j=0; j < li_list.length; j++){
+                    li_list[j].innerText = '呵呵'
+                }
+                this.innerText = "哈哈"
+            }
+        }
+    </script>
+</body>
+</html>

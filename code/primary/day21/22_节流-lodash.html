@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_节流-lodash</title>
+        <style>
+            div {
+                width: 300px;
+                height: 300px;
+                border: 1px solid black;
+            }
+        </style>
+    </head>
+    <body>
+        <div>1</div>
+
+        <script src="./js/lodash.js"></script>
+
+        <script>
+            var div = document.querySelector('div');
+
+            function move(){
+                div.innerHTML++;
+            }
+
+            div.addEventListener('mousemove',_.throttle(move,2000));
+        </script>
+    </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_原型对象-显式原型-隐式原型</title>
+    </head>
+    <body>
+        <script>
+            // 构造函数/函数对象
+            function Villa(size,price){
+                this.size = size;
+                this.price = price;
+            }
+
+            // （1）任何的构造函数/函数对象 都有一个属性叫做prototype
+            // 我们prototype叫做显式原型属性
+
+            // prototype一般有两个属性
+            // constructor: ƒ Villa(size,price)
+            // [[Prototype]]: Object 也可以叫做——proto
+            // 如果你想看函数对象的结构 请是使用console.dir
+            // console.dir(Villa);
+
+
+            // （2）通过构造函数/函数对象  创建出来的对象 都有一个属性叫做__proto__
+            // __proto__属性的值是
+            // constructor: ƒ Villa(size,price)
+            // [[Prototype]]: Object
+
+            // chrome浏览器的__proto__变成了 [[prototype]]
+            // firefox浏览器的__proto__变成了<prototype>
+            // ie浏览器的__proto__没有变化
+            
+            // 无论怎么变 我们在使用的时候依然使用的是__proto__
+            // 因为变化的之后属性 不符合命名规范
+            
+            var v1 = new Villa(100,70000);
+            console.log(v1);
+
+
+            // (3) 一个构造函数/函数对象的prototype的属性值和通过构造函数/函数对象
+            // 实例化出来的对象v1的__proto__的属性值是同一个对象
+
+            var v1 = new Villa(100,70000);
+            console.log(Villa.prototype == v1.__proto__);//true
+            
+
+
+        </script>
+    </body>
+</html>

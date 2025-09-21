@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_switch-case语句-后面可以跟的数据类型</title>
+    </head>
+    <body>
+        <script>
+            // string
+            // var n = prompt('请输入要测试的数据');
+
+            // switch(n) {
+            //     case '1':
+            //         console.log('哈哈哈');
+            //         break;
+            //     case '2':
+            //         console.log('呵呵呵');
+            //         break;
+            // }
+
+
+            // number
+            // var n = Number(prompt('请输入要测试的数据'));
+
+            // switch(n) {
+            //     case 1:
+            //         console.log('哈哈哈');
+            //         break;
+            //     case 2:
+            //         console.log('呵呵呵');
+            //         break;
+            // }
+
+            // boolean
+            var n = Boolean(prompt('请输入要测试的数据'));
+
+            switch(n) {
+                case true:
+                    console.log('哈哈哈');
+                    break;
+                case false:
+                    console.log('呵呵呵');
+                    break;
+            }
+
+            // case后面可以放 string  number boolean 但是实际的企业级开发中
+            // 我们一般使用的是string类型 因为没有那一步类型转换
+        </script>
+    </body>
+</html>

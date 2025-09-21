@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>16_函数参数的高级-实参的个数</title>
+    </head>
+    <body>
+        <script>
+            function f1(){
+                // 获取实参的个数
+                console.log(arguments.length); 
+
+                // arguments是一个数组
+                console.log(arguments[0]);
+                console.log(arguments[1]);
+
+                // arguments只能在函数体内 来使用
+            }
+
+
+            f1(1,2,3,4,5);
+        </script>
+    </body>
+</html>

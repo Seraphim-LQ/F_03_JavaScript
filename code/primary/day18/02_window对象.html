@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_window对象</title>
+        <style>
+            div {
+                width: 100px;
+                height: 20px;
+                border: 1px solid black;
+                border-radius: 20px;
+                text-align: center;
+                line-height: 20px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body style="height: 3000px;">
+        <div>登录</div>
+        <script>
+            // (1)所有的全局属性和全局函数 都是存在window对象上的
+            var a = 1;
+            function f1(){}
+            console.log(window.a);
+            window.f1();
+
+            // (2)doucment对象也是window对象下的
+            console.log(window.document);
+
+            // (3)window.onload 等待页面加载完毕之后在次执行
+            // (4)window.alert和window.prompt都是window对象下的
+
+            // (5)window.confirm
+            // 如果点击确定 返回的是true 点击取消返回的是false
+            // var flag = window.confirm('你确定删除吗？');
+            // console.log(flag);
+
+            // (6)window.open
+            var div = document.querySelector('div');
+            div.onclick = function(){
+                // open方法默认情况下是打开一个新的网页  也就是默认值是_blank
+                // 如果第二个参数设置为_self则会在当前打开一个的网页
+                window.open('https://www.baidu.com',"_self");
+            }
+
+            // (7) window.onresize
+            window.onresize = function(){
+                console.log(1111);
+            }
+
+            // (8) window.onscroll
+            window.onscroll = function(){
+                console.log(2222);
+            }
+
+        </script>
+    </body>
+</html>

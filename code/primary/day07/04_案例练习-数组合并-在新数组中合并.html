@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>04_案例练习-数组合并-在新数组中合并</title>
+    </head>
+    <body>
+        <script>
+            var new_arr = [];
+
+            var arr = [1,2,3,4];
+            
+            var arr1 = [5,6,7,8];
+
+            for(var i = 0; i < arr.length; i++){
+                new_arr[new_arr.length] = arr[i];
+            }
+
+            for(var i = 0; i < arr1.length; i++){
+                new_arr[new_arr.length] = arr1[i];
+            }
+
+            console.log(new_arr);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>17_new关键字作用-构造函数当做构造函数来使用</title>
+    </head>
+    <body>
+        <script>
+            function Person(name,age){
+                this.name = name;
+                this.age = age;
+                this.eat = function(){
+                    console.log('泡面');
+                }
+            }
+            var p = new Person('zs',18);
+            console.log(p);
+        </script>
+    </body>
+</html>

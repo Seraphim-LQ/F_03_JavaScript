@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_setter方法</title>
+    </head>
+    <body>
+        <script>
+            var person = {
+                name:'ls',
+                set setAge(a){
+                    this.age = a;
+                }
+            }
+
+            person.setAge = 18;
+
+            console.log(person);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_案例练习-鼠标移入高亮</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            ul {
+                width: 200px;
+                height: 150px;
+                border: 1px solid black;
+            }
+
+            li {
+                width: 200px;
+                height: 50px;
+                text-align: center;
+                line-height: 50px;
+                list-style: none;
+                background-color: red;
+            }
+
+            ul li:nth-child(2) {
+                border-top: 1px solid #000;
+                border-bottom: 1px solid #000;
+                box-sizing: border-box;
+            }
+
+            a {
+                text-decoration: none;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <ul>
+            <li><a href="#">棉拖鞋</a></li>
+            <li><a href="#">棉裤</a></li>
+            <li><a href="#">毛裤</a></li>
+        </ul>
+
+        <script>
+            var li_list = document.querySelectorAll('li');
+            
+            for(var i = 0; i < li_list.length; i++) {
+                li_list[i].onmouseenter = function(){
+                    this.style.backgroundColor = 'hotpink';
+                }
+
+                li_list[i].onmouseleave = function(){
+                    this.style.backgroundColor = '';
+                }
+            }
+        </script>
+    </body>
+</html>

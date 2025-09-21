@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>06_DOM2-绑定1</title>
+    </head>
+    <body>
+        <button>按钮</button>
+
+        <script>
+            var btn = document.querySelector('button');
+
+            // 参数1：事件类型 但是不加on
+            // 参数2：事件的回调函数
+            btn.addEventListener('click',function(){
+                console.log(1111);
+            });
+        </script>
+    </body>
+</html>

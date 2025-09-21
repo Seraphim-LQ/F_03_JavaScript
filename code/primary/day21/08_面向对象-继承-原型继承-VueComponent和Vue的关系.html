@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_面向对象-继承-原型继承-VueComponent和Vue的关系</title>
+    </head>
+    <body>
+        <script>
+            function Vue(){
+            }
+
+            Vue.prototype.$mount = function(){
+                console.log(1111);
+            }
+
+            function VueComponent(){
+            }
+
+            // 两种方法
+            // VueComponent.prototype = new Vue();
+            VueComponent.prototype.__proto__ = Vue.prototype;
+
+            var vc = new VueComponent();
+            vc.$mount();
+
+        </script>
+    </body>
+</html>

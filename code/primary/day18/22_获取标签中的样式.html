@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_获取标签中的样式</title>
+
+        <style>
+            div {
+                height: 201px;
+                background-color: aqua;
+            }
+        </style>
+
+    </head>
+    <body>
+        <div style="width: 200px;">
+
+        </div>
+
+        <script>
+            // 行内的样式 是可以获取的 
+            // 内部的样式 是不可以获取的
+
+            // 由于内部的样式  是不可以直接通过dom对象获取的 所以我们要学习12个属性来专门
+            // 获取内部和外部样式的属性
+            var div = document.querySelector('div');
+            console.log(div.style.width);
+            console.log(div.style.height);
+        </script>
+    </body>
+</html>

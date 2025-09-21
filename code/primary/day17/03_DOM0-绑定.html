@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_DOM0-绑定</title>
+    </head>
+    <body>
+        <button>按钮</button>
+
+        <script>
+            var btn = document.querySelector('button');
+
+            // 让事件源和事件的回调函数绑定
+            btn.onclick = function(){
+                console.log(1111);
+            }
+        </script>
+    </body>
+</html>

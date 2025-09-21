@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>16_排他思想-事件回调函数中的this</title>
+        <style>
+            div {
+                width: 200px;
+                height: 200px;
+                border: 1px solid black;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+            // 事件回调函数中的this代表的是事件源  这里也就是div
+            div.onclick = function(){
+                console.log(this);
+            }
+        </script>
+    </body>
+</html>

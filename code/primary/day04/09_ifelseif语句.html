@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_ifelseif语句</title>
+    </head>
+    <body>
+        <script>
+            // 输入分数
+            // 如果大于等于90   输出优秀
+            // 如果大于等于80   输出良好
+            // 如果大于等于70   输出中等
+            // 如果大于等于60   输出及格
+            // 否则            输出不及格
+
+
+            // if else if语句结构
+            // if(boolean表达式){
+            //     如果是true的结果执行的代码
+            // }else if(boolean表达式){
+            //     如果是true的结果执行的代码
+            // }
+
+            // 适用的场景是 多个条件的时候 我们使用的是if else if
+
+            var score = prompt('请输入您的成绩');
+
+            if(score >= 90) {
+                console.log('优秀，蒂花之秀，陈独秀,秀儿');
+            }else if(score >= 80) {
+                console.log('良好');
+            }else if(score >= 70) {
+                console.log('中等');
+            }else if(score >= 60) {
+                console.log('及格');
+            }else {
+                console.log('不及格');
+            }
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>17_数组方法-map</title>
+    </head>
+    <body>
+        <script>
+            // 将数组的元素平方 返回到一个新的数组中
+
+
+            // 原来的写法
+            // var arr = [1,2,3,4,5];
+            // var new_arr = [];
+            // for(var i = 0; i < arr.length; i++){
+            //     new_arr[new_arr.length] = arr[i] * arr[i];
+            // }
+            // console.log(new_arr);
+
+            // --------------------------
+            var arr = [1,2,3,4,5];
+
+            // **作用：**
+            // - 1.可以循环遍历数组中的每一项数据
+            // - 2.可以对循环遍历到的每一项数据进行操作
+            // - 3.可以直接将return后面的数据添加到一个新的数组中
+            // 新的数组的名字 就是返回值
+
+            var result = arr.map(function(item,index,arr){
+                // 遍历每一个元素的时候 可以对元素操作 并且返回给新数组
+                return item * item;
+            });
+
+            console.log(result);
+        </script>
+    </body>
+</html>

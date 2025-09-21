@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_call方法-传参</title>
+    </head>
+    <body>
+        <script>
+            function Dog(name){
+                this.name = name;
+                this.eat = function(a,b){
+                    console.log('狗粮' + a + b);
+                }
+            }
+
+            function Person(name){
+                this.name = name;
+            }
+
+            var dog = new Dog('黑豹');
+
+            var person = new Person('马志强');
+
+            dog.eat.call(person,1,2);
+        </script>
+    </body>
+</html>

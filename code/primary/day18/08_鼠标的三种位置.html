@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_鼠标的三种位置</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            div {
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+                margin-left: 30px;
+            }
+        </style>
+    </head>
+    <body style="height: 3000px;">
+        <div>
+
+        </div>
+
+        <script>
+            // offsetX  offsetY  这是鼠标到div边界的距离
+            // 拿的是鼠标相对自身元素的水平距离和垂直距离   
+            // 相对的是自身元素左上角（以自身元素左上角为原点）, 这里是div
+
+
+            // pageX pageY     这是针对鼠标到页面顶部的距离      
+            // 拿的是鼠标相对页面（第一屏)的水平距离和垂直距离   
+            // 相对的是页面的左上角（以页面左上角为原点） 
+
+            // clientX& clientY  这是针对于鼠标到浏览器的距离   
+            // 拿的是鼠标相对**视口**的 水平距离和垂直距离  
+            // 相对的是视口的左上角（以视口左上角为原点）
+            var div = document.querySelector('div');
+
+            div.onclick = function(event){
+                console.log(event);
+            }
+        </script>
+    </body>
+</html>

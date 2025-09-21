@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>18_案例练习-收银程序</title>
+    </head>
+    <body>
+        <script>
+            var price = prompt('请输入单价');
+
+            var num = prompt('请输入数量');
+
+
+            var totalPrice = price * num;
+
+            if(totalPrice >= 500) {
+                totalPrice = totalPrice * 8 / 10;
+            }
+
+            var payMoney = prompt('请您支付' + totalPrice + '元');
+
+            if(payMoney >= totalPrice) {
+                alert('找零' + (payMoney - totalPrice));
+            }else {
+                alert('你xxxx');
+            }
+        </script>
+    </body>
+</html>

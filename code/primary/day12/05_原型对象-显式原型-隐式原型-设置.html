@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_原型对象-显式原型-隐式原型</title>
+    </head>
+    <body>
+        <script>
+            function Villa(size,price){
+                this.size = size;
+                this.price = price;
+            }
+            // 显式原型：prototype   一般用来设置属性和方法
+            // 隐式原型：__proto__   一般用来查找属性和方法
+
+            // 原型对象上可以绑定属性和方法
+            // 如果构造函数中没有属性和方法就去原型上找
+            // Villa.prototype.live = function(){
+            //     console.log('住的很舒服');
+            // }
+            // Villa.prototype.vStyle = '新中式';
+
+
+            var v1 = new Villa(100,10000);
+            v1.live();
+            console.log(v1.vStyle);
+        </script>
+    </body>
+</html>

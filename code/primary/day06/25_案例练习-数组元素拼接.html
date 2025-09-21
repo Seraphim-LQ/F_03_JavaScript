@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>25_案例练习-数组元素拼接</title>
+    </head>
+    <body>
+        <script>
+            var arr = ['上门龙婿','网络爽文','斗罗大陆','斗破苍穹'];
+
+            // 上门龙婿|网络爽文|斗罗大陆|斗破苍穹
+
+            var str = '';
+
+            for(var i = 0; i < arr.length-1; i++) {
+                str += arr[i] + '|';
+            }
+
+            str += arr[arr.length-1];
+
+            console.log(str);
+
+
+        </script>
+    </body>
+</html>

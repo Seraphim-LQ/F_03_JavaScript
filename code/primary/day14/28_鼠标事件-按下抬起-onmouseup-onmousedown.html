@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>28_鼠标事件-按下抬起-onmouseup-onmousedown</title>
+        <style>
+            div {
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+        <script>
+            var div = document.querySelector('div');
+            div.onmousedown = function(){
+                console.log(111111);
+            }
+
+            div.onmouseup = function(){
+                console.log(222222);
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>18_案例练习-输入一组数字，求平均值的函数</title>
+    </head>
+    <body>
+        <script>
+            function avg(){
+                var sum = 0;
+
+                for(var i = 0; i < arguments.length; i++){
+                    sum += arguments[i];
+                }
+
+                return sum / arguments.length;
+            }
+
+            console.log(avg(1,2,3));
+            console.log(avg(1,2,3,4));
+            console.log(avg(1,2,3,4,5));
+        </script>
+    </body>
+</html>

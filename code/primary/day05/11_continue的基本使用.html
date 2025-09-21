@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_continue的基本使用</title>
+    </head>
+    <body>
+        <script>
+            // 遍历1到10  但是遇到3的时候不打印
+
+            for(var i = 1; i <= 10; i++){
+                if(i == 3){
+                    // 终止本次循环 执行下一次循环
+                    // 这次的循环 不在执行了  下面的代码也不会执行了
+                    continue;
+                }
+                console.log(i);
+            }
+        </script>
+    </body>
+</html>

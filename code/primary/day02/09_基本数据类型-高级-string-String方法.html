@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_基本数据类型-高级-string-String方法</title>
+    </head>
+    <body>
+        <script>
+            // String方法 将其他数据类型的数据 强制转换为string
+
+            // 判断基本数据类型
+            console.log(typeof 'a'); //string
+            console.log(typeof 1); //number
+            console.log(typeof true); //boolean 
+            console.log(typeof undefined); //undefined
+
+
+            // （1）string    ==》 string
+            var str = 'abc';
+            console.log(typeof str); //string
+
+            var str_string = String(str);
+            console.log(typeof str_string);//string
+
+
+            // （2）number    ==》 string
+            var num = 6;
+            console.log(typeof num); //number
+
+            var num_string = String(num);
+            console.log(typeof num_string); //string
+
+
+            // （3）true      ==》 string
+            var bool = true;
+            console.log(typeof bool);//boolean
+
+            var bool_string = String(bool);
+            console.log(typeof bool_string);//string
+
+
+            // （4）undefind  ==》 string
+            var un = undefined;
+            console.log(typeof un);//undefined
+
+            var un_string = String(un);
+            console.log(typeof un_string);//string
+
+
+            // （5）null      ==》 string
+            var n = null;
+            console.log(typeof n);//object
+
+            var n_string = String(n);
+            console.log(typeof n_string); //string
+            console.log(n_string)//null
+        </script>
+    </body>
+</html>

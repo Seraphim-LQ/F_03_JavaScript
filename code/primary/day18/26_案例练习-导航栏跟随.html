@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>26_案例练习-导航栏跟随</title>
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            div {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 1366px;
+                height: 200px;
+                background-color: gainsboro;
+                text-align: center;
+                line-height: 200px;
+            }
+
+            input {
+                outline: none;
+                width: 680px;
+                height: 40px;
+                border-radius: 20px;
+                border: 2px solid orangered;
+            }
+        </style>
+    </head>
+    <body style="height: 3000px;">
+        <div>
+            <input type="text">
+        </div>
+
+        <script>
+
+            var div = document.querySelector('div');
+
+            document.onscroll = function(){
+                var vp_moveDis = document.documentElement.scrollTop;
+
+                if(vp_moveDis >= 200) {
+                    div.style.position = 'fixed';
+                }else {
+                    div.sytle.position = 'static';
+                }
+            }
+        </script>
+    </body>
+</html>

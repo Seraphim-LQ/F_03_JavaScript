@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_运算符-逻辑运算符-或</title>
+    </head>
+    <body>
+        <script>
+            // || 只要有一个是true 那么结果就是true
+            // 语法：
+            // boolean || boolean
+
+            // true || false ==> true
+            console.log(3 > 2 || 1 < 0);
+
+            // false || true ==> true
+            console.log(3 < 2 || 1 > 0);
+
+            // true || true ==> true
+            console.log(3 > 2 || 1 > 0);
+
+            // false || false ==> false
+            console.log(3 < 2 || 1 < 0);
+
+            // 多个或运算符
+            console.log(3 > 2 || 1 < 0 || 5 > 6);
+
+
+
+
+        </script>
+    </body>
+</html>

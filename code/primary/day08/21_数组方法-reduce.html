@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>21_数组方法-reduce</title>
+    </head>
+    <body>
+        <script>
+            var arr = [6,7,8,9,10];
+
+            // 第一个参数是如果有初始值 则是初始值 如果没有初始值则是第一个元素
+            // 第二个参数是元素
+            // 第三个参数是下标
+            // 第四个参数是当前正在操作的数组
+
+
+            // reduce的第二个参数 初始值
+            // 如果有初始值了 那么第一个参数就是初始值
+            // 如果没有初始值  那么数组的第一个元素就是初始值
+
+            // a的值 是返回值  说的直接一点就是a = a + b
+
+            var result = arr.reduce(function(prev,item){
+                // console.log(prev,item);
+                return prev + item;
+            },0);
+
+            console.log(result);
+        </script>
+    </body>
+</html>

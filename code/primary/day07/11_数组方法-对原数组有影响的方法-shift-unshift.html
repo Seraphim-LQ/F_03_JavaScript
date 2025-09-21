@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_数组方法-对原数组有影响的方法-shift-unshift</title>
+    </head>
+    <body>
+        <script>
+            // (3)shift
+            //功能：从数组的头部删除一个
+			//参数：无
+			//返回值：返回删除的那一个元素
+			//这个方法对原数组有影响
+            var arr = [1,2,3,4,5];
+            var result = arr.shift();
+            console.log(arr,result);
+
+
+            // (4)unshift
+            //功能：从数组的头部增加一个或者多个
+			//参数：增加的元素
+			//返回值：返回加入元素后数组的新长度
+			//这个方法对原数组有影响
+            var arr = [1,2,3,4,5];
+            // arr.unshift(0);
+            var result = arr.unshift(0,-1,-2);
+            console.log(arr,result);//[ 0, -1, -2, 1, 2, 3, 4, 5 ] 8
+        </script>
+    </body>
+</html>

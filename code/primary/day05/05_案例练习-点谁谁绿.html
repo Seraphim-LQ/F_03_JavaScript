@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_案例练习-点谁谁绿</title>
+    </head>
+    <body>
+        <ul>
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+
+        <script>
+            // 通过标签的名字来找到所有li
+            var li_list = document.querySelectorAll('li');
+
+            // console.log(li_list[0]);
+            // console.log(li_list.length);
+
+            for(var i = 0; i < li_list.length; i++){
+
+                // li_list[i].onclick = function(){
+                //     this.style.backgroundColor = 'green';
+                // }
+
+                // 这两个一起才有效果
+                li_list[i].onmouseenter = function(){
+                    this.style.backgroundColor = 'green';
+                }
+                li_list[i].onmouseleave = function(){
+                    this.style.backgroundColor = '';
+                }
+            }
+
+            
+
+        </script>
+    </body>
+</html>

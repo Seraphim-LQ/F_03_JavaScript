@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>21_案例练习-默认值2</title>
+    </head>
+    <body>
+        <script>
+            function f1(a,b,c) {
+
+                // 判断c是不是undefined 
+                // 如果是undefined 就证明没有传过来参数 所以赋值为0
+                // 如果不是undefined 那么就证明传过来参数了  就是自己
+                // 不管是0还是自己 都要重新赋值给c
+                c = typeof c == "undefined" ? 0 : c;
+
+                console.log(a + b + c);
+            }
+
+            f1(1,2);
+        </script>
+    </body>
+</html>

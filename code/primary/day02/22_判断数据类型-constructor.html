@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_判断数据类型-constructor</title>
+    </head>
+    <body>
+        <script>
+            // null、undefined没有construstor方法，
+            // 因此constructor不能判断undefined和null。
+
+
+            // 基本数据类型
+            var str = 'abc';
+            console.log(str.constructor == String);//true
+
+            var num = 123;
+            console.log(num.constructor == Number);//true
+
+            var bool = true;
+            console.log(bool.constructor == Boolean);//true
+
+            // 注意，遇到错误，js就不会往下执行了
+            // var un = undefined;
+            // console.log(un.constructor == undefined);//Uncaught TypeError: un is undefined
+
+            // var n = null;
+            // console.log(n.constructor == null);//Uncaught TypeError: n is null
+
+            // 引用数据类型
+            var arr = [];
+            console.log(arr.constructor == Array); //true
+
+            var obj = {};
+            console.log(obj.constructor == Object); //true
+
+            function f1(){}
+            console.log(f1.constructor == Function); //true
+        </script>
+    </body>
+</html>

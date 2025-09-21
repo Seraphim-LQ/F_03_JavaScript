@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>17_深拷贝-第三方库</title>
+    </head>
+    <body>
+
+        <!-- <script src="./js/lodash.js"></script> -->
+        <!-- 当你没有js文件的时候 可以去bootcdn上去找文件 -->
+        <script src="https://cdn.bootcdn.net/ajax/libs/lodash.js/4.17.21/lodash.js"></script>
+
+        <script>
+            var obj = {
+                a1name:'zs',
+                a2age:18,
+                a3gender:true,
+                a4un:undefined,
+                a5nu:null,
+                a6hobby:['吃','玩'],
+                a7eat:function(){
+                    console.log(111);
+                },
+                a8obj:{name:'ls'},
+                a9reg:/\w{3,6}/
+            }
+
+            var obj2 = _.cloneDeep(obj);
+
+            console.log(obj);
+            console.log(obj2);
+
+            console.log(obj.a6hobby == obj2.a6hobby);
+            console.log(obj.a7eat == obj2.a7eat);
+            console.log(obj.a8obj == obj2.a8obj);
+
+
+        </script>
+    </body>
+</html>

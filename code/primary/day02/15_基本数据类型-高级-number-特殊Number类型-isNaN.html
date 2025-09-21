@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_基本数据类型-高级-number-特殊Number类型-isNaN</title>
+    </head>
+    <body>
+        <script>
+            // isNaN:  is not a number  不是一个数字
+            // 如果不是一个数字 则返回true
+            // 是一个数字则返回false
+
+            console.log(isNaN('a'));//true
+            console.log(isNaN(11));//false
+
+            // 看字符串中是否是真正的数字
+            console.log(isNaN('11'));//false
+            console.log(isNaN('a1'));//true
+        </script>
+    </body>
+</html>

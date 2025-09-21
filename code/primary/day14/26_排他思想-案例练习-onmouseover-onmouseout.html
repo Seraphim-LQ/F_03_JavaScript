@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_排他思想-案例练习</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+            ul {
+                overflow: hidden;
+            }
+
+            li {
+                list-style: none;
+                margin-right: 20px;
+                width: 100px;
+                height: 100px;
+                background-color: #ccc;
+                border-radius: 50%;
+                float: left;
+            }
+        </style>
+    </head>
+    <body>
+        <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+
+        <script>
+            var li_list = document.querySelectorAll('li');
+
+            for(var i = 0; i < li_list.length; i++) {
+                li_list[i].onmouseover = function(){
+                   this.style.backgroundColor = 'green';
+                }
+
+                li_list[i].onmouseout = function(){
+                    this.style.backgroundColor = '';
+                }
+
+            }
+        </script>
+    </body>
+</html>

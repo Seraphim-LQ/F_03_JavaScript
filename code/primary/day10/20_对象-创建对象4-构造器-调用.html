@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_对象-创建对象4-构造器-调用</title>
+    </head>
+    <body>
+        <script>
+            function Animal(name,color,age){
+                // this代表的是一个空的对象
+                console.log(this);
+                this.name = name;
+                this.color = color;
+                this.age = age;
+                console.log(this);
+            }
+
+            // 调用构造器
+            // 一个函数是不是构造函数 完全取决于是否加了new调用 
+            // 并不是根据首字母是否大小
+            new Animal('beef','brown',0.5);
+
+        </script>
+    </body>
+</html>

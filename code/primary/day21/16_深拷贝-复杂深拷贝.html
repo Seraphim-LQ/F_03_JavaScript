@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>16_深拷贝-复杂深拷贝</title>
+    </head>
+    <body>
+        <script>
+            // 铺垫
+            // console.log(typeof []);
+            // console.log(typeof /\w{3,6}/);
+            // console.log(typeof null);
+            // function f1(){
+                
+            // }
+
+            // console.log(typeof f1);
+
+            var obj = {
+                a1name:'zs',
+                a2age:18,
+                a3gender:true,
+                a4un:undefined,
+                a5nu:null,
+                a6hobby:['吃','玩'],
+                a7eat:function(){
+                    console.log(111);
+                },
+                a8obj:{name:'ls'},
+                a9reg:/\w{3,6}/
+            }
+
+            function deepCopy(target) {
+                var result;
+                if(typeof target === "object"){
+                    if(target instanceof Array){
+                        // 数组
+                        result = [];
+                        target.forEach(function(item){
+                            result.push(item);
+                        });
+                    }else if(target === null){
+                        // null
+                        result = null;
+                    }else if(target.constructor === RegExp){
+                        // 正则
+                        result = target;
+                    }else {
+                        // 对象
+                        result = {};
+                        for(var x in target){
+                            result[x] = target[x];
+                        }}
+                }else {
+                    // 函数
+                    // 函数的目的在于调用 业务实现 所以没必要深拷贝
+                    result = target
+                }
+                return result;
+            }
+
+            var obj2 = deepCopy(obj);
+            console.log(obj);
+            console.log(obj2);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>03_案例练习3</title>
+</head>
+
+<body>
+    <script>
+        /*
+            括号
+            ++ -- !
+            * / %
+            + -
+            < > >= <=
+            == === != !==
+            &&
+            ||
+            ?
+        */
+        console.log(undefined + null * '-10' + 100 > 90);//false
+
+
+        console.log(null * undefined + null + '嘿嘿');// NaN嘿嘿
+
+        console.log(true + 'undefined' - undefined + '5');//NaN5
+
+        console.log((5 + true > true) + 5 > true);//true
+
+        console.log(!true - '5' + 8 + parseInt('4嘿嘿'));//7
+        // !null = true
+        console.log((!false - !null) * parseInt('3.14') + '');//0
+    </script>
+</body>
+
+</html>

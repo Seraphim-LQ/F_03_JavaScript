@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_continue-跳出指定层数的循环</title>
+    </head>
+    <body>
+        <script>
+            // 基本不用这个，直接用break
+            // ok:
+            // for(var i = 0; i <= 9; i++){
+            //     for(var j = 0; j <= 9; j++) {
+
+            //         if(i == 5 && j == 5){
+            //             continue ok; 
+            //         }
+
+            //         console.log(i,j);
+            //     }
+            // }
+
+            for(var i = 0; i <= 9; i++){
+                for(var j = 0; j <= 9; j++) {
+
+                    if(i == 5 && j == 5){
+                        break;
+                    }
+
+                    console.log(i,j);
+                }
+            }
+
+            // 总结：break和continue的区别？
+            // break跳出循环
+            // continue终止本次循环 执行下一次循环
+        </script>
+    </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>32_属性-遍历</title>
+    </head>
+    <body>
+        <script>
+            var monkey = {name:'悟空',age:5000};
+
+
+            // （1）遍历键
+            // for(var x in monkey) {
+            //     console.log(x);
+            // }
+
+            // （2）遍历值
+            // for(var x in monkey) {
+            //     console.log(monkey[x]);
+            // }
+
+            // （3）遍历键和值
+            for(var x in monkey) {
+                console.log(x,monkey[x]);
+            }
+        </script>
+    </body>
+</html>

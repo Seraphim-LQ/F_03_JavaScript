@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_apply方法</title>
+    </head>
+    <body>
+        <script>
+            function Dog(name){
+                this.name = name;
+                this.eat = function(){
+                    console.log('狗粮');
+                }
+            }
+
+            function Person(name){
+                this.name = name;
+            }
+
+            var dog = new Dog('欢欢');
+
+            var person = new Person('马志强');
+
+            dog.eat.apply(person);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>23_事件委派-铺垫</title>
+    </head>
+    <body>
+        <ul>
+            <li>威海</li>
+            <li>青岛啤酒</li>
+            <li>唐山啤酒</li>
+            <li>崂山</li>
+            <li>燕京</li>
+            <li>乌苏</li>
+        </ul>
+
+        <script>
+            // var li_list = document.querySelectorAll('li');
+
+            // target就是当前正在操作的标签
+            // for(var i = 0; i < li_list.length; i++){
+            //     li_list[i].onmouseover = function(event){
+            //         console.log(event.target);
+            //     }
+            // }
+
+
+            var ul = document.querySelector('ul');
+            // 这里用over 和leave实现不了
+            ul.onmouseover = function(event){
+                // 移动到谁就是谁
+                console.log(event.target);   
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_预解析-特点</title>
+    </head>
+    <body>
+        <script>
+            // （1）全局预解析  局部预解析
+            // 函数的内部的代码也会做预解析
+            // function f1(){
+            //     console.log(a);
+            //     var a = 1;
+            // }
+            // f1(); //undefined ，这里就是已经预解析了，否则直接报错了
+
+
+            // （2）预解析会解析带var的变量和函数声明定义的函数function
+            // 预解析会解析带var的变量
+            // console.log(a);//Uncaught ReferenceError: a is not defined
+            // a = 1;
+
+
+            // 铺垫
+            // var sum = function(){
+            //     console.log('今天晚上放假，下课之后就要唱歌');
+            // }
+            // sum();
+
+
+
+            // f1();//111
+            // function f1(){
+            //     console.log(1111);
+            // }
+
+
+
+            // f1();//报错Uncaught TypeError: f1 is not a function
+            // // 以下的函数定义方式  提升的是变量的定义
+            // f1();
+            // var f1 = function(){
+            //     console.log(2222);
+            // }
+
+
+
+            
+            // (3) 解析函数的优先级要高于解析变量的优先级
+            console.log(f1);
+            function f1(){
+            }
+            var f1 = 111;
+
+
+        </script>
+    </body>
+</html>

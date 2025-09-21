@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>18_数组方法-filter</title>
+    </head>
+    <body>
+        <script>
+            // var arr = [20000,13000,12000,15000,18000];
+            // // 原来的方式
+            // var new_arr = [];
+            // for(var i = 0; i < arr.length; i++) {
+            //     if(arr[i] >= 15000){
+            //         new_arr[new_arr.length] = arr[i];
+            //     }
+            // }
+            // console.log(new_arr);
+
+            // ---------------------------
+            var arr = [20000,13000,12000,15000,18000];
+
+            var result = arr.filter(function(item,index,arr){
+                // 将所有满足条件结果为true的数据返回
+                return item >= 15000;
+            });
+
+            console.log(result);
+        </script>
+    </body>
+</html>

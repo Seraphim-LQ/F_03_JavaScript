@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>28_案例练习-去掉数组中值是0的元素，将其他元素放到新的数组中</title>
+    </head>
+    <body>
+        <script>
+            var arr = [1,0,0,2,3,0,4,0,5,0,6,0];
+
+            var new_arr = [];
+
+            for(var i = 0; i < arr.length; i++){
+                if(arr[i] != 0){
+                    new_arr[new_arr.length] = arr[i];
+                }
+            }
+
+            console.log(new_arr);
+
+
+            // 作业1：  在原数组中将0去除
+        </script>
+    </body>
+</html>

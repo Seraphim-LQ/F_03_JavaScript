@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>23_面试题</title>
+</head>
+
+<body>
+    <script>
+        // (1)
+        var a = { n: 1 };
+        var b = a;
+
+        // 属性赋值的优先级 要高于变量
+        // 这里是解析，测试不要打开
+        // a.x = {n:2};
+        // a = {n:2}
+
+        a.x = a = { n: 2 };
+        console.log(a.x);
+        console.log(b.x);
+    </script>
+</body>
+
+</html>

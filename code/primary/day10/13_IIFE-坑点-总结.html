@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_IIFE-坑点-总结</title>
+    </head>
+    <body>
+        <script>
+
+            // 立即执行函数 必须要写分号 否则会对下面的代码有影响
+            // 所以说有的时候 我们写代码之前 先写一个分号
+            (function(){
+                console.log(1111);
+            })();
+
+            (function(){
+                console.log(2222);
+            })();
+
+
+            // console.log(a);//Uncaught ReferenceError: a is not defined
+
+            (function(){
+                console.log(a); //undefined
+                var a = 1;
+            })();
+
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_js书写位置-顺序</title>
+    </head>
+    <body>
+        <!-- js的执行顺序只和书写位置有关 -->
+         <!-- 所以这里alert 3  -->
+
+        <!-- 内联 -->
+        <button onclick="alert(1);" id="btn">按钮</button>
+
+        <!-- 内部 -->
+        <script>
+            var btn = document.getElementById('btn');
+            btn.onclick = function(){
+                alert(2);
+            }
+        </script>
+
+        <!-- 外部 -->
+        <script src="./js/14_js书写位置-顺序.js"></script>
+    </body>
+</html>

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>头部导航栏布局</title>
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <script src="./js/data.js"></script>
+</head>
+
+<body>
+    <div class="outer">
+
+        <!-- 侧边栏 -->
+        <div class="toolBar">
+            <!-- 侧边栏的内容 -->
+            <div class="content"></div>
+            <!-- 面包屑 -->
+            <div class="menu"></div>
+            <!-- 中间导航区域 -->
+            <ul class="navList">
+                <li>
+                    <i></i>
+                    <p>商品会员</p>
+                </li>
+                <li>
+                    <i></i>
+                    <p>购物车</p>
+                </li>
+                <li>
+                    <i></i>
+                    <p>我的关注</p>
+                </li>
+                <li>
+                    <i></i>
+                    <p>我的足迹</p>
+                </li>
+                <li>
+                    <i></i>
+                    <p>我的消息</p>
+                </li>
+                <li>
+                    <i></i>
+                    <p>红浪漫来了</p>
+                </li>
+            </ul>
+            <!-- 回到顶部 -->
+            <div class="back"></div>
+        </div>
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="headerTop_out">
+                <div class="headerTop">
+                    <div class="headerTop_left">
+                        <p>尚品汇欢迎您</p>
+                        <p>
+                            请
+                            <a href="javascript:;">登录</a>
+                            <a href="javascript:;">免费注册</a>
+                        </p>
+                    </div>
+                    <div class="headerTop_right">
+                        <a href="javascript:;">我的订单</a>
+                        <a href="javascript:;">我的购物车</a>
+                        <a href="javascript:;">我的尚品汇</a>
+                        <a href="javascript:;">尚品汇会员</a>
+                        <a href="javascript:;">企业采购</a>
+                        <a href="javascript:;">关注尚品汇</a>
+                        <a href="javascript:;">合作招聘</a>
+                        <a href="javascript:;">商家后台</a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="headerBottom">
+                <h1 class="logo">
+                    <a href="javascript:;">
+                        <img src="./images/Logo.png" alt="">
+                    </a>
+                </h1>
+                <div class="header_search">
+                    <input type="text">
+                    <button>搜索</button>
+                </div>
+            </div>
+        </header>
+        <div class="allnav_outer">
+            <div class="allnav">
+                <h2>所有商品分类</h2>
+                <nav>
+                    <a href="javascript:;">服装城</a>
+                    <a href="javascript:;">美妆馆</a>
+                    <a href="javascript:;">尚品汇超市</a>
+                    <a href="javascript:;">全球购</a>
+                    <a href="javascript:;">闪购</a>
+                    <a href="javascript:;">团购</a>
+                    <a href="javascript:;">有趣</a>
+                    <a href="javascript:;">秒杀</a>
+                </nav>
+            </div>
+        </div>
+        <section class="con">
+            <div class="conPoint">
+                <a href="javascript:;">手机、数码、通讯手机</a>
+                <a href="javascript:;">Apple苹果</a>
+                <a>iphone 6S系类</a>
+            </div>
+            <div class="mainCon">
+                <div class="previewArea">
+                    <div class="preview">
+                        <!-- 小图区域 -->
+                        <div class="smallArea">
+                            <img src="./images/s1.png" alt="">
+                            <!-- 蒙版区域 -->
+                            <div class="mask"></div>
+                        </div>
+                        <!-- 大图区域 -->
+                        <div class="bigArea">
+                            <img src="./images/b1.png" alt="">
+                        </div>
+                    </div>
+                    <div class="prescroll">
+                        <p class="left">&lt;</p>
+                        <div class="listOut">
+                            <ul class="list">
+                                <!-- <li><img src="./images/s1.png" alt=""></li>
+                                <li><img src="./images/s2.png" alt=""></li>
+                                <li><img src="./images/s3.png" alt=""></li>
+                                <li><img src="./images/s1.png" alt=""></li>
+                                <li><img src="./images/s2.png" alt=""></li>
+                                <li><img src="./images/s3.png" alt=""></li>
+                                <li><img src="./images/s1.png" alt=""></li>
+                                <li><img src="./images/s2.png" alt=""></li>
+                                <li><img src="./images/s3.png" alt=""></li>
+                                <li><img src="./images/s1.png" alt=""></li>
+                                <li><img src="./images/s2.png" alt=""></li>
+                                <li><img src="./images/s3.png" alt=""></li> -->
+                            </ul>
+                        </div>
+                        <p class="right">&gt;</p>
+                    </div>
+                </div>
+                <div class="detailArea">
+                    <div class="priceArea">
+                        <!-- <h3 class="title">Apple iPhone 6s（A1700）64G玫瑰金色 移动通信电信4G手机</h3>
+                        <p class="con1">推荐选择下方[移动优惠购],手机套餐齐搞定,不用换号,每月还有花费返</p>
+                        <div class="price">
+                            <div class="priceDetail">
+                                <p>价&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;格</p>
+                                <p>￥ <span>5299</span> 元</p>
+                            </div>
+                            <div class="buy">
+                                <p>促&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;销</p>
+                                <p><span>加价购</span>满999.00另加20.00元，或满1999.00另加30.00元，或满2999.00另加40.00元，即可在购物车换购热销商品</p>
+                            </div>
+                        </div>
+                        <div class="support">
+                            <div class="supportDetail">
+                                <p>支&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;持</p>
+                                <p>以旧换新，闲置手机回收 4G套餐超值抢 礼品购</p>
+                            </div>
+                            <div class="address">
+                                <p>配&nbsp;送&nbsp;至</p>
+                                <p>辽宁省 锦州市 义县</p>
+                            </div>
+                        </div> -->
+                    </div>
+                    <div class="chooseInsert">
+
+                    </div>
+                    <div class="chooseArea">
+                        <!-- <dl>
+                            <dt>选择颜色</dt>
+                            <dd>金色</dd>
+                            <dd>银色</dd>
+                            <dd>黑色</dd>
+                        </dl>
+                        <dl>
+                            <dt>内存容量</dt>
+                            <dd>16G</dd>
+                            <dd>32G</dd>
+                            <dd>64G</dd>
+                            <dd>128G</dd>
+                        </dl>
+                        <dl>
+                            <dt>选择版本</dt>
+                            <dd>公开版</dd>
+                            <dd>移动版</dd>
+                        </dl>
+                        <dl>
+                            <dt>选择优惠</dt>
+                            <dd>官方标配</dd>
+                            <dd>移动优惠版</dd>
+                            <dd>电信优惠版</dd>
+                        </dl> -->
+                    </div>
+                    <div class="goodsNum">
+                        <div class="num">
+                            <input type="text" value="1" readonly>
+                            <button class="plus">+</button>
+                            <button class="mins">-</button>
+                        </div>
+                        <div class="addCart">加入购物车</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品详情展示页 -->
+        <div class="productDetial">
+            <aside class="aside">
+                <div class="tabTitle">
+                    <h4 class="active">相关分类</h4>
+                    <h4>推荐品牌</h4>
+                </div>
+                <div class="tabContent">
+                    <div class="tab-pane active">
+                        <ul class='partList'>
+                            <li><a href="javascript:;"> 手机</a></li>
+                            <li><a href="javascript:;">手机壳</a></li>
+                            <li><a href="javascript:;">内存卡</a></li>
+                            <li><a href="javascript:;">Iphone配件</a></li>
+                            <li><a href="javascript:;">贴膜</a></li>
+                            <li><a href="javascript:;">手机耳机</a></li>
+                            <li><a href="javascript:;">移动电源</a></li>
+                            <li><a href="javascript:;">平板电脑</a></li>
+                        </ul>
+                        <ul class="goodList">
+                            <li>
+                                <div class="detailImg"><img src="./images/part01.png" alt=""></div>
+                                <h4>Apple苹果iPhone 6s (A1699)</h4>
+                                <p>¥6088.00</p>
+                                <div class="addCart"><a href="">加入购物车</a></div>
+                            </li>
+                            <li>
+                                <div class="detailImg"><img src="./images/part01.png" alt=""></div>
+                                <h4>Apple苹果iPhone 6s (A1699)</h4>
+                                <p>¥6088.00</p>
+                                <div class="addCart"><a href="">加入购物车</a></div>
+                            </li>
+                            <li>
+                                <div class="detailImg"><img src="./images/part01.png" alt=""></div>
+                                <h4>Apple苹果iPhone 6s (A1699)</h4>
+                                <p>¥6088.00</p>
+                                <div class="addCart"><a href="">加入购物车</a></div>
+                            </li>
+                            <li>
+                                <div class="detailImg"><img src="./images/part01.png" alt=""></div>
+                                <h4>Apple苹果iPhone 6s (A1699)</h4>
+                                <p>¥6088.00</p>
+                                <div class="addCart"><a href="">加入购物车</a></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane">
+                        推荐品牌
+                    </div>
+                </div>
+            </aside>
+            <div class="detail">
+                <div class="fitting">
+                    <h4 class="kt">选择搭配</h4>
+                    <div class="good-suits">
+                        <div class="master">
+                            <img src="./images/l-m01.png" alt="">
+                            <p>¥5299</p>
+                            <i>+</i>
+                        </div>
+                        <ul class="suits">
+                            <li class="suitsItem">
+                                <img src="./images/dp01.png" alt="">
+                                <p>Feless费勒斯VR</p>
+                                <label>
+                                    <input type="checkbox" value="39">
+                                    <span>39</span>
+                                </label>
+                            </li>
+                            <li class="suitsItem">
+                                <img src="./images/dp02.png" alt="">
+                                <p>Feless费勒斯VR</p>
+                                <label>
+                                    <input type="checkbox" value="50">
+                                    <span>50</span>
+                                </label>
+                            </li>
+                            <li class="suitsItem">
+                                <img src="./images/dp03.png" alt="">
+                                <p>Feless费勒斯VR</p>
+                                <label>
+                                    <input type="checkbox" value="59">
+                                    <span>59</span>
+                                </label>
+                            </li>
+                            <li class="suitsItem">
+                                <img src="./images/dp04.png" alt="">
+                                <p>Feless费勒斯VR</p>
+                                <label>
+                                    <input type="checkbox" value="99">
+                                    <span>99</span>
+                                </label>
+                            </li>
+                        </ul>
+                        <div class="result">
+                            <div class="num">已选购0件商品</div>
+                            <p class="price-tit">套餐价</p>
+                            <p class="price">¥5299</p>
+                            <button class="addShopcar">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro">
+                    <ul class="tab-wraped">
+                        <li class="active">
+                            <a href="###">商品介绍</a>
+                        </li>
+                        <li class="">
+                            <a href="###">规格与包装</a>
+                        </li>
+                        <li class="">
+                            <a href="###">售后保障</a>
+                        </li>
+                        <li class="">
+                            <a href="###">商品评价</a>
+                        </li>
+                        <li class="">
+                            <a href="###">手机社区</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="one" class="tab-pane active">
+                            <ul class="goods-intro">
+                                <li>分辨率：1920*1080(FHD)</li>
+                                <li>后置摄像头：1200万像素</li>
+                                <li>前置摄像头：500万像素</li>
+                                <li>核 数：其他</li>
+                                <li>频 率：以官网信息为准</li>
+                                <li>品牌： Apple</li>
+                                <li>商品名称：APPLEiPhone 6s Plus</li>
+                                <li>商品编号：1861098</li>
+                                <li>商品产地：中国大陆</li>
+                                <li>商品毛重：0.51kg</li>
+                                <li>热点：指纹识别，Apple Pay，金属机身，拍照神器</li>
+                                <li>系统：苹果（IOS）</li>
+                                <li>像素：1000-1600万品毛重：0.51kg</li>
+                                <li>机身内存：64GB</li>
+                            </ul>
+                            <div class="intro-detail">
+                                <img src="./images/intro01.png" alt="">
+                                <img src="./images/intro02.png" alt="">
+                                <img src="./images/intro03.png" alt="">
+                            </div>
+                        </div>
+                        <div id="two" class="tab-pane">规格与包装</div>
+                        <div id="three" class="tab-pane">售后保障</div>
+                        <div id="four" class="tab-pane">商品评价</div>
+                        <div id="five" class="tab-pane">手机社区</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./js/data.js"></script>
+    <script>
+        // 大图片
+        var oBigAreaImg = document.querySelector('.previewArea .preview .bigArea img');
+
+        // 小图片
+        var oSmallAreaImg = document.querySelector('.previewArea .preview .smallArea img');
+
+        // a.蒙版 preview模块
+        // 1.移入小图区域 显示蒙版
+        // 2.移动蒙版
+        // 3.蒙版边界
+        // 4.显示大图
+        // 5.小图联动大图
+        fPreview();
+        function fPreview() {
+            // 小图区域
+            var oSmallArea = document.querySelector('.previewArea .preview .smallArea');
+
+            // 蒙版
+            var oMask = document.querySelector('.previewArea .preview .smallArea .mask');
+
+            // 大图区域
+            var oBigArea = document.querySelector('.previewArea .preview .bigArea');
+
+            // 移入小图区域
+            oSmallArea.onmouseenter = function () {
+                oMask.style.display = 'block';
+                oBigArea.style.display = 'block';
+            }
+
+            // 蒙版移动
+            oSmallArea.onmousemove = function (event) {
+
+                // 小图区域距离视口偏移量
+                var oSmallAreaToVP = {
+                    x: oSmallArea.getBoundingClientRect().left,
+                    y: oSmallArea.getBoundingClientRect().top
+                }
+
+                // 蒙版的一半
+                var oMaskHalf = {
+                    h: oMask.offsetHeight / 2,
+                    w: oMask.offsetWidth / 2,
+                }
+
+                // 蒙版最终位置
+                var oMaskLocation = {
+                    x: event.clientX - oSmallAreaToVP.x - oMaskHalf.w,
+                    y: event.clientY - oSmallAreaToVP.y - oMaskHalf.h
+                }
+
+                // 边界问题
+                if (oMaskLocation.x >= oSmallArea.offsetWidth - oMask.offsetWidth) {
+                    oMaskLocation.x = oSmallArea.offsetWidth - oMask.offsetWidth;
+                } else if (oMaskLocation.x <= 0) {
+                    oMaskLocation.x = 0;
+                }
+
+                if (oMaskLocation.y >= oSmallArea.offsetHeight - oMask.offsetHeight) {
+                    oMaskLocation.y = oSmallArea.offsetHeight - oMask.offsetHeight;
+                } else if (oMaskLocation.y <= 0) {
+                    oMaskLocation.y = 0;
+                }
+                oMask.style.left = oMaskLocation.x + 'px';
+                oMask.style.top = oMaskLocation.y + 'px';
+
+                // 小图联动大图
+                // 蒙版移动的距离 / 蒙版可以移动的距离 = 大图移动的距离 / 大图可以移动的距离
+
+                // 蒙版移动的距离                 大图移动的距离
+                // ------------          =      --------------
+                // 蒙版可以移动的距离             大图可以移动的距离
+
+                //                  大图可以移动的距离 
+                //  大图移动的距离 =  -----------------  * 蒙版移动的距离
+                //                   蒙版可以移动的距离
+
+
+                // 蒙版可以移动的距离
+                var oMaskCanMoveDis = oSmallArea.offsetWidth - oMask.offsetWidth;
+
+                // 大图可以移动的距离
+                var oBigAreaCanMoveDis = oBigArea.offsetWidth - oBigAreaImg.offsetWidth;
+
+                // 因为等宽等高的正方形 所以比例计算一个就可以  如果不是等宽等高的  需要单独计算
+                var scale = oBigAreaCanMoveDis / oMaskCanMoveDis;
+
+                oBigAreaImg.style.left = oMaskLocation.x * scale + 'px';
+                oBigAreaImg.style.top = oMaskLocation.y * scale + 'px';
+            }
+
+            // 移出隐藏蒙版和大图
+            oSmallArea.onmouseleave = function () {
+                oMask.style.display = 'none';
+                oBigArea.style.display = 'none';
+            }
+        }
+
+        // b.缩略图
+        // 1.动态数据展示
+        // 2.移入高亮  修改小图和大图图片
+        // 3.左移  每次移动2张图片   transform
+        // 4.右移  每次移动2张图片
+        fThumbnail();
+
+        function fThumbnail() {
+            var ul = document.querySelector('.previewArea .prescroll .listOut .list');
+
+            // 获取的是图片的列表
+            var imgsrc_list = goodData.imgsrc;
+
+            imgsrc_list.forEach(function (item) {
+                // 创建了一个img标签
+                // var img = document.createElement('img');
+                // img.src = item.s;
+
+                // 第二种创建img标签的方式
+                var img = new Image();
+                img.src = item.s;
+
+                // 创建一个li标签
+                var li = document.createElement('li');
+
+                li.append(img);
+
+                ul.append(li);
+            });
+
+
+            // 移入高亮
+            var li_list = document.querySelectorAll('.previewArea .prescroll .listOut .list li');
+            li_list.forEach(function (item, index) {
+                item.onmouseenter = function () {
+                    this.children[0].style.border = '1px solid red';
+                    // 移入的时候小图和大图联动
+                    // index是li的下标   li是从goodData中的imgsrc来的  所以imgsrc中的对象的下标和li一致
+                    oBigAreaImg.src = goodData.imgsrc[index].b;
+                    oSmallAreaImg.src = goodData.imgsrc[index].s;
+
+                }
+
+                item.onmouseleave = function () {
+                    this.children[0].style.border = '';
+                }
+            })
+
+            // 右移
+
+            // 每次移动的距离
+            var everyMoveDis = li_list[0].offsetWidth * 2;
+
+            // 一共要移动的距离
+            var allMoveDis = (li_list.length - 5) * li_list[0].offsetWidth;
+
+            // 当前位置
+            var location = 0;
+            var right = document.querySelector('.previewArea .prescroll .right');
+
+            right.onclick = function () {
+                // 如果正好是2的倍数 那么很简单 每次移动2个  
+                // 如果是9个 那么就到最后就可以
+
+                // 没有移动到最后
+                if (location + everyMoveDis <= allMoveDis) {
+                    location += everyMoveDis;
+                } else {
+                    location = allMoveDis;
+                }
+                ul.style.transform = 'translateX(' + -location + 'px)';
+            }
+
+            var left = document.querySelector('.previewArea .prescroll .left');
+            left.onclick = function () {
+                if (location > everyMoveDis) {
+                    location -= everyMoveDis;
+                } else {
+                    location = 0;
+                }
+
+                ul.style.transform = 'translateX(' + -location + 'px)';
+            }
+
+        }
+
+
+        // c.详情上
+        fPriceArea();
+
+        function fPriceArea() {
+            var priceArea = document.querySelector('.detailArea .priceArea');
+
+            var goodsDetail = goodData.goodsDetail;
+
+            var str = '\
+                    <h3 class="title">'+ goodsDetail.title + '</h3>\
+                        <p class="con1">'+ goodsDetail.recommend + '</p>\
+                        <div class="price">\
+                            <div class="priceDetail">\
+                                <p>价&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;格</p>\
+                                <p>￥ <span>'+ goodsDetail.price + '</span> 元</p>\
+                            </div>\
+                            <div class="buy">\
+                                <p>促&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;销</p>\
+                                <p><span>'+ goodsDetail.promoteSales.type + '</span>' + goodsDetail.promoteSales.content + '</p>\
+                            </div>\
+                        </div>\
+                        <div class="support">\
+                            <div class="supportDetail">\
+                                <p>支&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;持</p>\
+                                <p>'+ goodsDetail.support + '</p>\
+                            </div>\
+                            <div class="address">\
+                                <p>配&nbsp;送&nbsp;至</p>\
+                                <p>'+ goodsDetail.address + '</p>\
+                            </div>\
+                        </div>\
+            ';
+
+            priceArea.innerHTML = str;
+        }
+
+
+
+        // d.详情下
+        fChooseArea();
+
+        function fChooseArea() {
+            var oChooseArea = document.querySelector('.detailArea .chooseArea');
+
+            var crumbData = goodData.goodsDetail.crumbData;
+
+            crumbData.forEach(function (item) {
+                var dl = document.createElement('dl');
+
+                var dt = document.createElement('dt');
+                dt.innerHTML = item.title;
+
+                dl.append(dt);
+
+                item.data.forEach(function (item) {
+                    var dd = document.createElement('dd');
+                    dd.innerHTML = item.type;
+
+                    dd.dataset.price = item.changePrice;
+                    dl.append(dd);
+                })
+
+                oChooseArea.append(dl);
+            })
+
+        }
+
+
+        // e.选择类型
+        // 1.当前的dl中的dd要做排他思想，不是所有的dd做排他思想
+        // 2.选中的数据展示
+        // 3.删除数据
+        fChooseType();
+
+        function fChooseType() {
+            var dl_list = document.querySelectorAll('.detailArea .chooseArea dl');
+
+
+            var oChooseInsert = document.querySelector('.detailArea .chooseInsert');
+            // 数据展示的时候 是有顺序的 所以我们猜想这些选中的数据都是放在数组中的
+            var arr = new Array(4);
+            // 铺垫：Boolean(null) ===》false
+            arr.fill(null);
+            // 遍历dl
+            dl_list.forEach(function (item, index) {
+                // 伪数组中的数组元素 是一个dom对象
+                // dom对象 可以继续调用querySelector方法
+                // 找到当前dl中的所有的dd
+                var ddInDl = item.querySelectorAll('dd');
+                // dd遍历
+                ddInDl.forEach(function (item) {
+                    item.onclick = function () {
+                        ddInDl.forEach(function (item) {
+                            item.style.color = '#666';
+                        })
+                        this.style.color = 'red';
+                        // 使用this.innerHTML没有问题 但是后面会改
+                        // ***************后面修改
+                        // 下标该如何寻找？
+                        // 有四个dl==》dl的下标和数组的下标是一一对应
+                        // console.log(index);
+
+                        // ---------dl和数组和数组中的a的对应关系-----------
+                        // 数组的长度为4  因为是四个产品类别
+                        // 我们还想让产品的类别按照顺序展示
+                        // 所以我们就要让dl的下标和数组的下标一一对应
+
+                        // a标签中我们添加一个属性  叫做index1 他的值
+                        // 是数组的下标 其实就是dl的下标
+                        // -----------------------------------------------
+                        // arr[index] = this.innerHTML;
+                        arr[index] = this;
+
+                        // 清除点击的数据
+                        oChooseInsert.innerHTML = '';
+
+                        // 展示数据
+                        // 黑色 null null null
+                        arr.forEach(function (item,index) {
+                            if (item) {
+                                var oMark = document.createElement('mark');
+                                // oMark.innerHTML = item;
+                                oMark.innerHTML = item.innerHTML;
+
+                                var oA = document.createElement('a');
+                                oA.innerHTML = 'x';
+
+                                // 自定义属性
+                                // 给a标签的身上设置了一个属性  叫做index1  
+                                // 值是数组的下标
+                                // 只要你选择了那个类别  那么mark中的a标签中
+                                // 就包含了a对应的数组的下标
+                                oA.dataset.index1 = index;
+
+                                oMark.append(oA);
+
+                                oChooseInsert.append(oMark);
+                            }
+
+                        });
+
+                        // 删除数据
+                        // a.删除mark标签
+                        // b.数组中数据也要删除
+                        // c.类别恢复到初始状态
+                        var a_list = document.querySelectorAll('.detailArea .chooseInsert mark a');
+
+                        a_list.forEach(function(item){
+                            item.onclick = function(){
+                                // a.删除mark标签
+                                this.parentElement.remove();
+                                // b.数组中数据也要删除
+                                // 以现在的情况来说 我们获得有效信息只有a 也就是item
+
+                                // dl的下标和数组的下标一一对应
+                                // a中也保存了数组的那个下标
+                                arr[item.dataset.index1] = null;
+
+                                // c.类别恢复到初始状态
+                                // 获取到当前dl中的所有的dd
+                                // 然后将所有的dd状态统一
+                                // 将第一个dd的颜色修改为红色
+
+                                var dd_list = dl_list[item.dataset.index1].querySelectorAll('dd');
+
+                                dd_list.forEach(function(item){
+                                    item.style.color = '#666';
+                                });
+
+                                dd_list[0].style.color = 'red';
+
+                                fGetTotalPrice(arr);
+                            }
+                        })
+
+                        fGetTotalPrice(arr);
+
+                    }
+                })
+            })
+        }
+    
+    
+        // f.计算总结
+
+        function fGetTotalPrice(arr){
+            var total_price = document.querySelector('.detailArea .price .priceDetail p:nth-child(2) span');
+            var inp = document.querySelector('.detailArea .goodsNum .num input');
+
+
+            var n = inp.value;
+            // 基础价格 + 遍历数组中的价格
+            var base_price = goodData.goodsDetail.price;
+
+            arr.forEach(function(item){
+                if(item) {
+                    base_price += Number(item.dataset.price);
+                }
+            });
+
+            total_price.innerHTML = base_price * n;
+            // 添加类别的总价
+            // 删除类别的总价
+            // 加一的总价
+            // 减一的总价
+        }
+
+        // 加一 减一
+        fComputeNum();
+
+        function fComputeNum(){
+            var plus = document.querySelector('.detailArea .goodsNum .num .plus');
+
+            var total_price = document.querySelector('.detailArea .price .priceDetail p:nth-child(2) span');
+            var inp = document.querySelector('.detailArea .goodsNum .num input');
+            plus.onclick = function(){
+                var n = inp.value;
+                n++;
+                inp.value = n;
+
+                var now_price = total_price.innerHTML;
+
+                // n    now_price
+                // 2    5000
+                // 3    10000
+
+                // now_price / (n-1)  单价
+                total_price.innerHTML = now_price / (n-1) * n;
+                // 这段的问题是 获取的价格并不是单价
+                // total_price.innerHTML = total_price.innerHTML * n;
+            }
+
+            var mins = document.querySelector('.detailArea .goodsNum .num .mins');
+        
+            mins.onclick = function(){
+                var n = inp.value;
+
+                if(n > 1) {
+                    n--;
+                }else{
+                    return;
+                }
+
+                inp.value = n;
+
+                var now_price = total_price.innerHTML;
+
+                total_price.innerHTML = now_price / (n + 1) * n;
+            }
+        }
+
+    </script>
+</body>
+
+</html>

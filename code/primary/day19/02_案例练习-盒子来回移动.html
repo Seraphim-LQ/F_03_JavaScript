@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_案例练习-盒子来回移动</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+            div {
+                position: absolute;
+                width: 100px;
+                height: 100px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            var step = 3;
+
+            setInterval(function(){
+                // 获取div的起始位置
+                var startX = div.offsetLeft;
+                // 步长
+                // step = 3;
+                // 每一步之后的最终位置
+                var endX = startX + step;
+
+                // 判断已经到右端了
+                if(endX >= document.documentElement.clientWidth - div.offsetWidth) {
+                    endX = document.documentElement.clientWidth - div.clientWidth;
+                    step = -3;
+                }else if (endX <= 0) {
+                    endX = 0;
+                    step = 3;
+                }
+                // 只有定位元素才可以使用left top，所以css中需要加上position: absolute;
+                div.style.left = endX + 'px';
+
+            },16)
+        </script>
+    </body>
+</html>

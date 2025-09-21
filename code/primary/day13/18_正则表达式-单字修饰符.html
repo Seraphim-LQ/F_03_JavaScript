@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>18_正则表达式-单字修饰符</title>
+    </head>
+    <body>
+        <script>
+            // var reg = /^\d{3,6}$/;
+            // console.log(reg.test('12'));
+            // console.log(reg.test('123'));
+            // console.log(reg.test('123a'));
+
+            // var reg = /^\w{3,6}$/;
+            // console.log(reg.test('a1_'));
+            // console.log(reg.test('a1_#'));
+
+
+            // 1228195963@qq.com
+            // lijing@atguigu.cn
+            // li_jing@163.com
+            // action_1@xxx.com.cn
+
+            var reg = /^\w+@[A-z0-9]+(\.[a-z]{2,3}){1,2}$/;
+
+            console.log(reg.test('123fdjlsjf_@qq.com'));
+            console.log(reg.test('123fdjlsjf_qq.com'));
+            // console.log(reg.test('123fdjlsjf_@q_q.com'));
+            console.log(reg.test('123fdjlsjf_@qq.com'));
+            console.log(reg.test('123fdjlsjf_@qq.cn'));
+            console.log(reg.test('123fdjlsjf_@qq.com.cn'));
+
+
+        </script>
+    </body>
+</html>

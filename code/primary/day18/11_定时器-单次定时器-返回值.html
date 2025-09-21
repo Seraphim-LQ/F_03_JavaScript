@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_定时器-单次定时器-返回值</title>
+    </head>
+    <body>
+        <script>
+            // 定时器会返回一个唯一值 我们一般称之为ID   默认从1开始 依次递增
+            var a = setTimeout(function(){
+                console.log(11111111);
+            },2000);
+
+            console.log(a);
+
+            var b = setTimeout(function(){
+                console.log(11111111);
+            },2000);
+
+            console.log(b);
+        </script>
+    </body>
+</html>

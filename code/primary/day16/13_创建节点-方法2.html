@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_创建节点-方法2</title>
+    </head>
+    <body>
+        <button>方法2</button>
+        <script>
+            // 获取html的dom对象
+            // console.log(document.documentElement);
+
+            // 获取body的dom对象
+            // console.log(document.body);
+
+            // 获取head的dom对象
+            // console.log(document.head);
+
+
+            var btn = document.querySelector('button');
+
+            btn.onclick = function(){
+                // 注意，这里是+=   而且只能生效一次
+                document.body.innerHTML += '<h1>缺少感动</h1>';
+            }
+
+
+        </script>
+    </body>
+</html>

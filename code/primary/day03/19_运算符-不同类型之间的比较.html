@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_运算符-不同类型之间的比较</title>
+    </head>
+    <body>
+        <script>
+            // （1）string
+                    // string 和 string比较  按位置的ascii码来比较
+                    // a 97   A 65   0 48  
+                    // console.log('2' > '12');//true
+                    // console.log('121' > '120000');
+                    // a的ascii码 是 97    1的ascii是49
+                    // console.log('a' > '100');
+
+                    // 只有字符串和字符串比较是按照ascii来比较 
+                    // 其余的一概将其他类型转换为number之后在来比较
+
+                    // string 和 number比较 
+                    // '12'转为number之后是12  然后12和2比较结果是true
+                    // console.log('12' > 2);
+                    // 'a'转为number之后是NaN  任何和NaN比较的结果是false
+                    // console.log('a' > 3);
+                    // console.log('2' > NaN);
+
+                    // string 和 boolean比较
+                    // console.log('12' > true);//true
+                    // console.log(true > '0');//true
+
+                    // string 和 undefined
+                    // Number(undefined) 结果是NaN
+                    // 任何和NaN比较的结果都是false
+                    // console.log('12' < undefined);
+
+                    // string 和 null
+                    //Number(null) = 0
+                    // console.log('12' > null);
+
+            // number
+                    // console.log(12 > '13');
+                    // console.log(12 > 11);
+                    // console.log(12 > true);
+                    // console.log(12 > undefined);//注意这里
+                    // console.log(12 > null);//注意这里
+            // boolean
+                    // //     Number(true)= 1
+                    // console.log(true > '0');
+                    // //     Number(a)= NaN false
+                    // console.log(true > 'a');
+                    // //     Number(true)= 1 
+                    // console.log(true > 2);
+                    // console.log(true > false);
+                    // console.log(true > undefined);
+                    // console.log(true > null);
+            // undefined
+                    // console.log('12' > undefined);
+                    // console.log(12 > undefined);
+                    // console.log(true > undefined);
+                    // console.log(undefined > undefined);
+                    // console.log(null > undefined);
+            // null
+                //     Number(null) = 0，下面全是false
+                    // console.log(null > '12');
+                    // console.log(null > 12);
+                    // console.log(null > false);
+                    // console.log(null > undefined);
+                    // console.log(null > null);
+        </script>
+    </body>
+</html>

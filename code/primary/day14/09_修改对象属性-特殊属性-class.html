@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_修改对象属性-特殊属性-class</title>
+
+        <style>
+            p {
+                width: 200px;
+                height: 200px;
+            }
+
+            .p1 {
+                background-color: red;
+            }
+
+            .p2 {
+                background-color: green;
+            }
+        </style>
+    </head>
+    <body>
+        <button id="btn">按钮</button>
+
+        <p class="p1" id="pp"></p>
+
+        <script>
+            var btn = document.getElementById('btn');
+
+            btn.onclick = function(){
+                var pp = document.getElementById("pp");
+                // class是关键字 所以属性就不可以直接使用
+                // 我们要使用的是className
+                pp.className = "p2";
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>04_window-onload方法</title>
+    <script>
+        // 等待页面中所有的数据都加载完毕 然后再执行
+        // 否则无法选中p1元素，因为默认从上往下解析
+        window.onload = function () {
+            var p1 = document.getElementById('p1');
+            console.log(p1);
+            p1.style.color = 'green';
+        }
+    </script>
+</head>
+
+<body>
+    <p id="p1">雨下整夜，我的爱溢出就像雨水</p>
+</body>
+
+</html>

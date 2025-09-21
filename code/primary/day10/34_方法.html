@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>34_方法</title>
+    </head>
+    <body>
+        <script>
+            // 返回值
+            var person = {
+                            name:'zs',
+                            eat:function(){
+                                console.log('成都冒菜');
+                                return 111;
+                            }
+                        };
+
+            // 调用方法
+            var result = person.eat();
+            console.log(result);
+
+
+            // 参数
+            var person1 = {
+                            name:'zs',
+                            eat:function(n){
+                                console.log('成都冒菜' + n);
+                                return 111;
+                            }
+                        };
+
+            person1.eat(666);
+        </script>
+    </body>
+</html>

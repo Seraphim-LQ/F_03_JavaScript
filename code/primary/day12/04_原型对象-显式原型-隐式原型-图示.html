@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_原型对象-显式原型-隐式原型</title>
+    </head>
+    <body>
+        <script>
+            // 构造函数/函数对象
+            function Villa(size,price){
+                this.size = size;
+                this.price = price;
+            }
+            // 一个函数对象的prototype的属性值和通过函数对象
+            // 实例化出来的对象v1的__proto__的属性值是同一个对象
+
+            // 该对象的结构是
+            // constructor: ƒ Villa(size,price)
+            // [[Prototype]]: Object
+            var v1 = new Villa(100,70000);
+            console.log(Villa.prototype == v1.__proto__);
+        </script>
+    </body>
+</html>

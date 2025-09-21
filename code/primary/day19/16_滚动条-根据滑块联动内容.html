@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_滚动条-页面搭建</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            html,body {
+                height: 100%;
+                overflow: hidden;
+            }
+
+
+            .wrapper {
+                position: relative;
+                width: 100%;
+                height: 100%;
+            }
+
+            .wrapper .scroll {
+                position: absolute;
+                right: 0;
+                top: 0;
+                height: 100%;
+                width: 30px;
+                border-left: 1px solid #000;
+                border-right: 1px solid #000;
+                background-color: aqua;
+            }
+
+            .wrapper .scroll .scrollIn {
+                position: absolute;
+                width: 30px;
+                /* height: 100px; */
+                background-color: hotpink;
+            }
+
+            .wrapper .content {
+                position: absolute;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <!-- 内容区 -->
+            <div class="content"></div>
+
+            <!-- 滑槽 -->
+            <div class="scroll">
+                <!-- 滑块 -->
+                <div class="scrollIn"></div>
+            </div>
+        </div>
+
+        <script>
+            var content = document.querySelector('.content');
+            var scrollIn = document.querySelector('.wrapper .scroll .scrollIn');
+            for(var i = 1; i <= 200; i++) {
+                content.innerHTML += i + '<br>';
+            }
+            // 滑块的高度 / 滑槽的高度 = 滑槽的高度 / 内容的高度 = 滑块滚动距离 / 内容的滚动距离
+
+            // 滑块的高度 / 滑槽的高度 = 滑槽的高度 / 内容的高度
+
+            // 滑块的高度       滑槽的高度
+            // ---------   =   ---------
+            // 滑槽的高度       内容的高度
+
+            //              滑槽的高度
+            // 滑块的高度 = -----------  * 滑槽的高度
+            //              内容的高度
+
+            var scale = document.documentElement.clientHeight / content.offsetHeight;
+            var scrollIn_h = scale * document.documentElement.clientHeight;
+            scrollIn.style.height = scrollIn_h + 'px';
+
+
+
+            
+
+            scrollIn.onmousedown = function(event){
+                // var eleX = scrollIn.offsetLeft;
+                var eleY = scrollIn.offsetTop;
+
+                // var startX = event.clientX;
+                var startY = event.clientY;
+
+                document.onmousemove = function(event){
+                    // var endX = event.clientX;
+                    var endY = event.clientY;
+
+                    // var disX = endX - startX;
+                    var disY = endY - startY;
+
+                    // var lastX = disX + eleX;
+                    var lastY = disY + eleY;
+
+                    if(lastY >= document.documentElement.clientHeight - scrollIn.offsetHeight) {
+                        lastY = document.documentElement.clientHeight - scrollIn.offsetHeight;
+                    }else if(lastY <= 0) {
+                        lastY = 0;
+                    }
+
+                    // scrollIn.style.left = lastX + 'px';
+                    scrollIn.style.top = lastY + 'px';
+
+                    // 滑槽的高度 / 内容的高度 = 滑块滚动距离 / 内容的滚动距离
+
+                    // 滑槽的高度     滑块滚动距离
+                    // ---------  =  ----------
+                    // 内容的高度     内容的滚动距离
+
+
+                    // 内容的滚动距离 =  滑块滚动距离--lastY滑块最终的位置 / (滑槽的高度 / 内容的高度)
+
+                    var content_dis = lastY / scale;
+                    content.style.top = -content_dis + 'px';
+                }
+
+                document.onmouseup = function(){
+                    document.onmousemove = document.onmouseup = null;
+                }
+            }
+        </script>
+    </body>
+</html>

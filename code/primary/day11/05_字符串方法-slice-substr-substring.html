@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_字符串方法-</title>
+    </head>
+    <body>
+        <script>
+            // (12) slice
+            //功能：从原串当中截取指定位置（索引）的字符串，形成新串
+			//参数：指定起始位置和结束位置,位置可以是负数，包含起始位置的但是不包含结束位置的
+				   //参数也可以只写一个，代表起始位置，结束位置不写代表一直到字符串结束
+			//返回值：返回截取的字符串
+
+            // var str12 = 'helloworld';
+            // 指定起始位置和结束位置,左闭右开
+            // console.log(str12.slice(4,7));
+            // 位置可以是负数
+            // console.log(str12.slice(-6,-3));
+            // 参数也可以只写一个，代表起始位置，结束位置不写代表一直到字符串结束
+            // console.log(str12.slice(3));
+
+
+            // (13) substr
+            //功能：从原串当中截取的字符串，形成新串
+			//参数：指定起始位置和长度，位置也可以是负数，
+            // 如果只写一个起始位置，一直截取到末尾
+			//返回值：返回截取的字符串
+            // var str13 = 'helloworld';
+            // 指定起始位置和长度
+            // console.log(str13.substr(4,3));
+            // 位置也可以是负数
+            // console.log(str13.substr(-6,3));
+            // 如果只写一个起始位置，一直截取到末尾
+            // console.log(str13.substr(2));
+
+
+            // (14) substring
+            //功能：从原串当中截取的字符串，形成新串
+			//参数：指定两个位置，两个位置不能是负数，
+                    // 方法会自动的根据位置大小决定起始和结束位置
+                    //不包含结束位置的那个字符
+			//返回值：返回截取的字符串
+            var str14 = 'helloworld';
+            // 指定两个位置,不包含结束位置的那个字符
+            console.log(str14.substring(4,7));
+            // 两个位置不能是负数
+            // console.log(str14.substring(-6,-3));
+            // 如果只写一个参数  那么也会直接到末尾结束
+            console.log(str14.substring(2));
+
+
+        </script>
+    </body>
+</html>

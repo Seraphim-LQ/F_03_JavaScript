@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>17_对象-创建方法2</title>
+    </head>
+    <body>
+        <script>
+            function getObjToFactory(name1,color1,size1){
+                var obj = new Object();
+                obj.name = name1;
+                obj.color = color1;
+                obj.size = size1;
+
+                obj.run = function(){
+                    console.log('666');
+                }
+
+                return obj;
+            }
+
+            var shoes = getObjToFactory('回力','白色',37);
+            console.log(shoes);
+
+            var shoes1 = getObjToFactory('博肯鞋','黑色',40);
+            console.log(shoes1);
+
+            // 一般情况下 一个项目只有一个工厂的方法
+        </script>
+    </body>
+</html>

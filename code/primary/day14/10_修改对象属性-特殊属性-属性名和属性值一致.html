@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>10_修改对象属性-特殊属性-属性名和属性值一致</title>
+    </head>
+    <body>
+        <input type="radio" id="ipt" checked="checked">
+        <button id="btn">按钮</button>
+
+        <script>
+            // 需求：点击按钮 选中单选框
+            var btn = document.getElementById('btn');
+
+            btn.onclick = function(){
+                var ipt = document.getElementById('ipt');
+                // 一般属性名和属性值一致的情况下 我们使用的是true和false
+                // ipt.checked = true;
+
+
+                ipt.checked = false;
+            }
+        </script>
+    </body>
+</html>

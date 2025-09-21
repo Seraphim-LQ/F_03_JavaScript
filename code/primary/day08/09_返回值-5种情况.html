@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>09_返回值-几种情况</title>
+</head>
+
+<body>
+    <script>
+        // (1) 函数没有写return  那么返回的是undefined
+        // function f1(){
+
+        // }
+        // var a = f1();
+        // console.log(a);
+
+        // (2) 函数写了return 但是return后面没有值  那么返回的是undefined
+        // function f1() {
+        //     return;
+        // }
+        // var a = f1();
+        // console.log(a);
+
+        // (3) 函数写了return return后面还有值  那么返回的就是那个值
+        // function f1() {
+        //     return 666;
+        // }
+        // var a = f1();
+        // console.log(a);
+
+        // (4) 函数写了return return后面还有多个值  返回的是最后的那个值
+        // function f1() {
+        //     return 666,777;
+        // }
+        // var a = f1();
+        // console.log(a);
+
+        // (5) 函数写了return return后面还有值 那么return后面的代码不会执行
+        function f1() {
+            return 777;
+            console.log(1111);
+        }
+        var a = f1();
+        console.log(a);
+    </script>
+</body>
+
+</html>

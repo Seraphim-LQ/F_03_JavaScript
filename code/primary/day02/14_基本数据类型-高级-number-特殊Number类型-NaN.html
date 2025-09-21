@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_基本数据类型-高级-number-特殊Number类型-NaN</title>
+    </head>
+    <body>
+        <script>
+            // NaN: not a number
+            // 两个值 不能做计算 就会返回NaN
+            // var a = '红浪漫';
+            // var b = 1;
+            // console.log(a - b);
+
+
+            // 总结：NaN无论和谁计算都是NaN(除了字符串的加法之外)  
+            // 无论和谁比较都是false
+
+            // +
+            console.log(NaN + '希望十一不要那么的堵车');//NaN希望十一不要那么的堵车
+            console.log(NaN + 1);
+            console.log(NaN + true);
+            console.log(NaN + undefined);
+            console.log(NaN + null);
+
+            // -
+            console.log(NaN - '希望十一不要那么的堵车');
+            console.log(NaN - 1);
+            console.log(NaN - true);
+            console.log(NaN - undefined);
+            console.log(NaN - null);
+
+            // *
+            console.log(NaN * '希望十一不要那么的堵车');
+            console.log(NaN * 1);
+            console.log(NaN * true);
+            console.log(NaN * undefined);
+            console.log(NaN * null);
+
+            // /
+            console.log(NaN / '希望十一不要那么的堵车');
+            console.log(NaN / 1);
+            console.log(NaN / true);
+            console.log(NaN / undefined);
+            console.log(NaN / null);
+
+            // NaN无论和谁比较都是false
+            console.log(NaN > '希望十一不要那么的堵车');
+            console.log(NaN > 1);
+            console.log(NaN > true);
+            console.log(NaN > undefined);
+            console.log(NaN > null);
+
+
+            console.log(NaN < '希望十一不要那么的堵车');
+            console.log(NaN < 1);
+            console.log(NaN < true);
+            console.log(NaN < undefined);
+            console.log(NaN < null);
+
+
+
+
+
+        </script>
+    </body>
+</html>

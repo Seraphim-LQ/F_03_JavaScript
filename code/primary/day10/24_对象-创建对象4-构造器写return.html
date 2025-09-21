@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>24_对象-创建对象4-构造器写return</title>
+    </head>
+    <body>
+        <script>
+            function Person(name,age){
+                this.name = name;
+                this.age = age;
+                // 返回基本数据类型 的时候会返回对象
+                // return 1;
+
+                // 返回引用数据类型 的时候 会直接返回引用数据类型
+                return [1,2,3];
+            }
+
+            var p = new Person('张三',18);
+            console.log(p);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+		}
+
+		ul,
+		li {
+			list-style: none;
+		}
+
+		img {
+			display: block;
+			/*vertical-align: middle;*/
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		input {
+			outline: none;
+		}
+
+		.clearFix:after {
+			content: '';
+			display: table;
+			clear: both;
+		}
+
+		#box {
+			position: relative;
+			width: 600px;
+			height: 300px;
+			margin: 50px auto;
+			overflow: hidden;
+		}
+
+		#box .list {
+			position: absolute;
+			left: -600px;
+			width: 4200px;
+			height: 300px;
+		}
+
+		#box .list li {
+			float: left;
+			width: 600px;
+			height: 300px;
+		}
+
+		#box .list li img {
+			width: 600px;
+			height: 300px;
+		}
+
+
+		#box span {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 50px;
+			height: 100px;
+			background-color: rgba(200, 200, 200, .7);
+			font-size: 50px;
+			text-align: center;
+			line-height: 100px;
+			color: white;
+			opacity: 0;
+			transition: opacity 2s;
+		}
+
+		#box .left {
+			left: 0;
+		}
+
+		#box .right {
+			right: 0;
+		}
+
+		#box .iconList {
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+			bottom: 10px;
+			overflow: hidden;
+		}
+
+		#box .iconList li {
+			float: left;
+			width: 40px;
+			height: 40px;
+			margin-right: 10px;
+			border-radius: 50%;
+			background-color: gray;
+		}
+
+		#box .iconList li.current {
+			background-color: red;
+		}
+	</style>
+</head>
+
+<body>
+	<div id="box">
+		<ul class="list">
+			<li><img src="img/5.jpg" /></li>
+			<li><img src="img/1.jpg" /></li>
+			<li><img src="img/2.jpg" /></li>
+			<li><img src="img/3.jpg" /></li>
+			<li><img src="img/4.jpg" /></li>
+			<li><img src="img/5.jpg" /></li>
+			<li><img src="img/1.jpg" /></li>
+		</ul>
+
+		<span class="left">
+			< </span>
+				<span class="right"> > </span>
+
+
+				<ul class="iconList">
+					<li class="current"></li>
+					<li></li>
+					<li></li>
+					<li></li>
+					<li></li>
+				</ul>
+	</div>
+
+	<script type="text/javascript">
+		var box = document.querySelector('#box');
+		var span_list = document.querySelectorAll('span');
+		var ul = document.querySelector('#box .list');
+		var timer = null;
+		var icon_list = document.querySelectorAll('#box .iconList li');
+		var auto_timer = null;
+
+
+
+
+
+		// （1）移入展示左右按钮
+		//#region 
+		box.onmouseover = function () {
+			span_list[0].style.opacity = 1;
+			span_list[1].style.opacity = 1;
+			clearInterval(auto_timer);
+		}
+		box.onmouseout = function () {
+			span_list[0].style.opacity = 0;
+			span_list[1].style.opacity = 0;
+			auto_play();
+		}
+
+		//#endregion
+
+		// （2）瞬变-向右
+		// #region
+		// span_list[1].onclick = function(){
+		// 	var startX = ul.offsetLeft;
+		// 	var move_dis = -600;
+		// 	var endX = startX + move_dis;
+		// 	ul.style.left = endX + 'px';
+		// }
+		// #endregion
+
+		// （3）瞬变-向左
+		//#region 
+		// span_list[0].onclick = function(){
+		// 	var startX = ul.offsetLeft;
+		// 	var move_dis = 600;
+		// 	var endX = startX + move_dis;
+		// 	ul.style.left = endX + 'px';
+		// }
+		// #endregion
+
+		// （4）瞬变-封装
+		//#region 
+		// function move(flag){
+		// 	var startX = ul.offsetLeft;
+		// 	var move_dis;
+		// 	if(flag){
+		// 		move_dis = -600;
+		// 	}else {
+		// 		move_dis = 600;
+		// 	}
+		// 	var endX = startX + move_dis;
+		// 	ul.style.left = endX + 'px';
+
+		// }
+
+
+		// span_list[1].onclick = function(){
+		// 	move(true);
+		// }
+
+		// span_list[0].onclick = function(){
+		// 	move(false);
+		// }
+		//#endregion
+
+		// （5）渐变-向右
+		//#region 
+		// a.点击一次什么时候会停止？
+		// 答：一张图片移动完毕之后 会停止
+		// b.怎么来停止移动？
+		// 答：清除定时器
+		// span_list[1].onclick = function(){
+		// 	// 一张图片移动完毕之后的偏移量
+		// 	var startX = ul.offsetLeft;
+		// 	var move_dis = -600;
+		// 	var lastX = startX + move_dis;
+
+
+		// 	timer = setInterval(function(){
+		// 		var startX = ul.offsetLeft;
+		// 		var move_dis = -30;
+		// 		var endX = startX + move_dis;
+		// 		if(endX == lastX) {
+		// 			clearInterval(timer);
+		// 		}
+		// 		ul.style.left = endX + 'px';
+		// 	},30);
+		// }
+		//#endregion
+
+		// （6）渐变-向左
+		//#region 
+		// span_list[0].onclick = function(){
+		// 	var startX = ul.offsetLeft;
+		// 	var move_dis = 600;
+		// 	var lastX = startX + move_dis;
+
+		// 	timer = setInterval(function(){
+		// 		var startX = ul.offsetLeft;
+		// 		var move_dis = 30;
+		// 		var endX = startX + move_dis;
+
+		// 		if(endX == lastX) {
+		// 			clearInterval(timer);
+		// 		}
+		// 		ul.style.left = endX + 'px';
+		// 	},30);
+		// }
+		//#endregion
+
+		// （9）小圆点联动图片
+
+		for (var i = 0; i < icon_list.length; i++) {
+			icon_list[i].index = i;
+			icon_list[i].onclick = function () {
+				move((this.index + 1) * -600);
+			}
+		}
+
+		// （7）渐变-封装
+		//#region 
+		function move(flag) {
+			var startX = ul.offsetLeft;
+			// move_dis 这个的值是多少 那么就会移动多少
+			var move_dis;
+			if (typeof flag == "boolean") {
+				if (flag) {
+					move_dis = -600;
+				} else {
+					move_dis = 600;
+				}
+			} else if (typeof flag == "number") {
+				move_dis = flag - startX;
+			}
+
+			var lastX = startX + move_dis;
+
+			// 方法2
+			// 一张图片移动完的时间
+			var allTime = 600;
+			// 一步的时间
+			var stepTime = 30;
+			// 一张图片移动完毕需要多少次
+			// 600 / 30 = 20;
+			var stepNum = allTime / stepTime;
+
+			timer = setInterval(function () {
+				var startX = ul.offsetLeft;
+				// 移动的距离 / 步数 = 一步走多少--就是步长
+				var step = move_dis / stepNum;
+				var endX = startX + step;
+
+				if (lastX == endX) {
+					clearInterval(timer);
+					// （8） 无限轮播
+					if (endX == -3600) {
+						endX = -600;
+					} else if (endX == 0) {
+						endX = -3000;
+					}
+				}
+				ul.style.left = endX + 'px';
+			}, stepTime);
+
+
+
+			for (var i = 0; i < icon_list.length; i++) {
+				icon_list[i].className = '';
+			}
+
+			var index = lastX / - 600 - 1;
+
+			if (index > 4) {
+				index = 0;
+			} else if (index < 0) {
+				index = 4;
+			}
+
+			icon_list[index].className = 'current';
+
+		}
+
+
+		span_list[1].onclick = function () {
+			move(true);
+		}
+
+		span_list[0].onclick = function () {
+			move(false);
+		}
+		//#endregion
+
+		// （9） 图片联动小圆点
+		// 使用排他思想  让所有的小圆点先变灰色 然后和图片对应的小圆点的颜色变红色
+
+		// 如何找到图片对应的小圆点
+		// 找到图片的下标  然后减一就是小圆点的下标
+		// 如何找到图片的下标？
+
+		// （10）小圆点联动图片
+		// （11）自动轮播
+
+		auto_play();
+		function auto_play() {
+			auto_timer = setInterval(function () {
+				move(true);
+			}, 2000);
+		}
+
+		// （12）移入悬停
+		// （13）定时器叠加
+
+	</script>
+</body>
+
+</html>

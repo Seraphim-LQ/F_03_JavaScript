@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>10_DOM2-同一个对象绑定同一个事件的执行顺序</title>
+    </head>
+    <body>
+        <button>按钮</button>
+
+        <script>
+            var btn = document.querySelector('button');
+
+            function f1(){
+                console.log(1111);
+            }
+
+            btn.addEventListener('click',f1);
+
+
+            function f2(){
+                console.log(2222);
+            }
+            
+            btn.addEventListener('click',f2);
+        </script>
+    </body>
+</html>

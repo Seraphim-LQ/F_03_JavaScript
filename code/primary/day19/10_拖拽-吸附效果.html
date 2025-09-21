@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_拖拽-基本使用</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            div {
+                position: absolute;
+                width: 100px;
+                height: 100px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div>哈哈</div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.onmousedown = function(event){
+                // 获取盒子的初始偏移量
+                var eleX = div.offsetLeft;
+                var eleY = div.offsetTop;
+
+                // 获取鼠标的初始位置
+                var startX = event.clientX;
+                var startY = event.clientY;
+
+                document.onmousemove = function(event){
+                    // 获取鼠标的结束位置
+                    var endX = event.clientX;
+                    var endY = event.clientY;
+
+                    // 鼠标移动的距离差
+                    var disX = endX - startX;
+                    var disY = endY - startY;
+
+                    // 盒子最终位置
+                    var lastX = disX + eleX;
+                    var lastY = disY + eleY;
+
+
+                    // 左右边界
+                    if(lastX >= document.documentElement.clientWidth - div.offsetWidth){
+                        lastX = document.documentElement.clientWidth - div.clientWidth;
+                    }else if(lastX <= 0) {
+                        lastX = 0;
+                    }
+
+                    // 上下边界
+                    if(lastY >= document.documentElement.clientHeight - div.offsetHeight){
+                        lastY = document.documentElement.clientHeight - div.offsetHeight;
+                    }else if(lastY <= 0) {
+                        lastY = 0;
+                    }
+
+                    // 吸附效果
+                    if(lastX >= document.documentElement.clientWidth - div.offsetWidth - 50) {
+                        lastX = document.documentElement.clientWidth - div.offsetWidth;
+                    }else if(lastX <= 50) {
+                        lastX = 0;
+                    }
+
+                    if(lastY >= document.documentElement.clientHeight - div.offsetHeight -50){
+                        lastY = document.documentElement.clientHeight - div.offsetHeight;
+                    }else if(lastY <= 50) {
+                        lastY = 0;
+                    }
+
+
+
+
+                    // 赋值
+                    div.style.left = lastX + 'px';
+                    div.style.top = lastY + 'px';
+                }
+
+                document.onmouseup = function(){
+                    document.onmousemove = document.onmouseup =  null;
+                }
+
+                // 取消dom0浏览器的默认行为
+                return false;
+            }
+        </script>
+    </body>
+</html>

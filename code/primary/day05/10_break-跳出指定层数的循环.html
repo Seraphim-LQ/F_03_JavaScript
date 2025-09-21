@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>10_break-跳出指定层数的循环</title>
+    </head>
+    <body>
+        <script>
+
+            for(var i = 0; i <= 9; i++) {
+                for(var j = 0; j <= 9; j++){
+                    console.log(i,j);
+
+                    if(i == 5 && j == 5) {
+                        break;
+                    }
+                }
+            }
+            console.log("...............................")
+            // 这两种是不一样的
+            ok:
+            for(var i = 0; i <= 9; i++) {
+                for(var j = 0; j <= 9; j++){
+                    console.log(i,j);
+
+                    if(i == 5 && j == 5) {
+                        break ok;
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>

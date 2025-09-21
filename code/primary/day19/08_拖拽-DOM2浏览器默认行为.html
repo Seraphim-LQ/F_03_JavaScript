@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_拖拽-DOM2浏览器默认行为</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            div {
+                position: absolute;
+                width: 100px;
+                height: 100px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div>做个好人吧</div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.addEventListener('mousedown',function(event){
+                // 取消浏览器的默认行为
+                event.preventDefault();
+                var eleX = div.offsetLeft;
+                var eleY = div.offsetTop;
+
+                var startX = event.clientX;
+                var startY = event.clientY;
+
+                function f1(event){
+                    var endX = event.clientX;
+                    var endY = event.clientY;
+
+                    var disX = endX - startX;
+                    var disY = endY - startY;
+
+                    var lastX = disX + eleX;
+                    var lastY = disY + eleY;
+
+                    div.style.left = lastX + 'px';
+                    div.style.top = lastY + 'px';
+                }
+                
+                document.addEventListener('mousemove',f1);
+
+                function f2(){
+                    document.removeEventListener('mousemove',f1);
+                    document.removeEventListener('mouseup',f2);
+                }
+                document.addEventListener('mouseup',f2);
+
+                return false;
+            });
+        </script>
+    </body>
+</html>

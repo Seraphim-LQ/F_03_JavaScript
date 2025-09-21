@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_js书写位置-内部-head和body哪个好</title>
+
+
+        <!-- 这里的代码无效
+        浏览器对html页面内容的加载是顺序加载，也就是在html页面中前面先加载。当浏览器加载html文件并解析到`<head>`时,
+        `<body>`并没有被解析,所以在使用box的时候,并没有box,所以颜色不会变化,但是当放在body的最后,那么就可以获取到box了. 
+        -->
+        <!-- <script>
+            // 就能将文字的颜色修改为绿色
+            var d = document.getElementById('d1');
+            d.style.color = 'green';
+        </script> -->
+
+      
+    </head>
+    <body>
+        <div id="d1">
+            是谁在敲打我窗，是谁还敲打我窗，是谁在玩了命的敲打我窗
+        </div>
+
+
+        <!-- 实际的企业级开发中我们一定要把js的代码写在body的结束标签之前 -->
+        <script>
+            // 就能将文字的颜色修改为绿色
+            var d = document.getElementById('d1');
+            d.style.color = 'green';
+        </script>
+        
+    </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>24_offset系列</title>
+        <style>
+            * {
+                padding: 0;
+                margin: 0;
+            }
+
+            div {
+                width: 200px;
+                height: 200px;
+                padding: 10px;
+                border: 5px solid black;
+                background-color: aqua;
+                margin: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+            // + **offsetWidth**  
+            //     + 拿的是盒子 内容 + padding + border的宽 230
+            // + **offsetHeight** 
+            //     + 拿的是盒子   内容 + padding + border的高
+            // + **offsetLeft**      
+            //     + 拿的是元素的偏移量：可以认为就是拿的绝对定位left值
+            // + **offsetTop**       
+            //     + 拿的是元素的偏移量：可以认为就是拿的绝对定位top值
+
+            console.log(div.offsetWidth);
+            console.log(div.offsetHeight);
+
+            console.log(div.offsetLeft);
+            console.log(div.offsetTop);
+        </script>
+    </body>
+</html>

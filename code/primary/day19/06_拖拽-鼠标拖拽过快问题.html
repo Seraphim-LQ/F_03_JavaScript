@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>06_拖拽-鼠标拖拽过快问题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        div {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: aqua;
+        }
+    </style>
+</head>
+
+<body>
+    <div></div>
+
+    <script>
+        var div = document.querySelector('div');
+
+        // 因为计算机跟不上你的速度，跑出盒子，盒子不动
+        // 因为事件添加在盒子身上，跑出去后事件就不在盒子身上触发了。
+        // 包括在外部鼠标抬起，也是解绑不了盒子上的事件的
+        // 因为鼠标抬起也是在盒子身上添加的；解决：移动事件和抬起事件最好添加给document
+        div.onmousedown = function (event) {
+            var eleX = div.offsetLeft;
+            var eleY = div.offsetTop;
+
+            var startX = event.clientX;
+            var startY = event.clientY;
+
+            document.onmousemove = function (event) {
+                var endX = event.clientX;
+                var endY = event.clientY;
+
+                var disX = endX - startX;
+                var disY = endY - startY;
+
+                var lastX = disX + eleX;
+                var lastY = disY + eleY;
+
+                div.style.left = lastX + 'px';
+                div.style.top = lastY + 'px';
+            }
+
+            document.onmouseup = function () {
+                document.onmousemove = document.onmouseup =  null;
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>

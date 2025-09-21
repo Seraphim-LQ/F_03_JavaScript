@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_案例练习-默认值1</title>
+    </head>
+    <body>
+        <script>
+            // 如果只传入ab，则c为0，如果abc都穿入了c就为传入的值
+            function f1(a,b,c=0) {
+                console.log(a + b + c);
+            }
+
+            f1(1,2); //3
+            f1(1,2,3); //6
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_定时器-循环定时器-取消定时器</title>
+    </head>
+    <body>
+
+        <button>取消定时器</button>
+        <script>
+            var timer = setInterval(function(){
+                console.log(1111);
+            },1000);
+
+            var btn = document.querySelector('button');
+
+            btn.onclick = function(){
+                clearInterval(timer);
+            }
+        </script>
+    </body>
+</html>

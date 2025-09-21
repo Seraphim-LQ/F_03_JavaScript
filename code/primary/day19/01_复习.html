@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>01_复习</title>
+        <style>
+
+            * {
+                margin: 0;
+                padding: 0;
+            }   
+
+            .outer {
+                position: relative;
+                width: 300px;
+                height: 300px;
+                background-color: aqua;
+                /* margin: 20px; */
+            }
+
+            .inner {
+                position: absolute;
+
+                left: 50px;
+                top: 30px;
+                width: 100px;
+                height: 100px;
+                background-color: red;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="outer">
+            <div class="inner"></div>
+        </div>
+
+        <script>
+            var inner = document.querySelector('.inner');
+
+            // 参考的相对定位的元素，即outer，所以outer加了margin也不影响offsetLeft
+            // 拿的是元素的偏移量：可以认为就是拿的绝对定位left值
+            console.log(inner.offsetLeft);
+            console.log(inner.offsetTop);
+        </script>
+    </body>
+</html>

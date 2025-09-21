@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_滚动条-滚轮事件基础</title>
+
+        <!-- chrome 和 Firefox的写法不一样 -->
+    </head>
+    <body>
+        <script>
+            // ie/chrome浏览器事件
+            // document.addEventListener('mousewheel',function(event){
+            //     // 鼠标向上   是 正数
+            //     // 鼠标向下   是 负数
+            //     console.log(event.wheelDelta);
+            // });
+
+            // firefox浏览器事件 
+            document.addEventListener('DOMMouseScroll',function(event){
+                // 鼠标向上   是 负数
+                // 鼠标向下   是 正数
+                console.log(event.detail);
+            });
+        </script>
+    </body>
+</html>

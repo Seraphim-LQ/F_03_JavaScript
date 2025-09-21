@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>26_作用域-特殊的全局变量</title>
+    </head>
+    <body>
+        <script>
+            function f1(){
+                // 如果在函数内部定义的变量  没有加var  那么他就是全局变量
+                a = 1;
+            }
+
+            f1();
+
+            console.log(a);
+
+
+            // 开发中我们一般都会定义局部变量  有的公司明令禁止不允许定义全局变量
+        </script>
+    </body>
+</html>

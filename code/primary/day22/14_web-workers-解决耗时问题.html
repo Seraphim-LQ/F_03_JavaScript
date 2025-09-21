@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>10_为什么要学习web-workers</title>
+</head>
+
+<body>
+    <script>
+        
+        var worker = new Worker('./js/14_web-workers-解决耗时问题.js');
+
+        worker.postMessage(45);
+
+        worker.onmessage = function(event){
+            console.log(event.data);
+        }
+
+        console.log(1111111);
+        // 总结：html中都要使用worker来调用
+        //      js中都要使用self来调用
+    </script>
+</body>
+
+</html>

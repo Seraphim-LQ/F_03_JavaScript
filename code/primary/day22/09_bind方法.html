@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_bind方法</title>
+    </head>
+    <body>
+        <script>
+            var dog = {
+                name:'恶霸犬',
+                eat:function(b){
+                    console.log('人' + b);
+                }
+            }
+
+
+            var person = {
+                name:'马志强'
+            }
+            // bind方法不会立即执行对应的函数，call或apply会自动执行对应的函数
+            // 返回的是一个函数体 如果想让函数执行 那么需要在后面添加（）
+            var a = dog.eat.bind(person,1);
+            a();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>10_面向对象-继承-构造器继承-属性继承</title>
+    </head>
+    <body>
+        <script>
+            function Dog(name,age){
+                this.name = name;
+                this.age = age;
+            }
+
+
+            function Teddy(name,age){
+                // this.name = name;
+                // this.age = age;
+                // 此时的this是t1
+                // Dog.call方法将this的指向改为t1
+                Dog.call(this,name,age);
+            }
+
+            var t1 = new Teddy('怼怼',7);
+            console.log(t1);
+
+
+
+            function Bull(name,age){
+                // this.name = name;
+                // this.age = age;
+                Dog.call(this,name,age);
+            }
+
+            var b1 = new Bull('马志强',8);
+            console.log(b1);
+
+        </script>
+    </body>
+</html>

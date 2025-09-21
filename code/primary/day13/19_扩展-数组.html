@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_扩展-数组</title>
+    </head>
+    <body>
+        <script>
+            var arr = [1,2,3];
+
+            arr.a = 4;
+
+            // 遍历数组的元素 ，这个无法遍历出来4，因为四是属性，不是元素
+            // for(var i = 0; i < arr.length; i++) {
+            //     console.log(arr[i]);
+            // }
+
+            // 遍历所有属性
+            for(var a in arr) {
+                console.log(arr[a]);
+            }
+
+
+        </script>
+    </body>
+</html>

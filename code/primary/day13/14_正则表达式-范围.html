@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_正则表达式-范围</title>
+    </head>
+    <body>
+        <script>
+            // 包含abcdefghijklmnopqrstuvwxyz中的任意一个字符的
+            // var reg = /a|b|c|d|..../;
+
+            var reg = /[a-z]/;
+            console.log(reg.test('abcdjkfjdslkfd'));
+
+            var reg = /[a-d]/;
+            console.log(reg.test('e'));
+
+            var reg = /[A-Z]/;
+            console.log(reg.test('SFJLKF'));
+
+            var reg = /[0-9]/;
+            console.log(reg.test('1232891379827183'));
+
+
+            var reg = /[A-z]/;
+            console.log(reg.test('jfkdlkJLJFLDJLFKJLjljljl'));
+
+
+            // 包含了[]中间的所有的字母
+            var reg = /[dzn]/;
+            console.log(reg.test('d'));
+            console.log(reg.test('a'));
+            console.log(reg.test('z'));
+
+
+            // 包含 kfc  kcc kbc
+            var reg = /k[fcb]c/;
+            console.log(reg.test('kfc'));
+            console.log(reg.test('kcc'));
+            console.log(reg.test('kbc'));
+            console.log(reg.test('kpc'));
+        </script>
+    </body>
+</html>

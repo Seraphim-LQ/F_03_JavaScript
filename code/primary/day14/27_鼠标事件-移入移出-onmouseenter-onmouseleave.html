@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>27_鼠标事件-移入移出-onmouseenter-onmouseleave</title>
+        <style>
+            div {
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+            div.onmouseenter = function(){
+                this.style.backgroundColor = 'skyblue';
+            }
+
+            div.onmouseleave = function(){
+                this.style.backgroundColor = '';
+            }
+        </script>
+    </body>
+</html>

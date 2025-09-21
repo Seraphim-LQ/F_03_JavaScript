@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>21_鼠标事件-onclick</title>
+        <style>
+            div {
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.onclick = function(){
+                console.log(111);
+            }
+        </script>
+    </body>
+</html>

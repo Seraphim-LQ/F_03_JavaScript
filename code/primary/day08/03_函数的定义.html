@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_函数的定义</title>
+    </head>
+    <body>
+        <script>
+            			/*
+			 * 函数 function
+			 * 	- 函数也是一个对象
+			 * 	- 函数中可以封装一些功能（代码），在需要时可以执行这些功能（代码）
+			 * 	- 函数中可以保存一些代码在需要的时候调用
+			 * 	- 使用typeof检查一个函数对象时，会返回function
+			 */
+			
+			//我们在实际开发中很少使用构造函数来创建一个函数对象
+			//创建一个函数对象
+			//可以将要封装的代码以字符串的形式传递给构造函数
+			var fun = new Function("console.log('Hello 这是我的第一个函数');");
+
+            // 函数的定义也叫做函数的声明----定义一个函数
+            // 结构：function 函数名字（）{
+                            // 一堆代码
+            // }
+            // 函数的名字的命名规范同样和变量一致
+            // 补充：cost资费     account账务账号  service业务账号
+            //      getCostName  getAccountName  getServiceName
+            //      costGetName
+ 
+
+            // 定义完毕函数之后 函数不会自动执行
+            function eat(){
+                console.log('今天中午吃什么呢？');
+                console.log('今天中午吃什么呢？');
+                console.log('今天中午吃什么呢？');
+                console.log('今天中午吃什么呢？');
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_子节点-childNodes</title>
+    </head>
+    <body>
+        <ul>
+            <!-- 我是一个注释 -->
+            <li>1</li>
+            <li>0</li>
+            <li>2</li>
+            <li>4</li>
+        </ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+
+            // childNodes子节点
+            // 包含了元素,文本(文本,空格,换行),注释  length = 11
+            console.log(ul.childNodes);
+        </script>
+    </body>
+</html>

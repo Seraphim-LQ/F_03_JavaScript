@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>06_案例练习-使用childNodes将所有的元素节点存储到一个新的数组中</title>
+    </head>
+    <body>
+        <ul>
+            <li>周杰伦</li>
+            <li>陶喆</li>
+            <li>王力宏</li>
+            <li>林俊杰</li>
+        </ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+
+            var node_list = ul.childNodes;
+
+            var node_new_list = [];
+
+            for(var i = 0; i < node_list.length; i++){
+                if(node_list[i].nodeType == 1) {
+                    node_new_list.push(node_list[i].innerHTML);
+                }
+            }
+
+            console.log(node_new_list);
+
+        </script>
+    </body>
+</html>

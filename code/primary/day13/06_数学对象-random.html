@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>06_数学对象-random</title>
+    </head>
+    <body>
+        <script>
+            // 随机数的范围是0到1 但是包含0 不包含1
+            // console.log(Math.random());
+
+            // 我想拿到0 - 84之间的随机整数   
+            // console.log(Math.floor(Math.random() * 85));
+
+            // 我想拿到1 - 100之间的随机整数
+            console.log(Math.floor(Math.random() * 100 + 1));
+
+            // 我想拿到5 - 66之间的随机整数
+            console.log(Math.floor(Math.random() * 62 + 5));
+
+            // 任何2个整数a和b之间的所有的随机整数 它的计算规则是
+            // Math.floor(Math.random() * (b - a + 1) + a);
+
+        </script>
+    </body>
+</html>

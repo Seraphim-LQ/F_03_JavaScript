@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>35_this关键字的使用场景</title>
+    </head>
+    <body>
+        <script>
+            // (1) 在script标签中  this代表的是window对象
+            // console.log(this);
+
+
+            // (2) 在普通函数中  this代表的是window对象
+            // function f1(){
+            //     console.log(this);
+            // }
+
+            // f1();
+
+
+            // (3) 在构造函数中  this代表的是创建的那个对象
+            // function Person(){
+            //     console.log(this);
+            // }
+
+            // new Person();
+
+
+            // (4) 在方法中  this代表的是方法的调用者
+            // function Person(){
+            //     this.eat = function(){
+            //         console.log(this);
+            //     }
+            // }
+
+            // var p = new Person();
+            // p.eat();
+
+            // (5) 在事件回调函数中     this代表的是事件源
+            // (6) call和apply方法中    this代表的是第一个参数
+
+        </script>
+    </body>
+</html>

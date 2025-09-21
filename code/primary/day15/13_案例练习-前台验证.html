@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_案例练习-前台验证</title>
+
+        <style>
+            input {
+                outline: none;
+            }
+        </style>
+    </head>
+    <body>
+        名字:<input type="text" placeholder="3到6个英文字母" id="name">
+        <span id="nameInfo"></span>
+        <br>
+        密码:<input type="password" id="pwd">
+        <span id="pwdInfo"></span>
+
+
+        <script>
+            // 获取input的dom对象
+            // 失去焦点获取文本框中的内容
+            // 定义正则表达式
+            // 判断内容是否符合表达式
+
+
+            // name是一个关键字  所以不能直接使用
+            var name_inp = document.querySelector('#name');
+
+            name_inp.onblur = function(){
+                // 获取文本框中的内容
+                // innerHTML、innerText、textContent都是获取的是标签（双标签）中间的内容
+                // value获取的是input标签的文本框内容
+                // 最好小写，有的时候大写不好写
+                var name_value = this.value;
+
+                var reg = /^[a-z]{3,6}$/;
+
+                var name_info = document.querySelector('#nameInfo');
+
+                if(reg.test(name_value)) {
+                    name_info.innerHTML = '名字可以使用√';
+                    name_info.style.color = 'green';
+                }else {
+                    name_info.innerHTML = '名字不符合规范x';
+                    name_info.style.color = 'red';
+                }
+
+            }
+        </script>
+    </body>
+</html>

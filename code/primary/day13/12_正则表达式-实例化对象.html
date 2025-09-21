@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_正则表达式-实例化对象</title>
+    </head>
+    <body>
+        <script>
+            // 在（）中来书写正则 其实就是字符串的要求
+
+            // (1)判断字符串中是否有a
+            // var reg = new RegExp('a');
+
+            // 判断bcd经过测试 是否满足reg这个正则表达式
+            // var b = reg.test('bcd');
+            // var b = reg.test('abcd');
+            // var b = reg.test('bacd');
+            // console.log(b);
+
+
+            // (2)判断字符串中是否有ab
+            // var reg = new RegExp('ab');
+            // console.log(reg.test('abcd'));
+
+            // (3)判断字符串中是否包含a或者b
+            // var reg = new RegExp('a|b');
+            // console.log(reg.test('acccc'));
+            // console.log(reg.test('bcccc'));
+            // console.log(reg.test('cccc'));
+            // console.log(reg.test('Acccc'));
+
+            // (4)判断字符串中是否包含a或者b 不区分大小写
+            // i  ignore 忽略  ==》忽略大小写
+            var reg = new RegExp('a|b','i');
+            console.log(reg.test('Acccc'));
+        </script>
+    </body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>10_switch-case语句</title>
+</head>
+
+<body>
+    <script>
+        // 如果你输入1  则打印肥肠满意
+        // 如果你输入2  则打印满意
+        // 如果你输入3  则打印一般
+        // 如果你输入4  则打印啥也不是
+
+        // var num = prompt('请输入您的评价');
+
+        // if (num == 1) {
+        //     console.log('肥肠满意');
+        // }else if (num == 2) {
+        //     console.log('满意');
+        // }else if (num == 3) {
+        //     console.log('一般');
+        // }else if (num == 4) {
+        //     console.log('啥也不是');
+        // }
+
+        // if 比较灵活 可以判断一个范围 也可以判断具体值
+
+        // -------------------------------------
+        // 语法结构：
+        // switch(变量) {
+        //     case 值1:
+        //         输出语句
+
+        //     case 值2:
+        //         输出语句
+        //     。。。。
+        // }
+
+
+        // 问题1：prompt 返回的是string类型  
+        // 问题2：在每一个case后面都要加一个break 来终止当前的执行
+        // 问题3：当不满足条件之后 会返回一个值  建议在最后加一个break;
+        var num = prompt('请输入您的评价');
+
+        switch (num) {
+            case '1':
+                console.log('肥肠满意');
+                break;
+            case '2':
+                console.log('满意');
+                break;
+
+            case '3':
+                console.log('一般');
+                break;
+
+            case '4':
+                console.log('啥也不是');
+                break;
+            default:
+                console.log('你认不认数儿。。。');
+                break;
+        }
+
+        // switch case 只能判断具体数值 不可以判断一个范围
+        // 用得少，建议不用
+    </script>
+</body>
+
+</html>

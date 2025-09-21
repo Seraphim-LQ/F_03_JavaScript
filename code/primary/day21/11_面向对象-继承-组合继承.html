@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_面向对象-继承-组合继承</title>
+    </head>
+    <body>
+        <script>
+            function Dog(name,age){
+                this.name = name;
+                this.age = age;
+            }
+
+            Dog.prototype.run = function(){
+                console.log(1111);
+            }
+
+            // 这下面就是组合继承 
+            function Teddy(name,age){
+                Dog.call(this,name,age);
+            }
+            Teddy.prototype = new Dog();
+            Teddy.prototype.constructor = Teddy;
+
+            // 这下面就是组合继承
+            function Bull(name,age){
+                Dog.call(this,name,age);
+            }
+            Bull.prototype = new Dog();
+            Bull.prototype.constructor = Bull;
+
+
+            var t1 = new Teddy('怼怼',7);
+            t1.run();
+            var b1 = new Bull('马志强',8);
+            b1.run();
+
+            console.log(t1,b1);
+
+        </script>
+    </body>
+</html>

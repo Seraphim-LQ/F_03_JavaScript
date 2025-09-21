@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_new关键字作用-构造函数当做普通函数来使用</title>
+    </head>
+    <body>
+        <script>
+            // 普通函数的没有写return  返回的是undefined
+            // 普通函数中的this  指向的是window对象
+            function Person(name,age){
+                this.name = name;
+                this.age = age;
+            }
+            var p = Person('zs',18);
+            console.log(p);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_案例练习</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            input {
+                outline: none;
+            }
+        </style>
+    </head>
+    <body>
+        <input type="text" placeholder="请输入您喜欢的歌曲">
+
+        <ul></ul>
+
+        <script>
+            var inp = document.querySelector('input');
+
+            inp.onkeyup = function(event){
+                if(event.keyCode == 13) {
+                    // 获取文本框中的内容
+                    var song = this.value;
+                    // 判断文本框的内容去除左右两端空格之后有没有数据
+                    if(song.trim()) {
+                        // 创建一个li对象  <li></li>
+                        var li = document.createElement('li');
+                        // 给li添加内容    <li>歌曲名字</li>
+                        li.innerHTML = song;
+
+                        li.onmouseenter = function(){
+                            this.style.backgroundColor = 'skyblue';
+                        }
+
+                        li.onmouseleave = function(){
+                            this.style.backgroundColor = '';
+                        }
+
+                        // 获取ul对象
+                        var ul = document.querySelector('ul');
+                        // 将li添加到ul中
+                        ul.append(li);
+
+                        // 以下这段代码 每当添加一个li 那么都会将所有的li
+                        // 重新遍历一次
+                        // eg:现在有9000个li  再添加一个 需要重新遍历9001次
+                        // var li_list = document.querySelectorAll('li');
+                        // for(var i = 0; i < li_list.length; i++) {
+                        //     console.log(1);
+                        //     li_list[i].onmouseenter = function(){
+                        //         this.style.backgroundColor = 'yellowgreen';
+                        //     }
+
+                        //     li_list[i].onmouseleave = function(){
+                        //         this.style.backgroundColor = '';
+                        //     }
+                        // }
+
+                        this.value = '';
+
+                    }else {
+                        alert('请输入歌曲')
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>01_复习</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            html,body {
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .wrapper {
+                width: 100%;
+                height: 100%;
+            }
+
+            .wrapper .scroll {
+                position: absolute;
+                right: 0;
+                top: 0;
+                height: 100%;
+                width: 30px;
+                background-color: aqua;
+            }
+
+            .wrapper .scroll .scrollIn {
+                position: absolute;
+                width: 30px;
+                /* height: 200px; */
+                background-color: tomato;
+            }
+
+            .wrapper .content {
+                position: absolute;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <div class="content">
+
+            </div>
+
+            <div class="scroll">
+                <div class="scrollIn">
+
+                </div>
+            </div>
+        </div>
+
+        <script>
+            var scrollIn = document.querySelector('.wrapper .scroll .scrollIn');
+            var content = document.querySelector('.content');
+
+            for(var i = 1; i <= 200; i++) {
+                content.innerHTML += i + '<br>';
+            }
+
+            // 滑块的高度 / 滑槽的高度 = 滑槽的高度 / 内容的高度 = 滑块滚动距离 / 内容的滚动距离 
+
+            var scale = document.documentElement.clientHeight / content.offsetHeight;
+
+            var scrollIn_h = document.documentElement.clientHeight * scale;
+
+            scrollIn.style.height = scrollIn_h + 'px';
+
+            scrollIn.onmousedown = function(event){
+                var eleY = scrollIn.offsetTop;
+
+                var startY = event.clientY;
+
+                document.onmousemove = function(event){
+                    var endY = event.clientY;
+
+                    var disY = endY - startY;
+
+                    var lastY = disY + eleY;
+
+                    if(lastY >= document.documentElement.clientHeight - scrollIn.offsetHeight) {
+                        lastY = document.documentElement.clientHeight - scrollIn.offsetHeight
+                    }else if (lastY <= 0) {
+                        lastY = 0;
+                    }
+
+                    scrollIn.style.top = lastY + 'px';
+                    // 滑块的高度 / 滑槽的高度 = 滑槽的高度 / 内容的高度 = 滑块滚动距离 / 内容的滚动距离
+                    
+                    var content_dis = lastY / scale;
+                    content.style.top = -content_dis + 'px';
+
+                }
+
+                document.onmouseup = function(){
+                    document.onmousemove = document.onmouseup = null;
+                }
+
+            }
+        
+            
+            // 滚轮事件
+            var flag;
+            function scrollMove(event){
+                if(event.wheelDelta) {
+                    if(event.wheelDelta > 0) {
+                        flag = true;
+                    }else {
+                        flag = false;
+                    }
+
+                }else {
+                    if(event.detail < 0) {
+                        flag = true;
+                    }else {
+                        flag = false;
+                    }
+                }
+
+                if(flag) {
+                    var lastY = scrollIn.offsetTop - 10;
+
+                    if(lastY <= 0) {
+                        lastY = 0;
+                    }
+
+                    scrollIn.style.top = lastY + 'px';
+
+                    var content_dis = lastY / scale;
+                    content.style.top = -content_dis + 'px';
+                }else {
+
+                    var lastY = scrollIn.offsetTop + 10;
+
+                    if(lastY >= document.documentElement.clientHeight - scrollIn.offsetHeight) {
+                        lastY = document.documentElement.clientHeight - scrollIn.offsetHeight;
+                    }
+                    
+                    scrollIn.style.top = lastY + 'px';
+                    
+                    var content_dis = lastY / scale;
+                    content.style.top = -content_dis + 'px';
+                }
+            }
+
+
+            // ie/chrome
+            document.addEventListener('mousewheel',scrollMove);
+            document.addEventListener('DOMMouseScroll',scrollMove);
+            // firefox
+            
+        
+        </script>
+    </body>
+</html>

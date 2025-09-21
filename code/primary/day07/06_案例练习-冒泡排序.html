@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>06_案例练习-冒泡排序</title>
+</head>
+
+<body>
+    <script>
+        var arr = [6, 5, 3, 1, 8, 7, 2, 4];
+
+        // 趟    次                数
+        // 0     7    差的次数 0     8
+        // 1     6    差的次数 1    7
+        // 2     5    差的次数 2    6
+        // 3     4    差的次数 3    5
+        // 4     3    差的次数 4    4
+        // 5     2    差的次数 5    3
+        // 6     1    差的次数 6    2
+
+        // 第0趟arr的次数结果是
+        // 5 6 3 1 8 7 2 4
+        // 5 3 6 1 8 7 2 4
+        // 5 3 1 6 8 7 2 4
+        // 5 3 1 6 8 7 2 4
+        // 5 3 1 6 7 8 2 4
+        // 5 3 1 6 7 2 8 4
+        // 5 3 1 6 7 2 4 8
+
+        for (var i = 0; i < arr.length - 1; i++) {
+            for (var j = 0; j < arr.length - 1 - i; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    var temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+
+        console.log(arr);
+
+
+
+    </script>
+</body>
+
+</html>

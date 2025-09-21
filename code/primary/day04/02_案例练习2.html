@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>02_案例练习2</title>
+</head>
+
+<body>
+    <script>
+        // console.log(5 > 3);//  true
+        // console.log(5 > '3');// true
+        // console.log('5' < true);//false
+        // console.log(5 > '6哈哈');//false
+        // console.log('a' < 'ab');//true
+        // console.log('ac' > 'ab');//true
+        // console.log('ab' < 'bz');//true
+
+
+
+        // console.log(NaN < NaN); // false
+        // console.log('100' < 'a');//true
+        // console.log('5' == 5);//true
+        // console.log(1 == true);//true
+        // console.log(1 === true);//false
+        // console.log(0 == false);//true
+        // console.log(null < 1);//true
+
+        //特殊的
+        // （1）null在==或者===的情况下 不会转换为number
+        // （2）ecmascript标准制定了10种隐式转换的情况  这十种情况中并未包含
+        // null==x的判断
+        // null < x   ===> Number(null) < x
+        console.log(null == 0);//false
+        console.log(null == ' ');//false
+        console.log(null == '');//false
+        console.log(null == false);//false
+
+        // undefined是null的派生类
+        console.log(null == undefined);//true
+    </script>
+</body>
+
+</html>

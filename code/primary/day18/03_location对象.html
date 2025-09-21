@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_location对象</title>
+        <style>
+            div {
+                width: 100px;
+                height: 20px;
+                border: 1px solid black;
+                border-radius: 20px;
+                text-align: center;
+                line-height: 20px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <div>登录</div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.onclick = function(){
+                // 默认情况下 是在当前窗口中打开
+                window.location.href = 'https://www.baidu.com';
+            }
+
+            console.log(location.hostname);
+            console.log(location.pathname);
+            // mysql  3306
+            // oracle 1521
+            // redis  6379
+            // mongdb 27017
+            // http   80
+            // https  443
+            // ssh    22
+            // ftp    21
+            console.log(location.port);
+            // http   
+            // https  加密   http + ssl（安全 套阶层）
+            console.log(location.protocol);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_鼠标事件-左键-双击-ondblclick</title>
+        <style>
+            div {
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.ondblclick = function(){
+                console.log(11111);
+            }
+        </script>
+    </body>
+</html>

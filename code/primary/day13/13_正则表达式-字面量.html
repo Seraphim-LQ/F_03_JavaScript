@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_正则表达式-字面量</title>
+    </head>
+    <body>
+        <script>
+            // (1)判断字符串中是否有a
+            // var reg = /a/;
+            // console.log(reg.test('bcd'));
+            // console.log(reg.test('abcd'));
+            // console.log(reg.test('bacd'));
+
+            // (2)判断字符串中是否有ab
+            // var reg = /ab/;
+            // console.log(reg.test('abccc'));
+            // console.log(reg.test('bccc'));
+            // console.log(reg.test('ccc'));
+
+            // (3)判断字符串中是否包含a或者b
+            // var reg = /a|b/;
+            // console.log(reg.test('acccc'));
+            // console.log(reg.test('bcccc'));
+            // console.log(reg.test('cccc'));
+
+            // (4)判断字符串中是否包含a或者b 不区分大小写
+            var reg = /a|b/i;
+            console.log(reg.test('acd'));
+            console.log(reg.test('bcd'));
+            console.log(reg.test('Acd'));
+            console.log(reg.test('Bcd'));
+        </script>
+    </body>
+</html>

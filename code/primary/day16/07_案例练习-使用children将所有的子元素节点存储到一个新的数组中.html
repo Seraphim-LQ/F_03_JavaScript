@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>07_案例练习-使用children将所有的子元素节点存储到一个新的数组中</title>
+    </head>
+    <body>
+        <ul>
+            <li>我是列表项1</li>
+            <li>我是列表项2</li>
+            <li>我是列表项3</li>
+            <li>我是列表项4</li>
+        </ul>
+        <script>
+            // 以前children 在低级浏览器中 也可以获取到注释节点 
+            // 但是在高级浏览器中只能获取的是子元素节点  
+            // 所以也会判断节点的类型 然后存储到一个新的数组中
+
+            var ul = document.querySelector('ul');
+
+            var node_list = ul.children;
+
+            var node_new_list = [];
+
+            for(var i = 0; i < node_list.length; i++) {
+                if(node_list[i].nodeType == 1) {
+                    node_new_list.push(node_list[i].innerHTML);
+                }
+            }
+
+            console.log(node_new_list);
+
+        </script>
+    </body>
+</html>

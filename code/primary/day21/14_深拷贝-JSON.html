@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_深拷贝-JSON</title>
+    </head>
+    <body>
+        <script>
+            var obj = {
+                a1name:'zs',
+                a2age:18,
+                a3gender:true,
+                a4un:undefined,
+                a5nu:null,
+                a6hobby:['吃','玩'],
+                a7eat:function(){
+                    console.log(111);
+                },
+                a8obj:{name:'ls'},
+                a9reg:/\w{3,6}/
+            }
+
+            // 对象转换为JSON字符串
+            var obj_str = JSON.stringify(obj);
+            // JSON字符换转换为对象
+            var obj2 = JSON.parse(obj_str);
+
+
+            obj.a6hobby[1] = 666;
+            obj.a8obj.name = 'aaa';
+            console.log(obj);
+            console.log(obj2);
+            console.log(obj.a6hobby == obj2.a6hobby);
+            console.log(obj.a8obj == obj2.a8obj);
+
+
+            // 总结：var obj2 = JSON.parse(JSON.stringify(obj));
+            // 此时的深拷贝有三个数据我们不可以拷贝
+            // 分别为 undefined  function  正则
+
+            
+        </script>
+    </body>
+</html>

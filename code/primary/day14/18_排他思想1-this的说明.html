@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>18_排他思想1-this的说明</title>
+    </head>
+    <body>
+        <ul>
+            <li>我是列表项1</li>
+            <li>我是列表项2</li>
+            <li>我是列表项3</li>
+        </ul>
+
+        <script>
+            var li_list = document.querySelectorAll('li');
+
+            for(var i = 0; i < li_list.length; i++) {
+                console.log(i);
+                // 在点击之前for循环已经执行完毕  所以在onclick中的
+                // i都是3
+                li_list[i].onclick = function(){
+                    for(var j = 0; j < li_list.length; j++) {
+                        li_list[j].innerHTML = '呵呵';
+                    }
+
+                    // 这里要用this
+                    this.innerHTML = '哈哈';
+
+                    // 这是错的，这里的i一直都是3
+                    // li_list[i].innerHTML = '哈哈';
+                }
+            }
+        </script>
+    </body>
+</html>

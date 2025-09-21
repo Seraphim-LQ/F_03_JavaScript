@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_案例练习-数组合并-在已经存在的数组中合并</title>
+    </head>
+    <body>
+        <script>
+            var arr = [1,2,3,4];
+            
+            var arr1 = [5,6,7,8];
+
+            for(var i = 0; i < arr1.length; i++){
+                arr[arr.length] = arr1[i];
+            }
+
+            console.log(arr);
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_基本数据类型-高级-string-加法</title>
+    </head>
+    <body>
+        <script>
+            // 任何计算机编程语言有这样一个特征
+            // 加号的两端只要有一端是字符串 那么结果就是字符串
+
+            // string
+            // string + string ==> string
+            console.log('abc' + 'def');//abcdef
+           
+            // number
+             // 拼接
+            // string + number ==> string
+            console.log('abc' + 1); //abc1
+            console.log(2 + 'abc'); //2abc
+
+            // boolean
+            // string + boolean ==> string
+            console.log('abc' + true);//abctrue
+            console.log('abc' + false);//abcfalse
+
+            // undefined
+            // string + undefined ==> string
+            console.log('abc' + undefined);//abcundefined
+
+            // null
+            // string + null ==> string
+            console.log('abc' + null);//abcnull
+        </script>
+    </body>
+</html>

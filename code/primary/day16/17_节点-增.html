@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>17_节点-增</title>
+    </head>
+    <body>
+        <ul>
+            <li>红苹果</li>
+            <li>大鸭梨</li>
+            <li>多肉葡萄-喜茶</li>
+            <li>茉酸奶</li>
+        </ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+            // 从末尾增
+            var new_li = document.createElement('li');
+            new_li.innerHTML = '星冰乐';
+            // 这两个都行
+            // ul.append(new_li);
+            // ul.appendChild(new_li);
+
+            // 在中间插入
+            var old_li = document.querySelector('ul li:nth-child(1)');
+            ul.insertBefore(new_li,old_li);
+        </script>
+    </body>
+</html>

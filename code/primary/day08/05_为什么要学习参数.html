@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>05_为什么要学习参数</title>
+</head>
+
+<body>
+    <script>
+        // （1）不使用函数
+        // console.log('欢迎马大哥光临红浪漫');
+        // console.log('男宾1位');
+        // console.log('消费480');
+
+        // console.log('欢迎刘大哥光临红浪漫');
+        // console.log('男宾2位');
+        // console.log('消费76');
+
+        // console.log('欢迎张大哥光临红浪漫');
+        // console.log('男宾1位');
+        // console.log('消费4800');
+
+        // console.log('--------------------------');
+
+        // （2）使用普通函数
+        // function f1() {
+        //     console.log('欢迎马大哥光临红浪漫');
+        //     console.log('男宾1位');
+        //     console.log('消费480');
+
+        // }
+
+        // function f2() {
+        //     console.log('欢迎刘大哥光临红浪漫');
+        //     console.log('男宾2位');
+        //     console.log('消费76');
+        // }
+
+        // function f3() {
+        //     console.log('欢迎张大哥光临红浪漫');
+        //     console.log('男宾1位');
+        //     console.log('消费4800');
+        // }
+
+        // f1();
+
+        // f2();
+
+        // f3();
+        // (3) 带参数的函数
+        function f1(name,num,price){
+            console.log('欢迎' + name + '大哥光临红浪漫');
+            console.log('男宾' + num + '位');
+            console.log('消费' + price);
+        }
+
+        f1('马',1,480);
+        f1('刘',2,76);
+        f1('张',1,4800);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+		}
+
+		ul,
+		li {
+			list-style: none;
+		}
+
+		img {
+			display: block;
+			/*vertical-align: middle;*/
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		input {
+			outline: none;
+		}
+
+		.clearFix:after {
+			content: '';
+			display: table;
+			clear: both;
+		}
+
+		#box {
+			position: relative;
+			width: 600px;
+			height: 300px;
+			margin: 50px auto;
+			overflow: hidden;
+		}
+
+		#box .list {
+			position: absolute;
+			left: -600px;
+			width: 4200px;
+			height: 300px;
+		}
+
+		#box .list li {
+			float: left;
+			width: 600px;
+			height: 300px;
+		}
+
+		#box .list li img {
+			width: 600px;
+			height: 300px;
+		}
+
+
+		#box span {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 50px;
+			height: 100px;
+			background-color: rgba(200, 200, 200, .7);
+			font-size: 50px;
+			text-align: center;
+			line-height: 100px;
+			color: white;
+			opacity: 0;
+			transition: opacity 2s;
+		}
+
+		#box .left {
+			left: 0;
+		}
+
+		#box .right {
+			right: 0;
+		}
+
+		#box .iconList {
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+			bottom: 10px;
+			overflow: hidden;
+		}
+
+		#box .iconList li {
+			float: left;
+			width: 40px;
+			height: 40px;
+			margin-right: 10px;
+			border-radius: 50%;
+			background-color: gray;
+		}
+
+		#box .iconList li.current {
+			background-color: red;
+		}
+	</style>
+</head>
+
+<body>
+	<div id="box">
+		<ul class="list">
+			<li><img src="img/5.jpg" /></li>
+			<li><img src="img/1.jpg" /></li>
+			<li><img src="img/2.jpg" /></li>
+			<li><img src="img/3.jpg" /></li>
+			<li><img src="img/4.jpg" /></li>
+			<li><img src="img/5.jpg" /></li>
+			<li><img src="img/1.jpg" /></li>
+		</ul>
+
+		<span class="left">
+			< </span>
+				<span class="right"> > </span>
+
+
+				<ul class="iconList">
+					<li class="current"></li>
+					<li></li>
+					<li></li>
+					<li></li>
+					<li></li>
+				</ul>
+	</div>
+
+	<script type="text/javascript">
+		var box = document.querySelector('#box');
+
+		var span_list = document.querySelectorAll('span');
+
+		var ul = document.querySelector('#box .list');
+
+		// 1 小圆点代码
+		var icon_list = document.querySelectorAll('#box .iconList li');
+
+		
+
+		var timer;
+
+		var auto_timer;
+
+		var is_move = false;
+
+		// （1）移入展示左右按钮
+		box.onmouseover = function () {
+			span_list[0].style.opacity = 1;
+			span_list[1].style.opacity = 1;
+			clearInterval(auto_timer);
+		}
+		box.onmouseout = function () {
+			span_list[0].style.opacity = 0;
+			span_list[1].style.opacity = 0;
+			auto_play();
+		}
+
+		// （2）瞬变-向右
+		// （3）瞬变-向左
+		// （4）瞬变-封装
+
+		// （5）渐变-向右
+		// （6）渐变-向左
+		// （7）渐变-封装
+		// 2 小圆点代码
+		for (var i = 0; i < icon_list.length; i++) {
+			icon_list[i].index = i;
+			icon_list[i].onclick = function () {
+				move((this.index + 1) * -600);
+			}
+		}
+
+
+
+		function move(flag) {
+			
+			if(is_move) {
+				return;
+			}
+
+			is_move = true;
+
+
+
+			var startX = ul.offsetLeft;
+			var move_dis;
+			// 3 小圆点代码
+			if (typeof flag == "boolean") {
+				if (flag) {
+					move_dis = -600;
+				} else {
+					move_dis = 600;
+				}
+			}else if (typeof flag == "number") {
+				move_dis = flag - startX;
+			}
+
+			var lastX = startX + move_dis;
+
+
+			var allTime = 600;
+			var stepTime = 30;
+			var stepNum = allTime / stepTime;
+
+			timer = setInterval(function () {
+				var startX = ul.offsetLeft;
+				var step = move_dis / stepTime;
+				var endX = startX + step;
+				if (lastX == endX) {
+					clearInterval(timer);
+					if (endX == -3600) {
+						endX = -600;
+					} else if (endX == 0) {
+						endX = -3000;
+					}
+
+					is_move = false;
+				}
+				ul.style.left = endX + 'px';
+			}, stepTime);
+
+			// 小圆点跟随图片变换
+			
+			for (var i = 0; i < icon_list.length; i++) {
+				icon_list[i].className = '';
+			}
+
+			var index = lastX / -600 - 1;
+			if (index > 4) {
+				index = 0;
+			} else if (index < 0) {
+				index = 4;
+			}
+			icon_list[index].className = 'current';
+		}
+
+		span_list[1].onclick = function () {
+			move(true);
+		}
+
+		span_list[0].onclick = function () {
+			move(false);
+		}
+
+
+		// 自动轮播
+		function auto_play(){
+			auto_timer = setInterval(function(){
+				move(true);
+			},2000);
+		}
+
+		auto_play();
+
+
+		// （8） 无限轮播
+		// （9） 图片联动小圆点
+		// （10）小圆点联动图片
+		// （11）自动轮播
+		// （12）移入悬停
+		// （13）定时器叠加
+
+	</script>
+</body>
+
+</html>

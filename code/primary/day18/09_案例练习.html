@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_案例练习</title>
+        <style>
+            img {
+                position: absolute;
+                width: 100px;
+                height: 100px;
+            }
+        </style>
+    </head>
+    <body>
+        <img src="./img/1.jpg" alt="">
+
+        <script>
+            var img = document.querySelector('img');
+
+            document.onmousemove = function(event){
+                img.style.left = event.clientX + 'px';
+                img.style.top = event.clientY + 'px';
+            }
+        </script>
+    </body>
+</html>

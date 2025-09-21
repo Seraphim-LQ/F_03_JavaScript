@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_修改对象属性-普通属性</title>
+        <style>
+            img {
+                width: 200px;
+                height: 200px;
+            }
+        </style>
+    </head>
+    <body>
+        <button id="btn">按钮</button>
+        <a href="https://www.baidu.com" id="a1">百度</a>
+
+        <img src="./img/1.jpg" alt="" id="image">
+
+        <script>
+            // 获取button的dom对象
+            var btn = document.getElementById("btn");
+
+            // 点击按钮
+            btn.onclick = function(){
+                // 获取a标签的dom对象
+                // var a = document.getElementById("a1");
+                // a.href = "https://www.atguigu.com";
+
+                var img = document.getElementById('image');
+                img.src = './img/2.jpg';
+            }
+        </script>
+    </body>
+</html>

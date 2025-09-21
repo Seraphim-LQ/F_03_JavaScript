@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_案例练习-买保险</title>
+    </head>
+    <body>
+        <script>
+            var marry = prompt('您是否结婚yes or no');
+
+            if(marry == 'yes'){
+                alert('公司买保险');
+            }else {
+                var gender = prompt('您的性别是。。');
+
+                if(gender == '男') {
+                    var age = prompt('请您输入年龄');
+
+                    if(age >= 25) {
+                        alert('公司买');
+                    }else {
+                        alert('自己买');
+                    }
+
+                }else {
+                    var age = prompt('请您输入年龄');
+
+                    if(age >= 22) {
+                        alert('公司买');
+                    }else {
+                        alert('自己买');
+                    }
+                }
+            }
+
+
+        </script>
+    </body>
+</html>

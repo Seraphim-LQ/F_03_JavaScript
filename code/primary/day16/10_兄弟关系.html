@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>10_兄弟关系</title>
+    </head>
+    <body>
+        <ul>
+            <li>齐丹</li>
+            <li>康作如</li>
+            <li>葛荟婕</li>
+            <li>章子怡</li>
+        </ul>
+
+        <script>
+            var li = document.querySelector('ul li:nth-child(3)');
+
+            // （1）获取上一个兄弟节点 text
+            console.log(li.previousSibling);
+
+            // （2）获取上一个兄弟元素节点  康作如
+            console.log(li.previousElementSibling);
+
+            // （3）获取下一个兄弟节点
+            console.log(li.nextSibling);
+
+            // （4）获取下一个兄弟元素节点
+            console.log(li.nextElementSibling);
+        </script>
+
+    </body>
+</html>

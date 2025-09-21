@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_创建节点-方法3</title>
+    </head>
+    <body>
+        <button></button>
+        <ul></ul>
+        <script>
+            var btn = document.querySelector('button');
+
+            btn.onclick = function(){
+                var li = document.createElement('li');
+                li.innerHTML = '母杆儿';
+
+                var ul = document.querySelector('ul');
+                ul.append(li);
+            }
+        </script>
+    </body>
+</html>

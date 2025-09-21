@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_修改对象属性-自定义属性</title>
+    </head>
+    <body>
+        <div id="d1" aaa="bbb" class="p1">今天中午去TBD吃</div>
+
+        <script>
+            var d1 = document.getElementById("d1");
+            // 自定义属性不可以直接获取
+            // console.log(d1.aaa);
+
+            console.log(d1.getAttribute('aaa'));
+
+            // d1.aaa = 'ccc';
+            d1.setAttribute('aaa','ccc');
+
+            // 自定义属性只能通过getAttribute来获取
+            //              通过setAttribute来设置
+
+            // 特殊情况：
+            console.log(d1.getAttribute('class'));
+            d1.setAttribute('class','p2');
+        </script>
+    </body>
+</html>

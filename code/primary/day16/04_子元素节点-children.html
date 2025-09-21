@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>04_子元素节点-children</title>
+    </head>
+    <body>
+        <ul>
+            <!-- 江南四大才子 -->
+            <li>唐伯虎</li>
+            <li>祝枝山</li>
+            <li>常威</li>
+            <li>小强</li>
+        </ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+            // 子元素节点  只获取标签中的元素 length = 4， children只包括li
+            console.log(ul.children);
+        </script>
+    </body>
+</html>

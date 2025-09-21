@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_键盘事件-onfocus</title>
+        <style>
+            input {
+                outline: none;
+            }
+        </style>
+    </head>
+    <body>
+        <input type="text">
+
+        <script>
+            var inp = document.querySelector('input');
+
+            inp.onfocus = function(){
+                console.log(111111);
+            }
+        </script>
+    </body>
+</html>

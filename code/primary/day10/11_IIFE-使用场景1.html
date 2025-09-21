@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>11_IIFE-使用场景1</title>
+</head>
+
+<body>
+    <script>
+        (function () {
+            var a = 666;
+
+            function f1() {
+                console.log(a);
+            }
+
+            function f2() {
+                console.log(a);
+            }
+
+            f1();
+            f2();
+        })();
+
+        function f3() {
+            console.log(a);
+        }
+
+        function f4() {
+            console.log(a);
+        }
+
+        f3(); //Uncaught ReferenceError: a is not defined
+        f4();//Uncaught ReferenceError: a is not defined
+    </script>
+</body>
+
+</html>

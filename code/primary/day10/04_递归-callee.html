@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>04_递归-callee</title>
+    </head>
+    <body>
+        <script>
+            function f1(){
+                // 只能在函数的内部使用  获取的是函数体
+                console.log(arguments.callee);
+            }
+
+            f1();
+        </script>
+    </body>
+</html>

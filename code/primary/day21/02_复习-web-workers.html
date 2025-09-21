@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_复习-web-workers</title>
+    </head>
+    <body>
+        <script>
+            var worker = new Worker('./js/02_复习-web-workers.js');
+
+            worker.postMessage(1000);
+
+            worker.onmessage = function(event){
+                console.log(event.data);
+            }
+
+            // 性能优化，111先出来，然后再打印worker
+            console.log(1111);
+        </script>
+    </body>
+</html>

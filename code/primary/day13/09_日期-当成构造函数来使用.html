@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_日期-当成构造函数来使用</title>
+    </head>
+    <body>
+        <script>
+            var date = new Date();
+
+            // 获取年 
+            console.log(date.getFullYear());
+
+            // 获取月  因为默认情况下 月份是从0开始的
+            console.log(date.getMonth());
+
+            // 获取日
+            console.log(date.getDate());
+
+            // 时
+            console.log(date.getHours());
+
+            // 分
+            console.log(date.getMinutes());
+
+            // 秒
+            console.log(date.getSeconds());
+            
+            console.log(date.toLocaleTimeString());
+            console.log(date.toLocaleDateString());
+
+            // 星期几
+            console.log(date.getDay());
+        </script>
+    </body>
+</html>

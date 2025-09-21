@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>15_预解析-案例练习</title>
+</head>
+
+<body>
+    <script>
+        // (1) 不带var的变量 不会进行提升
+        // console.log(a); //报错
+        // a = 0;
+
+        // (2) 带var的变量 会进行提升
+        // console.log(a); //undefined
+        // var a = 0;
+        // console.log(a); //0
+
+        // (3)
+        console.log(a); // a函数题
+        var a = '我是变量';
+        function a() { alert('我是函数'); }
+        console.log(a);  //我是变量
+
+        // 预解析的结果
+        // var a;
+        // function a() { alert('我是函数'); }
+        // console.log(a);
+        // a = '我是变量';
+        // console.log(a);  
+
+
+        // (4)
+        // console.log(a);// 函数体
+        // a++;
+        // console.log(a);//nan
+        // var a = '我是变量';
+        // function a() {
+        //     console.log('我是函数');
+        // }
+        // console.log(a);//我是变量
+
+        // 预解析的结果
+        // var a;
+        // function a() {
+        //     console.log('我是函数');
+        // }
+        // console.log(a);
+        // a++;
+        // console.log(a);
+        // a = '我是变量';
+        // console.log(a);
+
+
+        // (5)
+        // console.log(a);
+        // var a = 0;
+        // console.log(a);
+        // function fn() {
+        //     console.log(a);
+        //     var a = 1;
+        //     console.log(a);
+        // }
+        // fn();
+        // console.log(a);
+
+        // 预解析结果
+        // var a;
+        // function fn() {
+        //     var a;
+        //     console.log(a);//undefined
+        //     a = 1;
+        //     console.log(a);//1
+        // }
+        // console.log(a);//undefined
+        // a = 0;
+        // console.log(a);//0
+        // fn();
+        // console.log(a);//0
+
+
+        // (6)
+        // console.log(a);
+        // var a = 0;
+        // console.log(a);
+        // function fn() {
+        //     console.log(a);
+        //     a = 1;
+        //     console.log(a);
+        // }
+        // fn();
+        // console.log(a);
+
+        // 预解析的结果
+        // var a;
+        // function fn() {
+        //     console.log(a);//0
+        //     a = 1;
+        //     console.log(a);//1
+        // }
+        // console.log(a);//undefined
+        // a = 0;
+        // console.log(a);//0
+        // fn();
+        // console.log(a);//1
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_innerText和TextContent的区别</title>
+    </head>
+    <body>
+        <div>
+            <p>控制一下自己</p>
+        </div>
+
+        <p style="visibility: hidden;" id="p2">该到穿羽绒服的季节了</p>
+
+        <script>
+            var div = document.querySelector('div');
+
+            // （1）他们都可以获取的标签中的文本
+            console.log(div.innerText);
+            console.log(div.textContent);
+            console.log('--------------------');
+            // （2）textContent属性可以获取到隐藏元素的标签内容
+            var p2 = document.querySelector('#p2');
+            console.log(p2.innerText);
+            console.log(p2.textContent);
+            // （3）+ textContent只有高级浏览器才能用
+            // + innnerText所有浏览器都能用
+            // 如果在低级浏览器里面使用textContent会返回undefined
+        </script>
+    </body>
+</html>

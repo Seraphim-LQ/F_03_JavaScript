@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>06_基本数据类型-高级-string-基本使用</title>
+    </head>
+    <body>
+        <script>
+            // （1）字符串是由0到多个unicode字符组成的字符序列
+            var str1 = '';
+            console.log(str1);
+
+            var str2 = '放假了fangjialeအားလပ်ရက်မနက်ဖြန်休みになりました방학이다';
+            console.log(str2);
+
+            // （2）字符串可以使用单引号和双引号
+            var str3 = '你是一个好人';
+            var str4 = "但我们不合适";
+
+            // 单引号可以套双引号  双引号可以套单引号
+            var str5 = '"我还不想搞对象"';
+            var str6 = "'我妈不让'";
+
+
+            // （3）\n  换行显示
+            var str7 = '今天的你\n过的还好？'
+            console.log(str7);
+
+            // 书写代码  换行书写 *******
+            var str8 = '明天就放假了\
+             真开心';
+            console.log(str8);
+
+            // （4）在字符串中插入特殊字符,需要使用转义字符\,如单引号,双引号等
+            var str9 = '\'哈哈哈\'';
+
+            // （5）字符串中每个字符都有固定的位置.第1个字符的下标位置为0,第2个字符的下标位置为1...···以此类推,
+            var str10 = '中秋节吃月饼中秋节吃月饼';
+            console.log(str10[6]);
+
+
+        </script>
+    </body>
+</html>

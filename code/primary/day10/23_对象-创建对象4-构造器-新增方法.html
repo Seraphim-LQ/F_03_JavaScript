@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>23_对象-创建对象4-构造器-新增方法</title>
+    </head>
+    <body>
+        <script>
+            // 函数和方法是可以随便叫的 无所谓  
+            // 专业点来说  在对象中定义的函数 我们一般叫做方法
+
+            function Person(name,age){
+                this.name = name;
+                this.age = age;
+                this.cry = function(){
+                    console.log('烦躁');
+                }
+            }
+
+            var p = new Person('马志强',70);
+            //这里只会改变这一个实例，不会改构造器的
+            p.fly = function(){
+                console.log('死的老惨了');
+            }
+            console.log(p);
+
+            var p1 = new Person('马钢',1);
+            console.log(p1);
+        </script>
+    </body>
+</html>

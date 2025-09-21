@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_案例练习-在原数组中翻转</title>
+    </head>
+    <body>
+        <script>
+            // var a = 1;
+            // var b = 2;
+            // var temp = a;
+            // a = b;
+            // b = temp;
+            // console.log(a,b);
+
+
+
+
+            //         0 1 2 3 4 5 6 7
+            var arr = [1,2,3,4,5,6,7,8];
+
+            // var arr = [8,2,3,4,5,6,7,1];
+            // var arr = [8,7,3,4,5,6,2,1];
+            // var arr = [8,7,6,4,5,3,2,1];
+            // var arr = [8,7,6,5,4,3,2,1];
+
+            // arr[0]   arr[7]   8 - 1 - i
+            // arr[1]   arr[6]   8 - 1 - i
+            // arr[2]   arr[5]   8 - 1 - i
+            // arr[3]   arr[4]   8 - 1 - i
+
+            for(var i = 0; i <= 3; i++){
+                // console.log(i,arr.length - 1 - i);
+                var temp = arr[i];
+                arr[i] = arr[arr.length - 1 - i];
+                arr[arr.length - 1 - i] = temp;
+            }
+
+            console.log(arr);
+
+
+
+
+
+
+            // arr[0]   arr[7]
+            // var temp = arr[0];
+            // arr[0] = arr[7];
+            // arr[7] = temp;
+            // console.log(arr);
+
+            // arr[1]   arr[6]
+            // var temp1 = arr[1];
+            // arr[1] = arr[6];
+            // arr[6] = temp1;
+            // arr[2]   arr[5]
+            // arr[3]   arr[4]
+
+            // console.log(arr);
+
+
+
+        </script>
+    </body>
+</html>

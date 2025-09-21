@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>21_节流</title>
+        <style>
+            div {
+                width: 300px;
+                height: 300px;
+                border: 1px solid black;
+            }
+        </style>
+    </head>
+    <body>
+        <div>1</div>
+
+        <!-- 
+        防抖：停止几秒之后执行
+        节流：隔多少秒执行
+        -->
+
+        <script>
+
+            var div = document.querySelector('div');
+
+            function move(){
+                div.innerHTML++;
+            }
+
+            function f1(func){
+                var t1 = 0;
+                return function(){
+                    var t2 = new Date();//获取当前时间
+                    // 第一次进入当前的时间t2 - t1一定大于2000
+                    if(t2 - t1 >= 2000){
+                        func();
+                        t1 = t2;
+                    }
+                }
+            }
+            // t1         t2
+            // 0         14:57:28
+            // 14:57:28  14:57:29
+
+            div.addEventListener('mousemove',f1(move));
+        </script>
+    </body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>04_数据类型转换-方法3-parseFloat</title>
+    </head>
+    <body>
+        <script>
+            console.log(parseFloat('a1.23'));//NaN
+            console.log(parseFloat('1.a23'));//1
+            console.log(parseFloat('1.2a3'));//1.2
+
+            console.log(parseFloat('1.2.3'));//1.2
+            console.log(parseFloat(''));//NaN
+            console.log(parseFloat('    '));//NaN
+
+            
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_案例练习-在页面中输入一个数判断是不是质数</title>
+    </head>
+    <body>
+        <script>
+            // 约数
+            // 12的约数的范围是 1 ~ 12
+
+            // 一个数除了它本身之外  最大的约数是它的一半
+
+            // 12的约数范围是
+            // 2 3 4 5 6
+            var n = prompt('请输入一个数字');
+
+            var flag = true;
+
+            for(var i = 2; i <= n/2; i++){
+                if(n % i == 0) {
+                    flag = false;
+                    break;
+                }
+            }
+
+
+            if(flag){
+                console.log(n + ':是质数');
+            }else {
+                console.log(n + ':不是质数');
+            }
+
+            // if(flag == true){
+            //     console.log(n + ':是质数');
+            // }else {
+            //     console.log(n + ':不是质数');
+            // }
+        </script>
+    </body>
+</html>

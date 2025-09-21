@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>16_定时器-单次和循环同时出现的ID</title>
+    </head>
+    <body>
+        <script>
+            var timer = setTimeout(function(){
+                console.log(1111);
+            },1000);
+
+            var timer2 = setInterval(function(){
+                console.log(2222);
+            },2000);
+
+            console.log(timer,timer2); //1 2
+        </script>
+    </body>
+</html>

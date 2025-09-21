@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_事件委派-为什么要学习事件委派</title>
+    </head>
+    <body>
+        <ul>
+            <li>土耳其坐热气球</li>
+            <li>东京</li>
+            <li>巴黎铁塔</li>
+            <li>迈阿密</li>
+            <li>洛杉矶</li>
+            <li>西藏</li>
+        </ul>
+
+        <script>
+            var li_list = document.querySelectorAll('li');
+
+            for(var i = 0; i < li_list.length; i++) {
+                // 使用事件委派的原因之一 是 每一个li都绑定了2个事件
+                // 那么如果有很多的li 都是乘以2的倍数占用内存
+                li_list[i].onmouseenter = function(){
+                    this.style.backgroundColor = 'yellow';
+                }
+
+                li_list[i].onmouseleave = function(){
+                    this.style.backgroundColor = '';
+                }
+            }
+        </script>
+    </body>
+</html>

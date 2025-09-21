@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>10_为什么要学习web-workers</title>
+</head>
+
+<body>
+    <script>
+        // 耗时，浏览器打不开  斐波那契数列
+        function fib(n) {
+            if (n <= 2) {
+                return 1;
+            }
+            return fib(n - 1) + fib(n - 2);
+        }
+
+        fib(50);
+
+        console.log(1111111);
+    </script>
+</body>
+
+</html>

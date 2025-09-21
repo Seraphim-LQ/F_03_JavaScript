@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_为什么要学习IIFE</title>
+    </head>
+    <body>
+        <script>
+            function f1(){
+                var name1 = 'zs';
+            }
+
+            function f2(){
+                var name1 = 'ls';
+            }
+
+            f1();
+            f2();
+
+            // 总结：
+            // （1）只有全局作用域和局部作用域的话 那么js的作用域手段过于贫瘠
+            // eg: 多个函数公用一个变量 那么就没有办法去处理（不能用全局变量）
+
+            // （2）按照现在情况来说 一般隔离变量 会使用函数 但是函数存在的意义在于复用
+            // 而不是用来给你隔离变量
+
+            // （3）所以基于以上的2个条件 我们会创建一个新的作用域  而这个作用域就是
+            // IIFE
+            // 最多的就是用隔离
+        </script>
+    </body>
+</html>

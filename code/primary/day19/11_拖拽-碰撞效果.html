@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_拖拽-基本使用</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            div {
+                position: absolute;
+                width: 100px;
+                height: 100px;
+                background-color: aqua;
+            }
+
+            img {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                margin: auto;
+                width: 100px;
+                height: 100px;
+            }
+        </style>
+    </head>
+    <body>
+        <div>哈哈</div>
+
+        <img src="./img/1.jpg" alt="">
+
+        <script>
+            var div = document.querySelector('div');
+
+            div.onmousedown = function(event){
+                // 获取盒子的初始偏移量
+                var eleX = div.offsetLeft;
+                var eleY = div.offsetTop;
+
+                // 获取鼠标的初始位置
+                var startX = event.clientX;
+                var startY = event.clientY;
+
+                document.onmousemove = function(event){
+                    // 获取鼠标的结束位置
+                    var endX = event.clientX;
+                    var endY = event.clientY;
+
+                    // 鼠标移动的距离差
+                    var disX = endX - startX;
+                    var disY = endY - startY;
+
+                    // 盒子最终位置
+                    var lastX = disX + eleX;
+                    var lastY = disY + eleY;
+
+
+                    // 左右边界
+                    if(lastX >= document.documentElement.clientWidth - div.offsetWidth){
+                        lastX = document.documentElement.clientWidth - div.clientWidth;
+                    }else if(lastX <= 0) {
+                        lastX = 0;
+                    }
+
+                    // 上下边界
+                    if(lastY >= document.documentElement.clientHeight - div.offsetHeight){
+                        lastY = document.documentElement.clientHeight - div.offsetHeight;
+                    }else if(lastY <= 0) {
+                        lastY = 0;
+                    }
+
+                    // 赋值
+                    div.style.left = lastX + 'px';
+                    div.style.top = lastY + 'px';
+
+                    // 碰撞效果
+                    var img = document.querySelector('img');
+                    // 左
+                    var divL = div.offsetLeft + div.offsetWidth;
+                    var imgL = img.offsetLeft;
+
+                    // 上
+                    var divT = div.offsetTop + div.offsetHeight;
+                    var imgT = img.offsetTop;
+
+                    // 右
+                    var imgR = img.offsetLeft + img.offsetWidth;
+                    var divR = div.offsetLeft;
+
+                    // 下
+                    var imgB = img.offsetTop + img.offsetHeight;
+                    var divB = div.offsetTop;
+
+                    // 不变
+                    if(divL < imgL || divT < imgT || imgR < divR || imgB < divB){
+                        img.src = './img/1.jpg';
+                    }else {
+                        img.src = './img/2.jpg';
+                    }
+
+                }
+
+                document.onmouseup = function(){
+                    document.onmousemove = document.onmouseup =  null;
+                }
+
+                // 取消dom0浏览器的默认行为
+                return false;
+            }
+        </script>
+    </body>
+</html>

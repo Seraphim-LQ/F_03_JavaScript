@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>12_IIFE-使用场景2</title>
+</head>
+
+<body>
+    <script>
+        (function () {
+            var a = 1;
+            function f1() {
+                console.log(a);
+            }
+
+            f1();
+        })();
+
+        (function () {
+            var a = 2;
+            function f2() {
+                console.log(a);
+            }
+
+            f2();
+        })();
+    </script>
+</body>
+
+</html>

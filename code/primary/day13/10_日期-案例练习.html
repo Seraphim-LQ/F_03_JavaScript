@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>10_日期-案例练习</title>
+</head>
+
+<body>
+    <script>
+
+        function getNowDate() {
+            var date = new Date();
+
+            var year = date.getFullYear();
+            var month = date.getMonth() + 1;
+            var day = date.getDate();
+
+            var time = date.toLocaleTimeString();
+
+            return '现在是' + year + '年' + month + '月' + day + '日' + time;
+        }
+
+        setInterval(function(){
+            console.log(getNowDate());
+        },1000);
+        
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_案例练习-如果传的参数是2个那么就进行减法运算，如果是三个就进行加法运算</title>
+    </head>
+    <body>
+        <script>
+            function mix(){
+                if(arguments.length == 2) {
+                    console.log(arguments[0] - arguments[1]);
+                }else if(arguments.length == 3){
+                    console.log(arguments[0] + arguments[1] + arguments[2]);
+                }
+            }
+
+            mix(1,2);
+            mix(1,2,3);
+        </script>
+    </body>
+</html>

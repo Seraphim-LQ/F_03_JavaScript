@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_案例练习-输出数组中最大的值</title>
+    </head>
+    <body>
+        <script>
+            var arr = [6,5,3,1,8,7,2,4];
+
+            // 假设第一个数值最大值
+            var max = arr[0];
+
+            // 让arr[0]分别和其他的元素比较
+            for(var i = 1; i < arr.length; i++){
+                // 如果max不是最大 则将那个值赋值给max
+                if(max < arr[i]) {
+                    max = arr[i];
+                }
+            }
+
+            console.log(max);
+
+
+        </script>
+    </body>
+</html>

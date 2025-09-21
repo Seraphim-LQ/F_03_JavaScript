@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>03_滚动条-滚轮事件基础-优化</title>
+    </head>
+    <body>
+        <script>
+            // 不管是哪个浏览器  向上就是true  向下就是false
+            var flag;
+
+            function scrollMove(event){
+                // 通过event.wheelDelta判断的是哪个浏览器
+                // 如果返回了具体值 那么则是chrome  如果是undefined则是火狐
+                if(event.wheelDelta) {
+                    if(event.wheelDelta > 0) {
+                        flag = true;
+                    }else {
+                        flag = false;
+                    }
+
+                }else {
+                    if(event.detail < 0){
+                        flag = true;
+                    }else {
+                        flag = false;
+                    }
+                }
+
+
+                if(flag) {
+                    console.log('向上');
+                }else{
+                    console.log('向下');
+                }
+            }
+
+
+
+
+            // ie/chrome
+            document.addEventListener('mousewheel',scrollMove);
+            // firefox
+            document.addEventListener('DOMMouseScroll',scrollMove);
+        </script>
+    </body>
+</html>

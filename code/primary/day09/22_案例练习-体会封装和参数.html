@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_案例练习-体会封装和参数</title>
+    </head>
+    <body id="bd">
+
+        <button id="green">绿色</button>
+        <button id="blue">蓝色</button>
+        <button id="orange">橙色</button>
+        <button id="aqua">青蓝</button>
+
+        <script>
+
+            function getTagObj(idValue){
+                var obj = document.getElementById(idValue);
+                return obj;
+            }
+
+            var bd = getTagObj('bd');
+            var green = getTagObj('green');
+            var blue = getTagObj('blue');
+            var orange = getTagObj('orange');
+            var aqua = getTagObj('aqua');
+
+            function changeColor(c){
+                bd.style.backgroundColor = c;
+                bd.innerHTML += '<h1>天灵灵，地灵灵，抽到高雨潇行不行</h1>';
+            }
+
+            green.onclick = function(){
+                // bd.style.backgroundColor = 'green';
+                changeColor('green');
+            }
+
+            blue.onclick = function(){
+                // bd.style.backgroundColor = 'blue';
+                changeColor('blue');
+            }
+
+            orange.onclick = function(){
+                // bd.style.backgroundColor = 'orange';
+                changeColor('orange');
+            }
+
+            aqua.onclick = function(){
+                // bd.style.backgroundColor = 'aqua';
+                changeColor('aqua');
+            }
+
+            
+        </script>
+    </body>
+</html>

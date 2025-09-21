@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>21_对象-创建对象4-构造器-返回值</title>
+    </head>
+    <body>
+        <script>
+            function Animal(name,color,age){
+                this.name = name;
+                this.color = color;
+                this.age = age;
+            }
+
+            // 构造函数中 不需要写return 就可以直接将对象返回
+            // var a = new Animal('sheep','白色',0.5);
+            // console.log(a);
+
+            
+            var a = Animal('sheep','白色',0.5);
+            console.log(a); //undefined
+        </script>
+    </body>
+</html>

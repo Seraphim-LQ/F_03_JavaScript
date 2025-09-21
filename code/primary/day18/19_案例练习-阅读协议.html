@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_案例练习-阅读协议</title>
+        <style>
+            button {
+                width: 100px;
+                height: 40px;
+            }
+        </style>
+    </head>
+    <body>
+        <button disabled>确定(5s)</button>
+
+        <script>
+            var btn = document.querySelector('button');
+            var n = 5;
+
+           var timer = setInterval(function(){
+                n--;
+                if(n == 0) {
+                    btn.innerHTML = '确定';
+                    btn.disabled = false;
+                    clearInterval(timer);
+                }else {
+                    btn.innerHTML = '确定(' + n + 's)';
+                }
+            },1000);
+        </script>
+
+    </body>
+</html>

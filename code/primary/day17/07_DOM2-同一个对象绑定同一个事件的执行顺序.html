@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>07_DOM2-同一个对象绑定同一个事件的执行顺序</title>
+    </head>
+    <body>
+        <button>按钮</button>
+
+        <script>
+            var btn = document.querySelector('button');
+
+            // dom2中同一个对象 绑定同一个事件的执行顺序是从上到下依次执行
+            btn.addEventListener('click',function(){
+                console.log(1111);
+            });
+
+            btn.addEventListener('click',function(){
+                console.log(2222);
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>07_原型对象-原型链</title>
+        <!-- 去看图 -->
+    </head>
+    <body>
+        <script>
+            function Villa(size,price){
+                this.size = size;
+                this.price = price;
+            }
+            // console.dir(Villa);
+            // var v1 = new Villa(100,5000);
+            // console.log(v1);
+
+            console.log(Object.prototype.__proto__);//null
+
+            console.log(Villa.prototype.__proto__.__proto__);//null
+        </script>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_数组方法-every</title>
+    </head>
+    <body>
+        <script>
+            // 数组中所有人的分数都要大于等于60  才会返回true 否则返回false
+
+            // - 1.可以对数组中的每一项进行遍历，但是只打印第一项
+            // - 2.对数组中的每一项进行判断，都满足条件则返回true,如果有一项不满足条件则返回false
+            // - 3.==应用场景：重点是强调整体的一个处理结果，比如，某地区所有人健康码是否都为绿码==
+
+            var arr = [60,61,62,63,64,65];
+
+            var result = arr.every(function(item,index,arr){
+                return item >= 60;
+            });
+
+            console.log(result);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_案例练习-onfocus-onblur</title>
+
+        <style>
+            input {
+                outline: none;
+            }
+        </style>
+    </head>
+    <body>
+        <input type="text" value="大家喝过茶颜悦色吗?">
+
+
+        <script>
+            var inp = document.querySelector('input');
+
+            inp.onfocus = function(){
+                var rc = Math.floor(Math.random() * 256);
+                var gc = Math.floor(Math.random() * 256);
+                var bc = Math.floor(Math.random() * 256);
+
+
+                var rbg = Math.floor(Math.random() * 256);
+                var gbg = Math.floor(Math.random() * 256);
+                var bbg = Math.floor(Math.random() * 256);
+
+                this.style.color = 'rgb(' + rc + ',' + gc + ',' + bc + ')';
+                this.style.backgroundColor = 'rgb(' + rbg + ',' + gbg + ',' + bbg + ')';
+            }
+
+            inp.onblur = function(){
+                this.style.color = '';
+                this.style.backgroundColor = '';
+            }
+
+        </script>
+
+
+    </body>
+</html>

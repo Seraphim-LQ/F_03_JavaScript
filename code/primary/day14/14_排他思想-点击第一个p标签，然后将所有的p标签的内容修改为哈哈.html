@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_排他思想-点击第一个li标签,然后将所有的li标签的内容修改为哈哈</title>
+    </head>
+    <body>
+        <ul>
+            <li>我是列表项1</li>
+            <li>我是列表项2</li>
+            <li>我是列表项3</li>
+            <li>我是列表项4</li>
+            <li>我是列表项5</li>
+            <li>我是列表项6</li>
+        </ul>
+
+        <script>
+            var li_list = document.querySelectorAll("li");
+
+            // 这里绑定的是第一个标签
+            li_list[0].onclick = function(){
+                // for遍历的是伪数组的下标
+                for(var i = 0; i < li_list.length; i++) {
+                    li_list[i].innerHTML = '哈哈';
+                }
+            }
+
+
+        </script>
+    </body>
+</html>

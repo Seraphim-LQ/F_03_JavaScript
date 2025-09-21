@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>10_基本数据类型-高级-string-toString</title>
+    </head>
+    <body>
+        <script>
+            // 除了undefined和null之外 其他的基本数据类型 都有toString方法
+
+
+            // （1）string
+            // var str = 'abc';
+            // console.log(typeof str);
+
+            // var str_string = str.toString();
+            // console.log(typeof str_string);
+
+            // （2）number
+            // var num = 1;
+            // console.log(typeof num);//number
+
+            // var num_string = num.toString();
+            // console.log(typeof num_string);//string
+            // console.log(num_string)//1
+
+            // （3）boolean
+            // var bool = true;
+            // console.log(typeof bool);//boolean
+
+            // var bool_string = bool.toString();
+            // console.log(typeof bool_string);//string
+            // console.log(bool_string)//true
+
+
+            // （4）undefined
+            // var un = undefined;
+            // console.log(typeof un);//undefined
+
+            // var un_string = un.toString();
+            // console.log(un_string);//Uncaught TypeError: un is undefined
+
+            // （5）null
+            // var n = null;
+            // console.log(typeof n);//object
+
+            // var n_string = n.toString();
+            // console.log(typeof n_string);// Uncaught TypeError: n is null
+        </script>
+    </body>
+</html>

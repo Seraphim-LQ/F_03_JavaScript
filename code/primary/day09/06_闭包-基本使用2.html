@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>06_闭包-基本使用2</title>
+    </head>
+    <body>
+        <script>
+            // 尽量不要使用全局变量
+
+            // (1) 局部变量 每次都是从500开始的 所以功能没有办法实现
+            // function buyLips(){
+            //     var money = 500;
+            //     money -= 100;
+            //     console.log(money);
+            // }
+            // buyLips();
+            // buyLips();
+            // buyLips();
+            // buyLips();
+            // buyLips();
+
+            
+            // (2) 如果设置成全局变量 那么是可以实现的 但是我们在开发中 不允许使用全局变量
+            // var money = 500;
+            // function buyLips(){
+            //     money -= 100;
+            //     console.log(money);
+            // }
+
+            // buyLips();
+            // buyLips();
+            // buyLips();
+            // buyLips();
+            // buyLips();
+
+
+            // （3）
+            function buyLips(){
+                var money = 500;
+                function f2(){
+                    money -= 100;
+                    console.log(money);
+                }
+                return f2;
+            }
+
+            var result = buyLips();
+
+            result();
+            result();
+            result();
+            result();
+            result();
+
+        </script>
+    </body>
+</html>

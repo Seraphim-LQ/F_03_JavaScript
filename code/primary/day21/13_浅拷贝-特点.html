@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_浅拷贝-特点</title>
+    </head>
+    <body>
+        <script>
+            // 如果拷贝的是基本数据类型，拷贝的就是基本数据类型的值；
+            // 如果拷贝的是引用数据类型，拷贝的就是内存地址。
+
+            function lightCopy(target){
+                var new_person = {};
+
+                for(var x in target){
+                    new_person[x] = target[x];
+                }
+                return new_person;
+            }
+
+            var person = {
+                a1name:'zs',
+                a2age:18,
+                a3hobby:['生生世世爱','红色高跟鞋','下个,路口,见'],
+                a4eat:function(){
+                    console.log('饼干');
+                }
+            }
+
+            var np = lightCopy(person);
+
+            person.a1name = 'ls';
+            person.a3hobby[2] = '下个班级见';
+
+            console.log(person);
+            console.log(np);
+
+
+
+
+
+        </script>
+    </body>
+</html>

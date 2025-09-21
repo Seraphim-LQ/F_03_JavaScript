@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>29_案例练习-页面搭建</title>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>操作</th>
+        </tr>
+
+        <tr>
+            <td>马大强</td>
+            <td>18</td>
+            <td>
+                <a href="#">删除</a>
+            </td>
+        </tr>
+
+        <tr>
+            <td>马中强</td>
+            <td>19</td>
+            <td>
+                <a href="#">删除</a>
+            </td>
+        </tr>
+
+        <tr>
+            <td>马小强</td>
+            <td>20</td>
+            <td>
+                <a href="#">删除</a>
+            </td>
+        </tr>
+    </table>
+
+    <input type="text" placeholder="请输入学生姓名" id="name"><br>
+    <input type="text" placeholder="请输入学生年龄" id="age"><br>
+    <button>确认添加</button>
+
+    <script>
+        var btn = document.querySelector('button');
+
+        var tbody = document.querySelector('tbody');
+
+        btn.onclick = function () {
+            // 获取名字
+            var inp_name = document.querySelector('#name');
+            var inp_name_value = inp_name.value;
+
+            // 获取年龄
+            var inp_age = document.querySelector('#age');
+            var inp_age_value = inp_age.value;
+
+            // 创建一个tr
+            var tr = document.createElement('tr');
+
+            // 创建一个td
+            var td_name = document.createElement('td');
+            td_name.innerHTML = inp_name_value;
+            tr.append(td_name);
+
+            // 创建一个td放age
+            var td_age = document.createElement('td');
+            td_age.innerHTML = inp_age_value;
+            tr.append(td_age);
+
+            // 操作
+            // 方法1
+            // var a = document.createElement('a');
+            // // 这里必须要有a.href = '#';
+            // a.href = '#';
+            // a.innerHTML = '删除';
+
+            // var td_opera = document.createElement('td');
+            // td_opera.append(a);
+
+            // tr.append(td_opera);
+
+            // 方法2
+            var td_opera = document.createElement('td');
+            td_opera.innerHTML = '<a href="#">删除</a>';
+
+            tr.append(td_opera);
+
+            tbody.append(tr);
+
+            inp_name.value = '';
+            inp_age.value = '';
+        }
+
+
+    </script>
+</body>
+
+</html>

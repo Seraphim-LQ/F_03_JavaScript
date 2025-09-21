@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_innerHTML和InnerText的区别</title>
+    </head>
+    <body>
+        <a href="#">
+            尚硅谷
+            <font style="color: #cc0000;">
+                让天下没有掉不完的头发
+            </font>
+        </a>
+
+        <div></div>
+
+        <script>
+            // 获取内容
+            // innerHTML获取的是html内容
+            // innerText获取的是文本内容
+            var a = document.querySelector('a');
+            console.log(a.innerHTML);
+            console.log('------------------');
+            console.log(a.innerText);
+
+
+            // 设置内容
+            // innerHTML中标签会生效
+            // innerText中标签不会生效
+            var div = document.querySelector('div');
+            div.innerHTML = '<h1>中午睡的很好</h1>';
+            // div.innerText = '<h1>中午睡的很好</h1>';
+
+        </script>
+    </body>
+</html>

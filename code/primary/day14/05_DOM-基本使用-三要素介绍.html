@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_DOM-基本使用</title>
+    </head>
+    <body>
+        <!-- 有一个小按钮  然后每一次点击按钮 都会在控制台上打印加一之后的结果 -->
+
+        <button id="btn">按钮</button>
+
+        <script>
+            var btn = document.getElementById('btn');
+
+            // 事件的三要素：
+            // btn:     事件源   事件的源头 就是这个事是由谁发起的
+            // onclick：事件类型
+            // function：事件的回调函数   不需要调用就执行了
+            // btn.onclick = function(){
+            //     console.log(1111);
+            // }
+            var n = 0;
+            btn.onclick = function(){
+                n++;
+                console.log(n);
+            }
+        </script>
+    </body>
+</html>

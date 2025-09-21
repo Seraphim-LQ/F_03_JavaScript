@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>16_数组方法-forEach</title>
+    </head>
+    <body>
+        <script>
+            var arr = ['麻辣烫','烤鸡架','鸡腿面'];
+
+            // 第一个参数是 数组元素          item
+            // 第二个参数是 数组下标          index
+            // 第三个参数是 当前正在操作的数组 arr
+
+
+            // - 1.只能是用来遍历 
+            // - 2.一旦开始了遍历就停不下来
+            // - 3.返回值是undefined
+            // forEach只是用来遍历数组
+            /*
+			 * forEach()方法需要一个函数作为参数
+			 * 	- 像这种函数，由我们创建但是不由我们调用的，我们称为回调函数
+			 * 	- 数组中有几个元素函数就会执行几次，每次执行时，浏览器会将遍历到的元素
+			 * 		以实参的形式传递进来，我们可以来定义形参，来读取这些内容
+			 * 	- 浏览器会在回调函数中传递三个参数：
+			 * 		第一个参数，就是当前正在遍历的元素
+			 * 		第二个参数，就是当前正在遍历的元素的索引
+			 * 		第三个参数，就是正在遍历的数组
+			 * 		
+			 */
+            var result = arr.forEach(function(item,index,arr){
+                console.log(item,index,arr);
+            });
+
+            console.log(result);
+        </script>
+    </body>
+</html>

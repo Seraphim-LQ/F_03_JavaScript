@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>05_节点类型</title>
+    </head>
+    <body>
+        <ul>
+            <!-- 四大天王 -->
+            <li>魔礼红</li>
+            <li>魔礼青</li>
+            <li>魔礼寿</li>
+            <li>魔礼海</li>
+        </ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+            //            nodeName     nodeType   nodeValue
+            // 文本节点    #text           3         文本内容
+            // 元素节点    大写标签名字     1         null
+            // 注释节点    #comment        8         注释内容
+            
+            console.log(ul.childNodes);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_基本数据类型-高级-number-infinity的计算和比较</title>
+    </head>
+    <body>
+        <script>
+            // (1) infinity和数字的计算
+            console.log(Infinity + 1);//Infinity
+            console.log(Infinity - 1);//Infinity
+            console.log(Infinity * 1);//Infinity
+            console.log(Infinity / 1);//Infinity
+
+
+            // (2) infinity和infinity的计算
+            // 如果是增量  那么就是Infinity
+            // 如果是减量  那么就是NaN
+            // console.log(Infinity + Infinity);//Infinity
+            // console.log(Infinity * Infinity);//Infinity
+            // console.log(Infinity - Infinity);//NaN
+            // console.log(Infinity / Infinity);//NaN
+
+
+            // (3) infinity和数字的比较
+            // console.log(Infinity > 1000000000000);//true
+            // console.log(Infinity < 1000000000000);//false
+
+            // // (4) infinity和infinity的比较
+            // console.log(Infinity > Infinity);//false
+            // console.log(Infinity < Infinity);//false
+            // console.log(Infinity > -Infinity);//true
+        </script>
+    </body>
+</html>

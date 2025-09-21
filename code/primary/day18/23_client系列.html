@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>23_client系列</title>
+        <style>
+            div {
+                padding: 10px;
+                border: 5px solid black;
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+        </style>
+    </head>
+    <body>
+        <div></div>
+        <script>
+            var div = document.querySelector('div');
+            // 获取的是没有单位的
+            // + **clientWidth **拿的是盒子   内容 + padding的宽  220
+            // + **clientHeight**拿的是盒子   内容 + padding的高  220
+            // + **clientLeft**     拿的是盒子左边框大小
+            // + **clientTop**      拿的是盒子上边框大小
+            console.log(div.clientWidth);
+            console.log(div.clientHeight);
+            console.log(div.clientLeft);
+            console.log(div.clientTop);
+
+            // 只可以查询数据 不可以设置数据
+            div.clientHeight = '500px';
+            div.clientWidth = '500px';
+
+        </script>
+    </body>
+</html>

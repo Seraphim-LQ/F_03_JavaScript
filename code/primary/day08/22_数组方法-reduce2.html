@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>22_数组方法-reduce2</title>
+    </head>
+    <body>
+        <script>
+            var arr = [1,2,3,4,5];
+
+            var result = arr.reduce(function(prev,item){
+                console.log(prev,item);
+                return prev * item;
+            },1);
+
+            console.log(result);
+        </script>
+    </body>
+</html>

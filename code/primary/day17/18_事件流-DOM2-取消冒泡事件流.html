@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_事件流-DOM0-默认事件流</title>
+
+        <style>
+            .laoda {
+                position: relative;
+                width: 500px;
+                height: 500px;
+                background-color: red;
+            }
+
+            .laoer {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%,-50%);
+                width: 300px;
+                height: 300px;
+                background-color: aqua;
+            }
+
+            .laosan {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%,-50%);
+                width: 100px;
+                height: 100px;
+                background-color: green;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="laoda">
+            <div class="laoer">
+                <div class="laosan">
+
+                </div>
+            </div>
+        </div>
+
+        <script>
+            var laoda = document.querySelector('.laoda');
+            var laoer = document.querySelector('.laoer');
+            var laosan = document.querySelector('.laosan');
+
+            laoda.addEventListener('click',function(){
+                console.log('laoda');
+            });
+
+            laoer.addEventListener('click',function(){
+                console.log('laoer');
+            });
+
+            laosan.addEventListener('click',function(event){
+                console.log('laosan');
+                // event.cancelBubble = true;
+                // event.stopPropagation();
+                event.stopImmediatePropagation();
+            });
+
+
+
+        </script>
+    </body>
+</html>

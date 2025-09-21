@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_递归-基本使用</title>
+    </head>
+    <body>
+        <script>
+            // 应用场景：vue3的后台管理项目---递归组件
+            // 能用递归的地方都可以不用递归
+            // 避免深层次的递归 容易发生内存溢出
+
+
+            // 递归就是在函数的内部 来调用自己 通俗点说就是自己调用自己
+            function f1(){
+                console.log(111);
+                f1();
+            }
+
+            f1();
+        </script>
+    </body>
+</html>

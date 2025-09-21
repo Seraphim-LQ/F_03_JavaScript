@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>04_字符串方法-</title>
+    </head>
+    <body>
+        <script>
+            // (8) concat
+            //功能：把原串和指定的字符串拼接到一起
+			//参数：指定一个新的字符串
+			//返回值：返回拼接好的字符串，原字符串不变
+            var str8 = 'hello';
+            // console.log(str8.concat(' world'));
+            // console.log(str8.concat([1,2,3,4]));
+            // console.log(str8);//hello
+
+            // (9) split
+            //功能：以指定字符为间隔（切割点）将字符串转化为数组
+			//参数：可以不写，那么整个字符串作为数组的一个元素
+				 //可以是空串，那么每个字符都会成为数组的一个元素
+				 //可以是指定的字符串，会以这个字符串为切割点去切割，
+                //  如果没有这个切割点，和不传一样
+			//返回值：返回生成的数组
+            // var arr = [1,2,3,4];
+            // var str9 = arr.join('#');
+            // // console.log(str9);
+
+            // // 可以不写，那么整个字符串作为数组的一个元素
+            // var new_arr = str9.split();
+            // console.log(new_arr);
+
+            // // 可以是空串，那么每个字符都会成为数组的一个元素
+            // var new_arr = str9.split('');
+            // console.log(new_arr);
+
+            // // 可以是指定的字符串，会以这个字符串为切割点去切割
+            // var arr1 = str9.split('#');
+            // console.log(arr1);
+
+            // var arr1 = str9.split('+');
+            // console.log(arr1);
+
+
+            // (10) trim 去除空白
+            // 只能去除前后的空白 中间的不可以
+            // 一般应用于注册用户名字
+            // var str10 = ' abc';
+            // console.log(str10.length);
+            // console.log(str10.trim().length);
+
+            // var str10_1 = 'abc ';
+            // console.log(str10_1.length);
+            // console.log(str10_1.trim().length);
+
+            // var str10_2 = 'a bc';
+            // console.log(str10_2.length);
+            // console.log(str10_2.trim().length);
+
+            // (11) localeCompare
+            //功能：比较原串和指定的字符串大小
+			//参数：指定一个字符串
+			//返回值：如果原串大返回1 如果原串小返回-1 如果相等返回0
+            // var str11 = '23';
+            // console.log(str11.localeCompare('23'));
+            // console.log(str11.localeCompare('3'));
+            // console.log(str11.localeCompare('13'));
+        </script>
+    </body>
+</html>

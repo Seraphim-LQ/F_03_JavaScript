@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_案例练习-判断12是不是质数</title>
+    </head>
+    <body>
+        <script>
+            // 如何证明12是质数？
+            //  判断2到11之间 只要有能被12整除的数  那么他就不是质数
+
+            // break的作用  终止for循环
+            //  // 终止当前最内层的循环
+            //  break; 之后的代码也不执行了
+
+
+            // 我要想要的是  不管这个数  是 或者 不是质数 都要告诉我
+
+            // 遇到的问题  if和else里面 每次的for循环都要有一个结果 并非我们所愿
+
+
+            var n = 12;
+
+            var flag = true;
+
+            for(var i = 2; i <= 11; i++){
+                if(n % i == 0){
+                    flag = false;
+                    break;
+                }
+            }
+
+            // 如果整除了  那才会变成false  如果不整除 那么就没有变成false的机会
+            if(flag == true) {
+                console.log('是质数');
+            }else {
+                console.log('不是质数');
+            }
+        </script>
+    </body>
+</html>

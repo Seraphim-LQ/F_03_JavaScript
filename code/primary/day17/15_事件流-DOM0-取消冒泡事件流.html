@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>13_事件流-DOM0-默认事件流</title>
+        <!-- 
+            冒泡事件流，就是默认事件流
+        -->
+
+        <style>
+            .laoda {
+                position: relative;
+                width: 500px;
+                height: 500px;
+                background-color: red;
+            }
+
+            .laoer {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%,-50%);
+                width: 300px;
+                height: 300px;
+                background-color: aqua;
+            }
+
+            .laosan {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%,-50%);
+                width: 100px;
+                height: 100px;
+                background-color: green;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="laoda">
+            <div class="laoer">
+                <div class="laosan">
+
+                </div>
+            </div>
+        </div>
+
+        <script>
+            var laoda = document.querySelector('.laoda');
+            var laoer = document.querySelector('.laoer');
+            var laosan = document.querySelector('.laosan');
+
+            laoda.onclick = function(){
+                console.log('laoda');
+            }
+
+            laoer.onclick = function(event){
+                console.log('laoer');
+                event.stopPropagation();
+
+            }
+
+            laosan.onclick = function(event){
+                console.log('laosan');
+                // console.log(event);
+                // 方法1
+                // event.cancelBubble = true;
+                // 方法2
+                // event.stopPropagation();
+                // 方法3
+                // event.stopImmediatePropagation();
+            }
+
+        </script>
+    </body>
+</html>

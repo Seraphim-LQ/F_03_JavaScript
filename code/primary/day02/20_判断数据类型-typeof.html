@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>20_判断数据类型-typeof</title>
+    </head>
+    <body>
+        <script>
+            // typeof可以识别出基本类型String，、Number、Boolean、Undefined
+            // console.log(typeof 'abc');//string
+            // console.log(typeof 123);//number
+            // console.log(typeof true);//boolean
+            // console.log(typeof undefined);//undefined
+
+            // 但是不能识别null。
+            // 不能识别引用数据类型，会把null、array[]、object{}统一归为object类型,
+            // console.log(typeof null);//object
+            // console.log(typeof []);//object
+            // console.log(typeof {});//object
+
+            // 但是可以识别出function。
+            // function f1(){}
+            // console.log(typeof f1);//function
+            // 所以typeof可以用来识别一些基本类型
+
+
+            // 扩展：typeof的结果是string类型的数据
+            // typeof 123  'number'
+            console.log(1,typeof 123);//1 number
+            console.log(typeof typeof 123);//string
+
+            console.log(1,typeof '123');//1 string
+
+            console.log(1000,'好好学习');//1000 好好学习
+
+
+
+        </script>
+    </body>
+</html>

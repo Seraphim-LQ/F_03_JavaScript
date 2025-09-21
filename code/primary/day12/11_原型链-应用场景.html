@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>11_原型链-应用场景</title>
+    </head>
+    <body>
+        <script>
+            function Teddy(){
+                // this.run = function(){
+                //     console.log('跑的很溜');
+                // }
+            }
+
+            // Teddy.prototype.run = function(){
+            //     console.log('跑的很溜');
+            // }
+
+            function SMY(){
+                // this.run = function(){
+                //     console.log('跑的很溜');
+                // }
+            }
+
+            // SMY.prototype.run = function(){
+            //     console.log('跑的很溜');
+            // }
+
+            // Teddy 和 SMY 都有run()函数，且内用一样，写在各自的原型上还是要写两遍，那不如直接写在object上面
+            // 节约了内存空间
+            Object.prototype.run = function(){
+                console.log(11111);
+            }
+
+            var t = new Teddy();
+            var s = new SMY();
+
+            console.log(t.run == s.run);
+
+        </script>
+    </body>
+</html>

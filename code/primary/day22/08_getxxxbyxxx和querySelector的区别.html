@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_getxxxbyxxx和querySelector的区别</title>
+    </head>
+    <body>
+        <ul>
+            <li>榴莲</li>
+            <li>橘子</li>
+            <li>阳光玫瑰</li>
+        </ul>
+
+        <script>
+            // getXXXByXXX 获取的是动态集合
+            var li_list = document.getElementsByTagName('li');
+            var ul = document.getElementsByTagName('ul')[0];
+            for(var i = 0; i < 3; i++) {
+                ul.append(document.createElement('li'));
+            }
+            console.log(li_list.length);//6
+
+
+            // querySelector获取的是静态集合。
+            // var li_list = document.querySelectorAll('li');
+            // var ul = document.querySelectorAll('ul')[0];
+            // for(var i = 0; i < 3; i++) {
+            //     ul.append(document.createElement('li'));
+            // }
+            // console.log(li_list.length);// 静态集合，后面加的没有给他加上去，还是输出3
+        </script>
+    </body>
+</html>

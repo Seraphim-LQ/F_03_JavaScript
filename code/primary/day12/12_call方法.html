@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_call方法</title>
+    </head>
+    <body>
+        <script>
+            function Dog(name){
+                this.name = name;
+                this.eat = function(){
+                    console.log('翔');
+                }
+            }
+
+            function Person(name) {
+                this.name = name;
+            }
+
+            var dog = new Dog('旺财');
+            var person = new Person('马志强');
+
+            dog.eat();
+            // 如果想让大哥吃 那么可以给person添加一个方法 也可以给person的原型
+            // 添加一个方法 也可以给Object的原型添加一个方法 但是我们都不用
+
+            // person本身没有eat这个方法，call可以让他具备这个方法
+            dog.eat.call(person);
+
+
+
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>09_IIFE-基本使用</title>
+    </head>
+    <body>
+        <script>
+            // IIFE 叫做匿名函数自调用 或者 立即执行函数
+
+            // 方法一()
+            (function(){
+                console.log('虽然我不报错 但是不执行');
+            })();
+
+            // 方法二!
+            !function(){
+                console.log('感叹号');
+            }();
+
+            // 方法三+
+            +function(){
+                console.log('+++');
+            }();
+
+            // 方法四~
+            ~function(){
+                console.log('~~~');
+            }();
+
+            // 方法五
+            -function(){
+                console.log('-----');
+            }();
+
+
+            (function() {
+
+            });
+
+
+        </script>
+    </body>
+</html>

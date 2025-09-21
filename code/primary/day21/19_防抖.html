@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_防抖</title>
+        <style>
+            div {
+                width: 300px;
+                height: 300px;
+                border: 1px solid black;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            1
+        </div>
+
+        <script>
+            // (1) 基本使用
+            // var div = document.querySelector('div');
+            // div.addEventListener('mousemove',function(){
+            //     div.innerHTML++;
+            // });
+
+
+            // (2) dom2的第二种方式
+            // var div = document.querySelector('div');
+            // function f1(){
+            //     div.innerHTML++;
+            // }
+            // div.addEventListener('mousemove',f1);
+
+            // (3)将防抖的代码单独的拿出去
+            // var div = document.querySelector('div');
+            // function move(){
+            //     div.innerHTML++;
+            // }
+            // function f1(){
+            //     move();
+            // }
+            // div.addEventListener('mousemove',f1);
+
+            // (4)这一步的过渡 不好理解
+            // 过度1
+            // var div = document.querySelector('div');
+            // function move(){
+            //     div.innerHTML++;
+            // }
+            // function f1(){
+            //     move();
+            // }
+            // div.addEventListener('mousemove',f1());
+
+            // 过度二
+            // var div = document.querySelector('div');
+            // function move(){
+            //     div.innerHTML++;
+            // }
+            // function f1(){
+            //     return function(){
+            //         move();
+            //     }
+            // }
+            // div.addEventListener('mousemove',f1());
+
+
+            //  var div = document.querySelector('div');
+            // function move(){
+            //     div.innerHTML++;
+            // }
+            // function f1(func){
+            //     return function(){
+            //         func();
+            //     }
+            // }
+            // div.addEventListener('mousemove',f1(move));
+
+            // *****定时器来实现防抖
+            var div = document.querySelector('div');
+            function move(){
+                div.innerHTML++;
+            }
+            function f1(){
+                var timer = null;
+                return function(){
+                    clearTimeout(timer);
+                    timer = setTimeout(function(){
+                        move();
+                    },2000);
+                }
+            }
+            // 只要发生一个像素的移动 那么就会触发f1方法
+            // f1中的return也就是会执行
+
+            // eg：动了一个像素就会执行f1方法   f1方法中的return就会执行 
+            // 清除定时器  设置2秒的定时器  
+            // 如果接下来没有任何像素的移动  则不会触发f1方法  那么2秒之后就会
+            // 执行move方法
+            // 话又说回来 如果有一个像素的移动方 那么依然会触发f1方法 
+            // 接下来又会执行return  就是执行clearTimeout 就把之前的定时器清空了
+            div.addEventListener('mousemove',f1());
+
+        </script>
+    </body>
+</html>

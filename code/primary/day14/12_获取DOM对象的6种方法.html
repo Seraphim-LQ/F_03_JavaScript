@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_获取DOM对象的6种方法</title>
+    </head>
+    <body>
+        <ul>
+            <li id="l1">成都冒菜</li>
+            <li class="l2">老秤盘麻辣烫</li>
+            <li class="l2">榴莲</li>
+            <li name="l3">南门涮肉</li>
+            <li name="l3">313羊庄</li>
+            <li>俄式厨房</li>
+        </ul>
+
+        <script>
+            // <!--通过id属性获取dom对象 返回的是一个对象-->             
+            // + document.getElementById  
+            // var li = document.getElementById("l1");
+            // li.style.color = 'hotpink';
+            // console.log(li);
+
+
+            // <!--通过标签名字获取dom对象  返回的是一个伪数组-->         
+            // 伪数组：只能使用数组的下标  但是不可以使用数组的方法   
+            // + document.getElementsByTagName 
+            // var li_list = document.getElementsByTagName('li');
+            // console.log(li_list);
+            // for(var i = 0; i < li_list.length; i++) {
+            //     li_list[i].style.color = 'green';
+            // }
+
+            // <!--通过class属性获取dom对象 返回的是一个伪数组-->     
+            // li_list。forEach这是错的
+            // + document.getElementsByClassName 
+            // var li_list = document.getElementsByClassName('l2');
+            // console.log(li_list); 
+            // for(var i = 0; i < li_list.length; i++) {
+            //     li_list[i].style.color = 'green';
+            // }
+
+            // <!--通过name属性获取dom对象 返回的是一个伪数组-->       
+            // + document.getElementsByName   
+            // var li_list = document.getElementsByName('l3');
+            // console.log(li_list);
+            // for(var i = 0; i < li_list.length; i++) {
+            //     li_list[i].style.color = 'green';
+            // }
+
+
+            // <!--通过选择器获取dom对象 返回一个对象 类似id-->               
+            // + document.querySelector 
+            // var li = document.querySelector('#l1');
+            // console.log(li);
+
+            // <!--通过选择器获取dom对象 返回的是一个伪数组-->                              
+            // + document.querySelectorAll   
+            // var li_list = document.querySelectorAll('li');
+            // console.log(li_list);                      
+        </script>
+    </body>
+</html>

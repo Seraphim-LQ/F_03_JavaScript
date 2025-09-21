@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_父节点-父元素节点</title>
+    </head>
+    <body>
+        <div>
+            <p>今天吃点啥?</p>
+        </div>
+
+        <script>
+            var p = document.querySelector('p');
+
+            // 父节点
+            console.log(p.parentNode);
+            
+            // 父元素节点
+            console.log(p.parentElement);
+            // 父节点和父元素节点为同一个
+            console.log(p.parentNode == p.parentElement)//true
+        </script>
+    </body>
+</html>

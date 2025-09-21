@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>04_案例练习-求2到100之间的质数和</title>
+</head>
+
+<body>
+
+    <script>
+        var sum = 0;
+
+        for (var i = 2; i <= 100; i++) {
+            var flag = true;
+            for (var j = 2; j <= i / 2; j++) {
+                if (i % j == 0) {
+                    flag = false;
+                    break;
+                }
+            }
+
+            if (flag) {
+                sum += i;
+            }
+        }
+
+        console.log(sum);
+
+        
+
+
+
+    </script>
+
+</body>
+
+</html>

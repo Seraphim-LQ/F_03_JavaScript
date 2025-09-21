@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>02_window对象</title>
+    </head>
+    <body>
+        <script>
+            // alert等函数 可以直接使用的原因是因为他们是window对象的函数
+            // 可以不用写window
+            // console.log(window);
+            // console.log(window.alert());
+
+            // 我们定义的全局变量 和 全局函数都是挂载在window对象上
+            // var a111 = 222;
+            // function af1 () {
+                
+            // }
+            // console.log(window);
+            // 如果是window对象的属性或者函数 那么就可以省略window
+            // console.log(window.a111);
+
+
+            // 局部变量不会挂载在window对象上
+            // function f1(){
+            //     var a11111 = 333;
+            // }
+            // f1();
+            // console.log(window);
+
+            function f1(){
+                // 这里没有var，也不在形参里面，所以是全局变量
+                a11111 = 333;
+            }
+            f1();
+            console.log(window);
+
+        </script>
+    </body>
+</html>

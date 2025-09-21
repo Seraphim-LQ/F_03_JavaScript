@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>08_闭包-作用</title>
+    </head>
+    <body>
+        <script>
+            // 闭包的作用：
+            // （1）在全局作用域下 使用局部变量
+            // （2）延长了外部函数的局部变量的生命周期
+
+
+            // 函数内部定义的变量  当函数执行完毕会自动销毁
+            // function buyLips(){
+            //     var money = 500;
+            //     money -= 100;
+            //     console.log(money);
+            // }
+            // console.log(money);
+            // buyLips();
+            // buyLips();
+
+
+            function buyLips(){
+                var money = 500;
+
+                function f2(){
+                    money -= 100;
+                    console.log(money);
+                }
+                return f2;
+            }
+
+            var result = buyLips();
+            result();
+            result();
+            result();
+            result();
+            result();
+            result();
+            result();
+
+
+        </script>
+    </body>
+</html>

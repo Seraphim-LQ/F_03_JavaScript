@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>14_堆栈结构-引用数据类型当做参数</title>
+    </head>
+    <body>
+        <script>
+            function f1(a){
+                a[1] = 6;
+            }
+            var a = [1,2,3];
+            f1(a);
+            console.log(a);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>15_案例练习-全选-全不选-反选</title>
+    </head>
+    <body>
+        <input type="checkbox" name="hobby">吃
+        <input type="checkbox" name="hobby">喝
+        <input type="checkbox" name="hobby">玩
+        <input type="checkbox" name="hobby">乐<br>
+
+
+        <button>全选</button>
+        <button>全不选</button>
+        <button>反选</button>
+
+        <script>
+            var btn_list = document.querySelectorAll('button');
+
+            var inp_list = document.querySelectorAll('input');
+
+            btn_list[0].onclick = function(){
+                for(var i = 0; i < inp_list.length; i++){
+                    inp_list[i].checked = true;
+                }
+            }
+
+            btn_list[1].onclick = function(){
+                for(var i = 0; i < inp_list.length; i++){
+                    inp_list[i].checked = false;
+                }
+            }
+
+            btn_list[2].onclick = function(){
+                for(var i = 0; i < inp_list.length; i++){
+                    inp_list[i].checked = !inp_list[i].checked;
+                }
+            }
+
+
+        </script>
+    </body>
+</html>

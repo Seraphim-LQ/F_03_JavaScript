@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_滚动条-页面搭建</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            html,body {
+                height: 100%;
+                overflow: hidden;
+            }
+
+
+            .wrapper {
+                position: relative;
+                width: 100%;
+                height: 100%;
+            }
+
+            .wrapper .scroll {
+                position: absolute;
+                right: 0;
+                top: 0;
+                height: 100%;
+                width: 30px;
+                border-left: 1px solid #000;
+                border-right: 1px solid #000;
+                background-color: aqua;
+            }
+
+            .wrapper .scroll .scrollIn {
+                position: absolute;
+                width: 30px;
+                height: 100px;
+                background-color: hotpink;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <!-- 滑槽 -->
+            <div class="scroll">
+                <!-- 滑块 -->
+                <div class="scrollIn"></div>
+            </div>
+        </div>
+
+        <script>
+            var scrollIn = document.querySelector('.wrapper .scroll .scrollIn');
+
+            scrollIn.onmousedown = function(event){
+                // scrollIn 当前距离其包含块（通常是 .scroll）顶部的偏移量。
+                var eleY = scrollIn.offsetTop;
+                // 是鼠标按下时的垂直位置
+                var startY = event.clientY;
+
+                document.onmousemove = function(event){
+                    // 是鼠标移动时的当前垂直位置。
+                    var endY = event.clientY;
+                    // 鼠标移动的位移
+                    var disY = endY - startY;
+                    // scrollIn的最后位置
+                    var lastY = disY + eleY;
+
+                    if(lastY >= document.documentElement.clientHeight - scrollIn.offsetHeight) {
+                        lastY = document.documentElement.clientHeight - scrollIn.offsetHeight;
+                    }else if(lastY <= 0) {
+                        lastY = 0;
+                    }
+
+                    // scrollIn.style.left = lastX + 'px';
+                    scrollIn.style.top = lastY + 'px';
+                }
+
+                document.onmouseup = function(){
+                    document.onmousemove = document.onmouseup = null;
+                }
+            }
+        </script>
+    </body>
+</html>

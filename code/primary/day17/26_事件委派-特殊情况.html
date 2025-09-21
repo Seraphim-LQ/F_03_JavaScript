@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>26_事件委派-特殊情况</title>
+    </head>
+    <body>
+        <ul>
+            <li>炒肝</li>
+            <li>豆汁儿</li>
+            <li>卤煮</li>
+            <li>
+                <span>焦圈儿</span>
+            </li>
+        </ul>
+
+        <script>
+            var ul = document.querySelector('ul');
+
+            // 子标签不一样要单独写
+            ul.onmouseover = function(event){
+                if(event.target.nodeName == 'LI') {
+                    event.target.style.backgroundColor = 'yellow';
+                }else if(event.target.nodeName == 'SPAN') {
+                    event.target.parentElement.style.backgroundColor = 'yellow';
+                }
+            }
+
+            ul.onmouseout = function(event){
+                if(event.target.nodeName == 'LI') {
+                    event.target.style.backgroundColor = '';
+                }else if(event.target.nodeName == 'SPAN') {
+                    event.target.parentElement.style.backgroundColor = '';
+                }
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>12_预解析-介绍</title>
+    </head>
+    <body>
+        <script>
+            // 预解析分为变量预解析和函数预解析
+
+            // 变量预解析也叫做变量提升
+            // console.log(a);//undefined
+            // var a = 1;
+
+            // 函数预解析也叫做函数提升
+            f1();
+            function f1(){
+                console.log(111); //111
+            }
+        </script>
+    </body>
+</html>

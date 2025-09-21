@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <title>19_数组方法-some</title>
+    </head>
+    <body>
+        <script>
+            var arr = [36.2,37.6,36.4,36.9,40];
+            // - 1.可以用来循环遍历数组中的每一项
+            // - 2.在函数中进行条件判断，如果return true执行之后，会阻止后续代码的遍历执行
+            // - 3.重点应用场景: **==条件成立时不再执行后续的循环==**  
+            //  比如，注册邮箱时如果有某个人名字注册了就不能再注册了
+
+            // 如果数组中  有一个满足条件的  就返回true，后面就不判断了
+
+            var result = arr.some(function(item,index,arr){
+                console.log(item,index);
+                return item > 37;
+            });
+
+            console.log(result);
+
+
+        </script>
+    </body>
+</html>
